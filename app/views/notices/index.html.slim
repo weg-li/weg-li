@@ -41,6 +41,7 @@
                   = hidden_field_tag('order[column]', @table_params[:order][:column])
                   = hidden_field_tag('order[value]', @table_params[:order][:value])
                   = hidden_field_tag('filter[status]', @table_params[:filter][:status])
+                  = hidden_field_tag('filter[tag]', @table_params[:filter][:tag])
                   = text_field_tag('search[term]', @table_params[:search][:term], placeholder: 'z.B. HH SV 1887', class: 'form-control', autofocus: true, aria: { label: 'Suche' })
                   span.input-group-btn
                     = button_tag(class: 'btn btn-default btn-sm', aria: { label: 'Suchen' })
@@ -122,6 +123,15 @@
                       = link_to url_for(@table_params.merge(filter: :remove))
                         span.glyphicon.glyphicon-remove>
                         | kein Filter
+                .dropdown
+                  button class="btn btn-default btn-xs dropdown-toggle" type="button" data-toggle="dropdown"
+                    => @table_params.dig(:filter, :tag).presence || "Tags"
+                    span.caret
+                  ul.dropdown-menu.dropdown-menu-right
+                    - @tags.each do |tag_name|
+                      li
+                        = link_to url_for(@table_params.deep_merge(filter: { tag: tag_name }))
+                          = tag_name
           tbody
             - if @notices.present?
               - @notices.each do |notice|
@@ -160,6 +170,8 @@
                     = render 'status', status: @table_params[:filter][:status]
                   - if @table_params[:filter][:incomplete].present?
                     = render 'status', status: :incomplete
+                  - if @table_params[:filter][:tag].present?
+                    =<> tag.span(@table_params[:filter][:tag], class: 'label label-primary')
       .panel-footer
         .row
           .col-lg-12

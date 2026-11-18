@@ -42,6 +42,16 @@ describe "api/notices", type: :request do
       expect(response).to be_ok
       expect(response.body).to eql([notice].as_api_response(:public_beta).to_json)
     end
+
+    it "filters notices by a custom tag" do
+      notice = Fabricate(:notice, user: @user, tag_list: "Repeat offender")
+      Fabricate(:notice, user: @user)
+
+      get api_notices_path(filter: { tag: "Repeat offender" }), headers: @headers
+
+      expect(response).to be_ok
+      expect(response.parsed_body.map { |item| item.fetch("token") }).to eq([notice.token])
+    end
   end
 
   context "GET: show" do
@@ -95,6 +105,14 @@ describe "api/notices", type: :request do
       end.to change {
         @notice.reload.registration
       }.from(@notice.registration).to("HH XX 123")
+    end
+
+    it "accepts custom tags and returns them as an array" do
+      patch api_notice_path(@notice), params: { notice: { tags: ["Repeat offender", "dangerous location"] } }, headers: @headers
+
+      expect(response).to be_ok
+      expect(response.parsed_body.fetch("tags")).to contain_exactly("Repeat offender", "dangerous location")
+      expect(@notice.reload.tag_list).to contain_exactly("Repeat offender", "dangerous location")
     end
 
     it "persists corrections while other required fields are still missing" do

@@ -14,6 +14,8 @@ class NoticesController < ApplicationController
     filter = handle_table_params(:filter)
     @notices = @notices.where(status: filter[:status]) if filter[:status].present?
     @notices = @notices.incomplete if filter[:incomplete].present?
+    @notices = @notices.tagged_with(filter[:tag], on: :tags) if filter[:tag].present?
+    @tags = current_user.notices.joins(:tags).distinct.reorder("tags.name").pluck("tags.name")
 
     order = handle_table_params(:order)
     if order[:column].present?
@@ -378,6 +380,7 @@ class NoticesController < ApplicationController
       :latitude,
       :longitude,
       :note,
+      :tag_list,
       # TODO: (PS) add all flags here, so they can be set via the edit form
       :vehicle_empty,
       :hazard_lights,

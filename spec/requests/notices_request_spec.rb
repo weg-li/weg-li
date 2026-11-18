@@ -176,6 +176,24 @@ describe "notices", type: :request do
       end.to change { notice.reload.registration }.from(notice.registration).to("HH XX 123")
     end
 
+    it "updates custom tags from the edit form" do
+      patch notice_path(notice), params: { notice: { tag_list: "Repeat offender, dangerous location" } }
+
+      expect(notice.reload.tag_list).to contain_exactly("Repeat offender", "dangerous location")
+    end
+
+    it "filters notices by a custom tag" do
+      tagged_notice = Fabricate(:notice, user:)
+      tagged_notice.update!(tag_list: "Repeat offender")
+      untagged_notice = Fabricate(:notice, user:)
+
+      get notices_path(filter: { tag: "Repeat offender" })
+
+      expect(response).to be_successful
+      expect(response.body).to include(edit_notice_path(tagged_notice))
+      expect(response.body).not_to include(edit_notice_path(untagged_notice))
+    end
+
     it "updates the notice with photos" do
       expect do
         patch notice_path(notice), params: photo_params

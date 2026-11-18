@@ -10,6 +10,7 @@ class Api::NoticesController < Api::ApplicationController
       parameter name: :per_page, type: :integer, description: "number of elements per page", required: false
       parameter name: :"filter[status]", type: :string, description: "filter by notice status", required: false
       parameter name: :"filter[incomplete]", type: :boolean, description: "show only incomplete notices", required: false
+      parameter name: :"filter[tag]", type: :string, description: "filter by a custom notice tag", required: false
       response 200 do
         key :description, "notices response"
         schema do
@@ -29,6 +30,7 @@ class Api::NoticesController < Api::ApplicationController
     filter = params[:filter] || {}
     notices = notices.where(status: filter[:status]) if filter[:status].present?
     notices = notices.incomplete if filter[:incomplete].present?
+    notices = notices.tagged_with(filter[:tag], on: :tags) if filter[:tag].present?
     notices = notices.page(params[:page]) if params[:page].present?
     notices = notices.per(params[:per_page]) if params[:per_page].present?
     render json: notices.as_api_response(:public_beta)
@@ -279,7 +281,7 @@ class Api::NoticesController < Api::ApplicationController
   private
 
   def notice_params
-    params.require(:notice).permit(
+    permitted = params.require(:notice).permit(
       :tbnr,
       :start_date,
       :end_date,
@@ -293,12 +295,16 @@ class Api::NoticesController < Api::ApplicationController
       :latitude,
       :longitude,
       :note,
+      :tag_list,
       :vehicle_empty,
       :hazard_lights,
       :expired_tuv,
       :expired_eco,
       :over_2_8_tons,
+      tags: [],
       photos: [],
     )
+    permitted[:tag_list] = permitted.delete(:tags) if permitted.key?(:tags)
+    permitted
   end
 end

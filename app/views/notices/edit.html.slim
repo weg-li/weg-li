@@ -20,6 +20,13 @@
         = render('components/photos', notice: @notice, upload_button: true)
         = render('notice_form', notice: @notice, form: form)
 
+        .row
+          .col-lg-12
+            .form-group
+              = form.label :tag_list, "Tags", class: "control-label"
+              = form.text_field :tag_list, class: "form-control", placeholder: "z.B. Wiederholungstäter, gefährliche Stelle"
+              = hint { "Eigene Tags kommasepariert eingeben. Sie stehen anschließend als Filter zur Verfügung." }
+
         .spacer
 
         .row
