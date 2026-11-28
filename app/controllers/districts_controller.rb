@@ -34,6 +34,8 @@ class DistrictsController < ApplicationController
   def edit
     @district = District.active.from_param(params[:id])
     @district.reason = ""
+    @district.prefixes = @district.prefixes.join(", ")
+    @district.parts = @district.parts.join(", ")
   end
 
   def update
