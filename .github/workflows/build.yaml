@@ -38,8 +38,8 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-      - name: Install PostgreSQL 11 client
-        run: sudo apt-get update && sudo apt-get install postgresql postgresql-contrib libpq-dev --fix-missing
+      - name: Install PostgreSQL 11 client and ImageMagick
+        run: sudo apt-get update && sudo apt-get install postgresql postgresql-contrib libpq-dev imagemagick --fix-missing
       - name: Install yarn && dependencies
         run: yarn install --frozen-lockfile
       - name: Prepare database
