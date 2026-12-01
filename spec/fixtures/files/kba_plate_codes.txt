@@ -1,0 +1,11 @@
+Unter-           Stadt / Kreis                        Unter-            Stadt / Kreis
+scheidungs-                                           scheidungs-
+zeichen                                               zeichen
+
+A       Augsburg 1)                                   BAD      Baden-Baden, Stadt
+AA      Ostalbkreis                                   BAR      Barnim
+WE      Weimar, Stadt
+TG      Nordsachsen                                       auslaufend Kreis, Abwicklung: Zulassungs-
+TIR     Tirschenreuth                                     behörde Weimarer Land
+TET     Rostock, Landkreis                          WDA   Zwickau
+DAS KBA!
