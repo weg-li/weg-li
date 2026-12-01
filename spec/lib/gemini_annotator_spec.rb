@@ -98,6 +98,14 @@ describe GeminiAnnotator do
       expect(result["vehicles"].first["registration"]).to eql("B JJ 188E")
     end
 
+    it "keeps foreign plates as printed with their country" do
+      vehicle = { registration: "CG 9121A", brand: "Opel", color: "gray", vehicle_type: "car", is_likely_subject: true, country_code: "PL" }
+      body = { candidates: [{ content: { parts: [{ text: { vehicles: [vehicle] }.to_json }] } }] }
+      stub_request(:post, api_url).to_return(status: 200, body: body.to_json, headers: { "Content-Type" => "application/json" })
+
+      expect(subject.annotate_file["vehicles"].first["registration"]).to eql("(PL) CG 9121A")
+    end
+
     it "returns nil on API error" do
       stub_request(:post, api_url).to_return(status: 400, body: "Bad request")
 

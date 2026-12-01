@@ -70,6 +70,16 @@ describe Vehicle do
     expect(Vehicle.normalize("HÜB AB 123", text_divider: "-")).to eql("HÜB-AB 123")
   end
 
+  it "stores registrations by country" do
+    expect(Vehicle.registration("hh-ab 123")).to eql("HH AB 123")
+    expect(Vehicle.registration("BN X 1681 E", country: "DE")).to eql("BN X 1681E")
+    expect(Vehicle.registration("D AK 313H", country: "D")).to eql("D AK 313H")
+    expect(Vehicle.registration("LRO NP 16")).to eql("LRO NP 16")
+    expect(Vehicle.registration("CG 9121A", country: "pl")).to eql("(PL) CG 9121A")
+    expect(Vehicle.registration("AB-123-CD", country: "FRA")).to eql("AB-123-CD")
+    expect(Vehicle.registration(" ", country: "PL")).to be_nil
+  end
+
   it "most likely" do
     plates = [
       ["RD WN 200", 1.0],

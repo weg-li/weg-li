@@ -100,7 +100,7 @@ class GeminiAnnotator
       - color: Body color. Must be one of: #{Vehicle.colors.join(', ')}. Set to null if not determinable.
       - vehicle_type: Must be one of: #{Brand.kinds.keys.join(', ')}.
       - is_likely_subject: true if this vehicle is likely the main subject of the photo.
-      - country_code: the country code if it's a foreign plate (e.g. "D" for Germany, "F" for France), null if it's a German plate or not identifiable.
+      - country_code: ISO 3166-1 alpha-2 code of the issuing country if it's a foreign plate (e.g. "FR" for France, "PL" for Poland), null if it's a German plate or not identifiable.
 
       Return a JSON object with:
       - vehicles: Array of all vehicles, ordered by likelihood of being the main subject (most likely first).
@@ -140,12 +140,8 @@ class GeminiAnnotator
     result = JSON.parse(text)
     result["model_version"] = model
 
-    # Normalize plates via Vehicle.plate? (handles OCR errors, district disambiguation)
     Array(result["vehicles"]).each do |vehicle|
-      next if vehicle["registration"].blank?
-
-      matched = Vehicle.plate?(vehicle["registration"])
-      vehicle["registration"] = matched.first if matched
+      vehicle["registration"] = Vehicle.registration(vehicle["registration"], country: vehicle["country_code"])
     end
 
     result
