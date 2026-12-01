@@ -72,6 +72,7 @@ de:
         city: 'Stadt'
         date_of_birth: 'Geburtsdatum'
         analyzer: 'Analyse-Backend'
+        photo_redaction: 'Kennzeichen und Gesichter unkenntlich machen'
       reply:
         created_at: Eingang
         sender: Absender
@@ -338,6 +339,10 @@ de:
     destroyed: "Dein Konto und alle Daten wurden gelöscht!"
     settings: 'Einstellungen'
     change_settings: 'Einstellungen ändern'
+    photo_redaction:
+      manual: 'Nur auf Wunsch, je Foto'
+      blur: 'Automatisch weichzeichnen'
+      mask: 'Automatisch schwärzen'
     autosuggest:
       one: 'Auto-Suggest'
       from_exif: 'Standort, Datum und Dauer aus Metadaten'
@@ -396,6 +401,8 @@ de:
     enabled: 'Die Meldung wurde reaktiviert!'
     disabled: 'Die Meldung wurde deaktiviert!'
     destroyed: 'Die Meldung wurde gelöscht!'
+    redacted: 'Kennzeichen und Gesichter wurden unkenntlich gemacht.'
+    restored: 'Das Originalfoto wurde wiederhergestellt.'
     share_message: 'Verschicke deine Anzeige'
     send_email: 'per E-Mail senden'
     copy_to_clipboard: 'in die Zwischenablage kopieren'

@@ -57,6 +57,8 @@ class Notice < ApplicationRecord
   belongs_to :bulk_upload, optional: true
   belongs_to :blueprint, optional: true
   has_many_attached :photos
+  # Unredacted originals of redacted photos, only shown to the owner.
+  has_many_attached :original_photos
   has_many :replies, -> { order(created_at: :desc) }, dependent: :destroy
   has_many :data_sets, -> { order(created_at: :desc) }, dependent: :destroy, as: :setable
 

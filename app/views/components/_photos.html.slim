@@ -1,5 +1,6 @@
 - publicly ||= false
 - upload_button ||= false
+- redactor = NoticeRedactor.new(notice)
 .well.well-sm.clearfix(style="min-height: 60px;")
   - if upload_button
     .photos-add-button
@@ -30,6 +31,18 @@
                     | Analyse
 
                 - unless publicly
+                  - if (original = redactor.original(photo))
+                    = link_to(restore_notice_path(notice, photo_id: photo.id), method: :patch, class: 'btn btn-sm btn-default', title: 'Original wiederherstellen') do
+                      span.glyphicon.glyphicon-repeat>
+                      | Original
+                    = link_to(rails_blob_path(original, disposition: "attachment"), class: 'btn btn-sm btn-default', title: 'Original herunterladen') do
+                      span.glyphicon.glyphicon-download-alt>
+                      | Original herunterladen
+                  - elsif PhotoRedactor.available?
+                    - PhotoRedactor::MODES.each do |mode|
+                      = link_to(redact_notice_path(notice, photo_id: photo.id, mode:), method: :patch, class: 'btn btn-sm btn-default', title: 'Andere Kennzeichen und Gesichter unkenntlich machen') do
+                        span.glyphicon.glyphicon-eye-close>
+                        = mode == "mask" ? "Schwärzen" : "Weichzeichnen"
                   = link_to(purge_notice_path(notice, photo_id: photo.id), method: :patch, data: {confirm: t('notices.confirm')}, class: 'btn btn-sm btn-default', title: 'löschen', remote: true) do
                     span.glyphicon.glyphicon-trash>
                     | Löschen

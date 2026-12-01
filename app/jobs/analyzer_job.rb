@@ -17,6 +17,7 @@ class AnalyzerJob < ApplicationJob
     @blueprint = blueprint
     step :handle_exif
     step :handle_gemini
+    step :handle_redaction
     step :finalize
   end
 
@@ -103,6 +104,16 @@ class AnalyzerJob < ApplicationJob
     Appsignal.increment_counter("analyzer_job.response_error", 1, model: @notice.user.analyzer)
   ensure
     @notice.save_incomplete!
+  end
+
+  # Hides bystanders' plates and faces if the user asked for it in their settings.
+  def handle_redaction
+    return if @notice.user.photo_redaction_manual? || !PhotoRedactor.available?
+
+    redactor = NoticeRedactor.new(@notice)
+    @notice.photos.each { |photo| redactor.redact(photo, @notice.user.photo_redaction) }
+  rescue MiniMagick::Error, OnnxRuntime::Error
+    Appsignal.increment_counter("analyzer_job.redaction_error", 1)
   end
 
   # Sends whole photos until one shows a readable plate; returns that registration.

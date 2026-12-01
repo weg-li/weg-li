@@ -8,7 +8,7 @@ class DataSet < ApplicationRecord
   belongs_to :setable, polymorphic: true
   belongs_to :keyable, polymorphic: true
 
-  enum :kind, { google_vision: 0, exif: 1, car_ml: 2, geocoder: 3, proximity: 4, gemini: 5, vehicle_crop: 6 }
+  enum :kind, { google_vision: 0, exif: 1, car_ml: 2, geocoder: 3, proximity: 4, gemini: 5, vehicle_crop: 6, redaction: 7 }
 
   def tbnrs
     case kind

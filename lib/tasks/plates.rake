@@ -1,14 +1,15 @@
 # frozen_string_literal: true
 
 namespace :plates do
-  desc "Download the license plate detection and OCR models used by PlateReader"
+  desc "Download the plate, OCR and face models used by PlateReader and FaceDetector"
   # Runs during builds, where the app environment (database, secrets) may be missing.
   task :download_models do
     require "digest"
     require "open-uri"
     require Rails.root.join("app/lib/plate_reader").to_s
+    require Rails.root.join("app/lib/face_detector").to_s
 
-    PlateReader::MODELS.each_value do |model|
+    PlateReader::MODELS.merge(FaceDetector::MODELS).each_value do |model|
       path = model[:path]
       next if path.exist? && Digest::SHA256.file(path).hexdigest == model[:sha256]
 

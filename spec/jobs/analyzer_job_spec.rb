@@ -91,6 +91,15 @@ describe AnalyzerJob do
       end
     end
 
+    it "redacts the photos when the user asked for it" do
+      job = AnalyzerJob.new
+      notice.user.update!(analyzer: "no_analyzer", photo_redaction: "blur")
+      allow(PhotoRedactor).to receive(:available?).and_return(true)
+      expect_any_instance_of(NoticeRedactor).to receive(:redact).with(notice.photos.first, "blur")
+
+      job.perform(notice)
+    end
+
     it "should analyze the image without gemini" do
       job = AnalyzerJob.new
       notice.user.update!(analyzer: "no_analyzer")

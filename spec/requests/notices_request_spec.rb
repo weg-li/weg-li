@@ -225,6 +225,23 @@ describe "notices", type: :request do
     end
   end
 
+  context "PATCH :redact and :restore" do
+    before { allow_any_instance_of(PhotoRedactor).to receive(:regions).and_return([[10, 10, 50, 50]]) }
+
+    it "redacts a photo and restores the original" do
+      photo = notice.photos.first
+      checksum = photo.blob.checksum
+
+      patch redact_notice_path(notice, photo_id: photo.id, mode: "mask")
+      expect(response).to be_redirect
+      expect(photo.reload.blob.checksum).not_to eql(checksum)
+
+      patch restore_notice_path(notice, photo_id: photo.id)
+      expect(response).to be_redirect
+      expect(photo.reload.blob.checksum).to eql(checksum)
+    end
+  end
+
   context "PATCH :mail" do
     it "sends a mail to recipient" do
       expect do
