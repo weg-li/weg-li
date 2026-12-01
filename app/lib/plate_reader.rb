@@ -62,7 +62,7 @@ class PlateReader
 
   # All plates in an image file, with boxes in auto-oriented pixel coordinates.
   def detect(path, photo: nil)
-    width, height = dimensions(path)
+    width, height = ImageFile.dimensions(path)
     boxes = detect_boxes(path, width, height)
     texts = read_texts(path, boxes.map(&:first))
     boxes.zip(texts).map do |(box, confidence), text|
@@ -106,14 +106,14 @@ class PlateReader
   # The plate and the car body around it, for reading plate, brand and color in one
   # request: 1.5 plate widths left and right, 2 above, half a plate width below.
   def vehicle_jpeg(path, box)
-    width, height = dimensions(path)
+    width, height = ImageFile.dimensions(path)
     x1, y1, x2, y2 = box
     plate_width = x2 - x1
     left = [x1 - (1.5 * plate_width).to_i, 0].max
     top = [y1 - (2 * plate_width), 0].max
     crop_width = [x2 + (1.5 * plate_width).to_i, width].min - left
     crop_height = [y2 + (plate_width / 2), height].min - top
-    convert_binary do |convert|
+    ImageFile.convert_binary do |convert|
       convert << "#{path}[0]"
       convert.auto_orient
       convert.crop "#{crop_width}x#{crop_height}+#{left}+#{top}"
@@ -125,28 +125,6 @@ class PlateReader
 
   private
 
-  # MiniMagick strips a trailing newline from stdout, which corrupts raw pixel
-  # data that happens to end in 0x0A; its block form yields the output untouched.
-  def convert_binary
-    tool = MiniMagick.convert
-    yield tool
-    output = nil
-    tool.call { |stdout, _stderr, _status| output = stdout }
-    output
-  end
-
-  # Width and height after EXIF orientation, read from the header only.
-  def dimensions(path)
-    width, height, orientation = MiniMagick.identify do |identify|
-      identify.ping
-      identify.format "%w %h %[orientation]"
-      identify << "#{path}[0]"
-    end.split
-    width = width.to_i
-    height = height.to_i
-    orientation.start_with?("Left", "Right") ? [height, width] : [width, height]
-  end
-
   def detect_boxes(path, width, height)
     ratio = [DETECTOR_SIZE.fdiv(height), DETECTOR_SIZE.fdiv(width)].min
     resized_width = (width * ratio).round
@@ -155,7 +133,7 @@ class PlateReader
     pad_y = (DETECTOR_SIZE - resized_height) / 2.0
 
     # Letterboxed, planar RGB scaled to 0..1, as the YOLOv9 export expects.
-    pixels = convert_binary do |convert|
+    pixels = ImageFile.convert_binary do |convert|
       convert.define "jpeg:size=#{DETECTOR_SIZE * 2}x#{DETECTOR_SIZE * 2}"
       convert << "#{path}[0]"
       convert.auto_orient
@@ -191,7 +169,7 @@ class PlateReader
   def read_texts(path, boxes)
     return [] if boxes.empty?
 
-    pixels = convert_binary do |convert|
+    pixels = ImageFile.convert_binary do |convert|
       convert << "#{path}[0]"
       convert.auto_orient
       convert.filter "Triangle"
