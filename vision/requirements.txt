@@ -1,0 +1,8 @@
+fastapi==0.165.0
+uvicorn==0.55.0
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+pillow==13.0.0
+google-cloud-storage==3.17.2
+httpx==0.29.0
