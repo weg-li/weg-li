@@ -69,8 +69,44 @@ class AnalyzerJob < ApplicationJob
     @notice.save_incomplete!
   end
 
+  # Reads plate, brand and color from a full-resolution crop around the offender's
+  # plate, which is found locally. Whole photos are only sent to the model when no
+  # plate is found, or to decide between two equally likely vehicles.
   def handle_gemini
     return if @notice.user.no_analyzer?
+    return annotate_photos unless PlateReader.available?
+
+    Dir.mktmpdir("plates") do |dir|
+      paths = download_photos(dir)
+      reader = PlateReader.new
+      subject = reader.choose_subject(paths.flat_map { |photo, path| reader.detect(path, photo:) })
+      next annotate_photos if subject.nil?
+
+      plate = subject.plate
+      if subject.ambiguous && (registration = annotate_photos(apply: false))
+        plate = subject.candidates.find { |candidate| PlateReader.same_plate?(candidate.text, registration) } || plate
+      end
+
+      result = gemini_annotator(@notice.user.analyzer).read_vehicle(reader.vehicle_jpeg(paths[plate.photo], plate.box))
+      next if result.blank?
+
+      data = result.merge("local_ocr" => plate.text, "box" => plate.box, "ambiguous" => subject.ambiguous)
+      data_set = @notice.data_sets.create!(data:, kind: :vehicle_crop, keyable: plate.photo)
+      apply_registrations(@notice, data_set.registrations, data_set) if data_set.registrations.present?
+    end
+  rescue MiniMagick::Error, OnnxRuntime::Error
+    Appsignal.increment_counter("analyzer_job.plate_reader_error", 1)
+    annotate_photos if @notice.data_sets.gemini.none?
+  rescue HTTP::TimeoutError
+    Appsignal.increment_counter("analyzer_job.timeout", 1, model: @notice.user.analyzer)
+  rescue HTTP::ResponseError
+    Appsignal.increment_counter("analyzer_job.response_error", 1, model: @notice.user.analyzer)
+  ensure
+    @notice.save_incomplete!
+  end
+
+  # Sends whole photos until one shows a readable plate; returns that registration.
+  def annotate_photos(apply: true)
     gemini_model = @notice.user.analyzer
 
     @notice.photos.each do |photo|
@@ -82,16 +118,25 @@ class AnalyzerJob < ApplicationJob
 
       registrations = data_set.registrations
       if registrations.present?
-        apply_registrations(@notice, registrations, data_set)
-        break
+        apply_registrations(@notice, registrations, data_set) if apply
+        return registrations.first
       end
     end
+    nil
   rescue HTTP::TimeoutError
     Appsignal.increment_counter("analyzer_job.timeout", 1, model: gemini_model)
+    nil
   rescue HTTP::ResponseError
     Appsignal.increment_counter("analyzer_job.response_error", 1, model: gemini_model)
-  ensure
-    @notice.save_incomplete!
+    nil
+  end
+
+  def download_photos(dir)
+    @notice.photos.to_h do |photo|
+      path = File.join(dir, "#{photo.id}#{photo.filename.extension_with_delimiter}")
+      File.binwrite(path, photo.download)
+      [photo, path]
+    end
   end
 
   def finalize

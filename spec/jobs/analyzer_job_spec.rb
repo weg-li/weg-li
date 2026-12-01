@@ -8,6 +8,7 @@ describe AnalyzerJob do
 
     before do
       stub_request(:get, /images\.weg\.li/).to_return(status: 200, body: file_fixture("mercedes.jpg").read)
+      allow(PlateReader).to receive(:available?).and_return(false)
     end
 
     it "should analyze the image" do
@@ -44,6 +45,50 @@ describe AnalyzerJob do
       end.to change {
         notice.data_sets.count
       }.by(2)
+    end
+
+    context "with plate reading" do
+      let(:annotator) { instance_double(GeminiAnnotator) }
+      let(:job) { AnalyzerJob.new.tap { |job| allow(job).to receive(:gemini_annotator).and_return(annotator) } }
+      let(:reading) { { "registration" => "RD WN 200", "country" => "D", "readable" => true, "brand" => "Mercedes-Benz", "color" => "white" } }
+
+      before do
+        allow(PlateReader).to receive(:available?).and_call_original
+        skip "run rake plates:download_models" unless PlateReader.available?
+
+        notice.user.update!(from_recognition: true)
+        notice.update_columns(registration: nil, brand: nil, color: nil)
+        allow(annotator).to receive(:read_vehicle).and_return(reading)
+      end
+
+      it "reads the vehicle from a crop without sending the whole photo" do
+        expect(annotator).not_to receive(:annotate_object)
+
+        job.perform(notice)
+
+        expect(notice.reload).to have_attributes(registration: "RD WN 200", brand: "Mercedes-Benz", color: "white")
+        expect(notice.data_sets.vehicle_crop.sole.data).to include("local_ocr" => "RDWN200", "ambiguous" => false)
+        expect(notice.suggested_registrations).to eql(["RD WN 200"])
+      end
+
+      it "keeps a registration entered by the user" do
+        notice.update_columns(registration: "HH XY 42")
+
+        job.perform(notice)
+
+        expect(notice.reload.registration).to eql("HH XY 42")
+      end
+
+      it "sends the whole photos when no plate is found" do
+        allow_any_instance_of(PlateReader).to receive(:detect).and_return([])
+        whole_photo = { "vehicles" => [{ "registration" => "RD WN 280", "brand" => "Mercedes-Benz", "color" => "white", "is_likely_subject" => true }] }
+        allow(annotator).to receive(:annotate_object).and_return(whole_photo)
+
+        job.perform(notice)
+
+        expect(notice.reload.registration).to eql("RD WN 280")
+        expect(annotator).not_to have_received(:read_vehicle)
+      end
     end
 
     it "should analyze the image without gemini" do
