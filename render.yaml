@@ -13,6 +13,25 @@ services:
       name: data
       mountPath: /var/lib/redis
       sizeGB: 1
+  - type: pserv
+    name: weg-li-vision
+    env: docker
+    rootDir: vision
+    plan: starter
+    region: frankfurt
+    numInstances: 1
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: GCS_BUCKET
+        value: weg-li-production
+      # Asked for once when the blueprint is applied: a key that can read the photo
+      # bucket, and the token the workers send (VISION_TOKEN in weg-li-production).
+      - key: GOOGLE_APPLICATION_CREDENTIALS
+        sync: false
+      - key: VISION_TOKEN
+        sync: false
   - type: web
     name: weg-li-web
     plan: standard
