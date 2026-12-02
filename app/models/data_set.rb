@@ -8,7 +8,7 @@ class DataSet < ApplicationRecord
   belongs_to :setable, polymorphic: true
   belongs_to :keyable, polymorphic: true
 
-  enum :kind, { google_vision: 0, exif: 1, car_ml: 2, geocoder: 3, proximity: 4, gemini: 5 }
+  enum :kind, { google_vision: 0, exif: 1, car_ml: 2, geocoder: 3, proximity: 4, gemini: 5, vehicle_crop: 6, redaction: 7 }
 
   def tbnrs
     case kind
@@ -26,6 +26,8 @@ class DataSet < ApplicationRecord
       return [] if vehicle.nil? || vehicle["registration"].blank?
 
       [vehicle["registration"]]
+    when "vehicle_crop"
+      [data["registration"]].compact_blank
     else
       raise "not supported by #{kind}"
     end
@@ -38,6 +40,8 @@ class DataSet < ApplicationRecord
       return [] if vehicle.nil? || vehicle["brand"].blank?
 
       [vehicle["brand"]]
+    when "vehicle_crop"
+      [data["brand"]].compact_blank
     else
       raise "not supported by #{kind}"
     end
@@ -50,6 +54,8 @@ class DataSet < ApplicationRecord
       return [] if vehicle.nil? || vehicle["color"].blank?
 
       [vehicle["color"]]
+    when "vehicle_crop"
+      [data["color"]].compact_blank
     else
       raise "not supported by #{kind}"
     end

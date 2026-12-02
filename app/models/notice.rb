@@ -57,6 +57,8 @@ class Notice < ApplicationRecord
   belongs_to :bulk_upload, optional: true
   belongs_to :blueprint, optional: true
   has_many_attached :photos
+  # Unredacted originals of redacted photos, only shown to the owner.
+  has_many_attached :original_photos
   has_many :replies, -> { order(created_at: :desc) }, dependent: :destroy
   has_many :data_sets, -> { order(created_at: :desc) }, dependent: :destroy, as: :setable
 
@@ -479,7 +481,8 @@ LIMIT 10
 
   def suggestions_from_data_sets(attribute)
     @suggestions_from_data_sets ||= {}
-    @suggestions_from_data_sets[attribute] ||= data_sets.gemini.flat_map(&attribute)
+    # The vehicle crop is read at full resolution, so its suggestions come first.
+    @suggestions_from_data_sets[attribute] ||= (data_sets.vehicle_crop.to_a + data_sets.gemini.to_a).flat_map(&attribute)
   end
 
   def attachments

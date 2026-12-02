@@ -8,13 +8,21 @@ class GeminiAnnotator
   end
 
   def annotate_object(uri)
-    call_api(request_body_with_uri(uri))
+    normalize_vehicles(call_api(request_body_with_uri(uri)))
   end
 
   def annotate_file(file_name = Rails.root.join("spec/fixtures/files/mercedes.jpg").to_s)
     image_bytes = File.binread(file_name)
     encoded = Base64.strict_encode64(image_bytes)
-    call_api(request_body_with_inline_data(encoded))
+    normalize_vehicles(call_api(request_body_with_inline_data(encoded)))
+  end
+
+  # Reads plate, brand and color from a JPEG crop around the vehicle's plate.
+  def read_vehicle(jpeg)
+    encoded = Base64.strict_encode64(jpeg)
+    result = call_api(request_body_with_inline_data(encoded, prompt: vehicle_prompt, schema: vehicle_schema))
+    result["registration"] = Vehicle.registration(result["registration"], country: result["country"]) if result
+    result
   end
 
   private
@@ -42,7 +50,7 @@ class GeminiAnnotator
     }
   end
 
-  def request_body_with_inline_data(encoded_image, mime_type: "image/jpeg")
+  def request_body_with_inline_data(encoded_image, mime_type: "image/jpeg", prompt: self.prompt, schema: response_schema)
     {
       contents: [{
         parts: [
@@ -51,14 +59,14 @@ class GeminiAnnotator
         ],
       }],
       service_tier: "standard",
-      generationConfig: generation_config,
+      generationConfig: generation_config(schema),
     }
   end
 
-  def generation_config
+  def generation_config(schema = response_schema)
     {
       responseMimeType: "application/json",
-      responseSchema: response_schema,
+      responseSchema: schema,
     }
   end
 
@@ -100,11 +108,43 @@ class GeminiAnnotator
       - color: Body color. Must be one of: #{Vehicle.colors.join(', ')}. Set to null if not determinable.
       - vehicle_type: Must be one of: #{Brand.kinds.keys.join(', ')}.
       - is_likely_subject: true if this vehicle is likely the main subject of the photo.
-      - country_code: the country code if it's a foreign plate (e.g. "D" for Germany, "F" for France), null if it's a German plate or not identifiable.
+      - country_code: ISO 3166-1 alpha-2 code of the issuing country if it's a foreign plate (e.g. "FR" for France, "PL" for Poland), null if it's a German plate or not identifiable.
 
       Return a JSON object with:
       - vehicles: Array of all vehicles, ordered by likelihood of being the main subject (most likely first).
     PROMPT
+  end
+
+  def vehicle_prompt
+    <<~PROMPT
+      This image shows a vehicle around its license plate, photographed in Germany.
+      Read the plate exactly as printed and identify the vehicle.
+
+      For German plates, write area code, letters and digits separated by single spaces,
+      plus an optional E or H suffix without space, e.g. "B X 2046", "M AB 123E", "HH ZY 7H".
+      The area code is separated from the letters by the round registration and inspection
+      seals; those seals are not characters. For other countries, write the plate as
+      printed with its own spacing. If you cannot read it with confidence, set readable to false
+      and give your best guess.
+
+      Return registration, country (ISO code, D for Germany), readable,
+      brand (manufacturer, e.g. "Mercedes-Benz", "BMW", "Volkswagen", null if not identifiable)
+      and color (body color, one of: #{Vehicle.colors.join(', ')}, null if not determinable).
+    PROMPT
+  end
+
+  def vehicle_schema
+    {
+      type: "OBJECT",
+      properties: {
+        registration: { type: "STRING", nullable: true },
+        country: { type: "STRING", nullable: true },
+        readable: { type: "BOOLEAN" },
+        brand: { type: "STRING", nullable: true },
+        color: { type: "STRING", nullable: true, enum: Vehicle.colors },
+      },
+      required: %w[registration country readable brand color],
+    }
   end
 
   def response_schema
@@ -139,18 +179,16 @@ class GeminiAnnotator
 
     result = JSON.parse(text)
     result["model_version"] = model
-
-    # Normalize plates via Vehicle.plate? (handles OCR errors, district disambiguation)
-    Array(result["vehicles"]).each do |vehicle|
-      next if vehicle["registration"].blank?
-
-      matched = Vehicle.plate?(vehicle["registration"])
-      vehicle["registration"] = matched.first if matched
-    end
-
     result
   rescue JSON::ParserError => e
     raise HTTP::ResponseError.new, "Response malformed: #{e.message} (#{response.body})"
+  end
+
+  def normalize_vehicles(result)
+    Array(result&.dig("vehicles")).each do |vehicle|
+      vehicle["registration"] = Vehicle.registration(vehicle["registration"], country: vehicle["country_code"])
+    end
+    result
   end
 
   def client

@@ -96,6 +96,8 @@ Rails.application.routes.draw do
       patch :analyze
       patch :reanalyze
       patch :purge
+      patch :redact
+      patch :restore
       patch :upload
       patch :merge
     end

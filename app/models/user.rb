@@ -21,6 +21,8 @@ class User < ApplicationRecord
     "gemini-3.1-flash-lite" => 1,
     "no_analyzer" => 2,
   }
+  # Hiding bystanders' plates and faces: only on request, or automatically after analysis.
+  enum :photo_redaction, { manual: 0, blur: 1, mask: 2 }, prefix: true
 
   geocoded_by :geocode_address, language: proc { |_model| I18n.locale }, no_annotations: true
   after_validation :geocode, if: :geocode_address_changed?

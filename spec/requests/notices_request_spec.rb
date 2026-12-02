@@ -225,6 +225,27 @@ describe "notices", type: :request do
     end
   end
 
+  context "PATCH :redact and :restore" do
+    before do
+      vision = instance_double(VisionClient, analyze: { "plates" => [], "faces" => [{ "box" => [10, 10, 50, 50] }] })
+      allow(vision).to receive(:redact).and_return("redacted")
+      allow(VisionClient).to receive(:new).and_return(vision)
+    end
+
+    it "redacts a photo and restores the original" do
+      photo = notice.photos.first
+      checksum = photo.blob.checksum
+
+      patch redact_notice_path(notice, photo_id: photo.id, mode: "mask")
+      expect(response).to be_redirect
+      expect(photo.reload.blob.checksum).not_to eql(checksum)
+
+      patch restore_notice_path(notice, photo_id: photo.id)
+      expect(response).to be_redirect
+      expect(photo.reload.blob.checksum).to eql(checksum)
+    end
+  end
+
   context "PATCH :mail" do
     it "sends a mail to recipient" do
       expect do
