@@ -8,7 +8,6 @@ describe AnalyzerJob do
 
     before do
       stub_request(:get, /images\.weg\.li/).to_return(status: 200, body: file_fixture("mercedes.jpg").read)
-      allow(PlateReader).to receive(:available?).and_return(false)
     end
 
     it "should analyze the image" do
@@ -47,31 +46,68 @@ describe AnalyzerJob do
       }.by(2)
     end
 
-    context "with plate reading" do
+    context "with the vision service" do
       let(:annotator) { instance_double(GeminiAnnotator) }
       let(:job) { AnalyzerJob.new.tap { |job| allow(job).to receive(:gemini_annotator).and_return(annotator) } }
       let(:reading) { { "registration" => "RD WN 200", "country" => "D", "readable" => true, "brand" => "Mercedes-Benz", "color" => "white" } }
+      let(:whole_photo) { { "vehicles" => [{ "registration" => "RD WN 280", "brand" => "Mercedes-Benz", "color" => "white", "is_likely_subject" => true }] } }
+      let(:crop) { Base64.strict_encode64("vehicle crop") }
+
+      def candidate(text, box: [1739, 2375, 2270, 2565], crop: self.crop)
+        { "photo" => 0, "box" => box, "text" => text, "confidence" => 0.9, "crop" => crop }
+      end
+
+      def analysis(candidates:, ambiguous: false)
+        plates = candidates.map { |c| c.except("crop") }
+        { "plates" => plates, "faces" => [], "ambiguous" => ambiguous, "candidates" => candidates }
+      end
+
+      def stub_vision(body, status: 200)
+        stub_request(:post, "http://vision.test/analyze")
+          .with(headers: { "Authorization" => "Bearer vision-token" })
+          .to_return(status:, body: body.to_json, headers: { "Content-Type" => "application/json" })
+      end
+
+      around do |example|
+        ENV["VISION_URL"] = "http://vision.test"
+        ENV["VISION_TOKEN"] = "vision-token"
+        example.run
+      ensure
+        ENV.delete("VISION_URL")
+        ENV.delete("VISION_TOKEN")
+      end
 
       before do
-        allow(PlateReader).to receive(:available?).and_call_original
-        skip "run rake plates:download_models" unless PlateReader.available?
-
         notice.user.update!(from_recognition: true)
         notice.update_columns(registration: nil, brand: nil, color: nil)
         allow(annotator).to receive(:read_vehicle).and_return(reading)
       end
 
-      it "reads the vehicle from a crop without sending the whole photo" do
+      it "reads the vehicle from the crop without sending the whole photo" do
+        stub_vision(analysis(candidates: [candidate("RDWN200")]))
         expect(annotator).not_to receive(:annotate_object)
 
         job.perform(notice)
 
+        expect(annotator).to have_received(:read_vehicle).with("vehicle crop")
         expect(notice.reload).to have_attributes(registration: "RD WN 200", brand: "Mercedes-Benz", color: "white")
+        expect(notice.data_sets.vehicle_crop.sole).to have_attributes(keyable: notice.photos.first)
         expect(notice.data_sets.vehicle_crop.sole.data).to include("local_ocr" => "RDWN200", "ambiguous" => false)
         expect(notice.suggested_registrations).to eql(["RD WN 200"])
       end
 
+      it "breaks a tie with the whole-photo reading" do
+        stub_vision(analysis(ambiguous: true, candidates: [candidate("HHXY42", crop: Base64.strict_encode64("other")), candidate("RDWN280")]))
+        allow(annotator).to receive(:annotate_object).and_return(whole_photo)
+
+        job.perform(notice)
+
+        expect(annotator).to have_received(:read_vehicle).with("vehicle crop")
+        expect(notice.data_sets.vehicle_crop.sole.data).to include("local_ocr" => "RDWN280", "ambiguous" => true)
+      end
+
       it "keeps a registration entered by the user" do
+        stub_vision(analysis(candidates: [candidate("RDWN200")]))
         notice.update_columns(registration: "HH XY 42")
 
         job.perform(notice)
@@ -80,14 +116,22 @@ describe AnalyzerJob do
       end
 
       it "sends the whole photos when no plate is found" do
-        allow_any_instance_of(PlateReader).to receive(:detect).and_return([])
-        whole_photo = { "vehicles" => [{ "registration" => "RD WN 280", "brand" => "Mercedes-Benz", "color" => "white", "is_likely_subject" => true }] }
+        stub_vision(analysis(candidates: []))
         allow(annotator).to receive(:annotate_object).and_return(whole_photo)
 
         job.perform(notice)
 
         expect(notice.reload.registration).to eql("RD WN 280")
         expect(annotator).not_to have_received(:read_vehicle)
+      end
+
+      it "sends the whole photos when the service fails" do
+        stub_vision({ detail: "boom" }, status: 500)
+        allow(annotator).to receive(:annotate_object).and_return(whole_photo)
+
+        job.perform(notice)
+
+        expect(notice.reload.registration).to eql("RD WN 280")
       end
     end
 

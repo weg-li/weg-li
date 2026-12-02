@@ -34,5 +34,3 @@ yarn-debug.log*
 .yarn-integrity
 /bkat/TBKAT.DAT
 .vscode/
-
-/vendor/plate_models

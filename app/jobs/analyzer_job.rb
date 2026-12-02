@@ -70,32 +70,30 @@ class AnalyzerJob < ApplicationJob
   end
 
   # Reads plate, brand and color from a full-resolution crop around the offender's
-  # plate, which is found locally. Whole photos are only sent to the model when no
-  # plate is found, or to decide between two equally likely vehicles.
+  # plate, found by the vision service. Whole photos are only sent to the model when
+  # no plate is found, to decide between two equally likely vehicles, or when the
+  # service is not configured or unavailable.
   def handle_gemini
     return if @notice.user.no_analyzer?
-    return annotate_photos unless PlateReader.available?
+    return annotate_photos unless VisionClient.configured?
 
-    Dir.mktmpdir("plates") do |dir|
-      paths = download_photos(dir)
-      reader = PlateReader.new
-      subject = reader.choose_subject(paths.flat_map { |photo, path| reader.detect(path, photo:) })
-      next annotate_photos if subject.nil?
+    analysis = vision_client.analyze(@notice.photos.to_a)
+    candidates = analysis["candidates"]
+    return annotate_photos if candidates.empty?
 
-      plate = subject.plate
-      if subject.ambiguous && (registration = annotate_photos(apply: false))
-        plate = subject.candidates.find { |candidate| PlateReader.same_plate?(candidate.text, registration) } || plate
-      end
-
-      result = gemini_annotator(@notice.user.analyzer).read_vehicle(reader.vehicle_jpeg(paths[plate.photo], plate.box))
-      next if result.blank?
-
-      data = result.merge("local_ocr" => plate.text, "box" => plate.box, "ambiguous" => subject.ambiguous)
-      data_set = @notice.data_sets.create!(data:, kind: :vehicle_crop, keyable: plate.photo)
-      apply_registrations(@notice, data_set.registrations, data_set) if data_set.registrations.present?
+    candidate = candidates.first
+    if analysis["ambiguous"] && (registration = annotate_photos(apply: false))
+      candidate = candidates.find { |c| Vehicle.same_plate?(c["text"], registration) } || candidate
     end
-  rescue MiniMagick::Error, OnnxRuntime::Error
-    Appsignal.increment_counter("analyzer_job.plate_reader_error", 1)
+
+    result = gemini_annotator(@notice.user.analyzer).read_vehicle(Base64.decode64(candidate["crop"]))
+    return if result.blank?
+
+    data = result.merge("local_ocr" => candidate["text"], "box" => candidate["box"], "ambiguous" => analysis["ambiguous"])
+    data_set = @notice.data_sets.create!(data:, kind: :vehicle_crop, keyable: candidate["photo"])
+    apply_registrations(@notice, data_set.registrations, data_set) if data_set.registrations.present?
+  rescue VisionClient::Error
+    Appsignal.increment_counter("analyzer_job.vision_error", 1)
     annotate_photos if @notice.data_sets.gemini.none?
   rescue HTTP::TimeoutError
     Appsignal.increment_counter("analyzer_job.timeout", 1, model: @notice.user.analyzer)
@@ -131,14 +129,6 @@ class AnalyzerJob < ApplicationJob
     nil
   end
 
-  def download_photos(dir)
-    @notice.photos.to_h do |photo|
-      path = File.join(dir, "#{photo.id}#{photo.filename.extension_with_delimiter}")
-      File.binwrite(path, photo.download)
-      [photo, path]
-    end
-  end
-
   def finalize
     @notice.status = :open
     @notice.apply_blueprint
@@ -153,6 +143,10 @@ class AnalyzerJob < ApplicationJob
       notice.brand ||= data_set.brands.first
       notice.color ||= data_set.colors.first
     end
+  end
+
+  def vision_client
+    @vision_client ||= VisionClient.new
   end
 
   def gemini_annotator(model = nil)

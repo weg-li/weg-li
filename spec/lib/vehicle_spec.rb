@@ -80,6 +80,13 @@ describe Vehicle do
     expect(Vehicle.registration(" ", country: "PL")).to be_nil
   end
 
+  it "matches readings of the same plate" do
+    expect(Vehicle.same_plate?("B AB 123", "BAB128")).to be(true)
+    expect(Vehicle.same_plate?("(PL) CG 9121A", "CG9121A")).to be(true)
+    expect(Vehicle.same_plate?("B AB 123", "HH XY 99")).to be(false)
+    expect(Vehicle.same_plate?("B1", "B1")).to be(false)
+  end
+
   it "most likely" do
     plates = [
       ["RD WN 200", 1.0],
