@@ -67,18 +67,26 @@ uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt py
 VISION_TOKEN=dev ALLOW_URLS=1 .venv/bin/uvicorn app:app --reload
 ```
 
-## Deployment (Cloud Run)
+## Deployment (Render)
 
-The service account needs read access to the photo bucket (`roles/storage.objectViewer`).
+The service is the private service `weg-li-vision` in `render.yaml` and deploys on every
+push to `master`. One-time setup:
 
-```sh
-gcloud run deploy weg-li-vision --source vision --project weg-li --region europe-west3 \
-  --memory 1Gi --cpu 1 --concurrency 1 --min-instances 0 --max-instances 4 \
-  --set-env-vars GCS_BUCKET=weg-li-production --set-secrets VISION_TOKEN=vision-token:latest
-```
+1. Create a random token, e.g. `openssl rand -hex 32`.
+2. Apply the blueprint in the Render dashboard. It asks for two values for `weg-li-vision`:
+   - `GOOGLE_APPLICATION_CREDENTIALS`: a service account key (the JSON itself) that can
+     read the photo bucket. The app's existing key works; a separate key with only
+     `roles/storage.objectViewer` on `weg-li-production` is tighter.
+   - `VISION_TOKEN`: the token from step 1.
+3. Add to the `weg-li-production` env group, so the workers can reach the service:
+   - `VISION_TOKEN`: the same token
+   - `VISION_URL`: the service's internal address from its Render page, e.g.
+     `http://weg-li-vision:8080`
 
-At about 33,000 notices a month this needs roughly 28,000 vCPU seconds, within Cloud
-Run's free tier. The image also runs as-is on Render or other container hosts.
+Without `VISION_URL`, the analyzer keeps using whole-photo analysis.
+
+At about 33,000 notices a month the Starter instance (512 MB) has room to spare: about
+0.85 s of CPU and 400 MB peak per notice, one notice at a time.
 
 ## Rails integration
 

@@ -9,6 +9,7 @@ outside production, by URL. Requests need `Authorization: Bearer $VISION_TOKEN`.
 
 import base64
 import hmac
+import json
 import os
 import threading
 from functools import cache
@@ -53,7 +54,13 @@ def authorize(authorization: str = Header("")):
 def bucket():
     from google.cloud import storage
 
-    return storage.Client().bucket(os.environ["GCS_BUCKET"])
+    # The Rails app keeps the service account key itself in this variable, not a path to it.
+    credentials = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "")
+    if credentials.lstrip().startswith("{"):
+        client = storage.Client.from_service_account_info(json.loads(credentials))
+    else:
+        client = storage.Client()
+    return client.bucket(os.environ["GCS_BUCKET"])
 
 
 def fetch(photo: PhotoRef):
