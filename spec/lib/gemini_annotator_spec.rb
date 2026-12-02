@@ -98,6 +98,14 @@ describe GeminiAnnotator do
       expect(result["vehicles"].first["registration"]).to eql("B JJ 188E")
     end
 
+    it "keeps foreign plates as printed with their country" do
+      vehicle = { registration: "CG 9121A", brand: "Opel", color: "gray", vehicle_type: "car", is_likely_subject: true, country_code: "PL" }
+      body = { candidates: [{ content: { parts: [{ text: { vehicles: [vehicle] }.to_json }] } }] }
+      stub_request(:post, api_url).to_return(status: 200, body: body.to_json, headers: { "Content-Type" => "application/json" })
+
+      expect(subject.annotate_file["vehicles"].first["registration"]).to eql("(PL) CG 9121A")
+    end
+
     it "returns nil on API error" do
       stub_request(:post, api_url).to_return(status: 400, body: "Bad request")
 
@@ -214,6 +222,32 @@ describe GeminiAnnotator do
 
       subject.annotate_file
       expect(WebMock).to have_requested(:post, /gemini-2.5-flash/)
+    end
+  end
+
+  describe "#read_vehicle" do
+    def stub_reading(reading)
+      body = { candidates: [{ content: { parts: [{ text: reading.to_json }] } }] }
+      stub_request(:post, api_url).to_return(status: 200, body: body.to_json, headers: { "Content-Type" => "application/json" })
+    end
+
+    it "reads plate, brand and color and keeps historic suffixes" do
+      stub_reading(registration: "D AK 313H", country: "D", readable: true, brand: "Mercedes-Benz", color: "beige")
+
+      result = subject.read_vehicle(file_fixture("mercedes.jpg").binread)
+
+      expect(result).to include("registration" => "D AK 313H", "brand" => "Mercedes-Benz", "color" => "beige", "model_version" => model)
+      expect(WebMock).to(have_requested(:post, api_url).with do |req|
+        body = JSON.parse(req.body)
+        body.dig("contents", 0, "parts", 1, "text").include?("vehicle around its license plate") &&
+          body.dig("generationConfig", "responseSchema", "required") == %w[registration country readable brand color]
+      end)
+    end
+
+    it "prefixes foreign plates with their country" do
+      stub_reading(registration: "CG 9121A", country: "PL", readable: true, brand: "Opel", color: "gray")
+
+      expect(subject.read_vehicle("jpeg")["registration"]).to eql("(PL) CG 9121A")
     end
   end
 end

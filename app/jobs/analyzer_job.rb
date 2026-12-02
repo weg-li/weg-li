@@ -69,8 +69,42 @@ class AnalyzerJob < ApplicationJob
     @notice.save_incomplete!
   end
 
+  # Reads plate, brand and color from a full-resolution crop around the offender's
+  # plate, found by the vision service. Whole photos are only sent to the model when
+  # no plate is found, to decide between two equally likely vehicles, or when the
+  # service is not configured or unavailable.
   def handle_gemini
     return if @notice.user.no_analyzer?
+    return annotate_photos unless VisionClient.configured?
+
+    analysis = vision_client.analyze(@notice.photos.to_a)
+    candidates = analysis["candidates"]
+    return annotate_photos if candidates.empty?
+
+    candidate = candidates.first
+    if analysis["ambiguous"] && (registration = annotate_photos(apply: false))
+      candidate = candidates.find { |c| Vehicle.same_plate?(c["text"], registration) } || candidate
+    end
+
+    result = gemini_annotator(@notice.user.analyzer).read_vehicle(Base64.decode64(candidate["crop"]))
+    return if result.blank?
+
+    data = result.merge("local_ocr" => candidate["text"], "box" => candidate["box"], "ambiguous" => analysis["ambiguous"])
+    data_set = @notice.data_sets.create!(data:, kind: :vehicle_crop, keyable: candidate["photo"])
+    apply_registrations(@notice, data_set.registrations, data_set) if data_set.registrations.present?
+  rescue VisionClient::Error
+    Appsignal.increment_counter("analyzer_job.vision_error", 1)
+    annotate_photos if @notice.data_sets.gemini.none?
+  rescue HTTP::TimeoutError
+    Appsignal.increment_counter("analyzer_job.timeout", 1, model: @notice.user.analyzer)
+  rescue HTTP::ResponseError
+    Appsignal.increment_counter("analyzer_job.response_error", 1, model: @notice.user.analyzer)
+  ensure
+    @notice.save_incomplete!
+  end
+
+  # Sends whole photos until one shows a readable plate; returns that registration.
+  def annotate_photos(apply: true)
     gemini_model = @notice.user.analyzer
 
     @notice.photos.each do |photo|
@@ -82,16 +116,17 @@ class AnalyzerJob < ApplicationJob
 
       registrations = data_set.registrations
       if registrations.present?
-        apply_registrations(@notice, registrations, data_set)
-        break
+        apply_registrations(@notice, registrations, data_set) if apply
+        return registrations.first
       end
     end
+    nil
   rescue HTTP::TimeoutError
     Appsignal.increment_counter("analyzer_job.timeout", 1, model: gemini_model)
+    nil
   rescue HTTP::ResponseError
     Appsignal.increment_counter("analyzer_job.response_error", 1, model: gemini_model)
-  ensure
-    @notice.save_incomplete!
+    nil
   end
 
   def finalize
@@ -108,6 +143,10 @@ class AnalyzerJob < ApplicationJob
       notice.brand ||= data_set.brands.first
       notice.color ||= data_set.colors.first
     end
+  end
+
+  def vision_client
+    @vision_client ||= VisionClient.new
   end
 
   def gemini_annotator(model = nil)

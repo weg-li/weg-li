@@ -218,7 +218,7 @@ class NoticesController < ApplicationController
     @notice = current_user.notices.from_param(params[:id])
     @photo = @notice.photos.find(params[:photo_id])
     @exif = @notice.data_sets.exif.find_by(keyable: @photo)
-    @recognition = @notice.data_sets.gemini.find_by(keyable: @photo)
+    @recognition = @notice.data_sets.where(kind: %i[vehicle_crop gemini]).order(kind: :desc).find_by(keyable: @photo)
     @geolocation = @notice.data_sets.geocoder.find_by(keyable: @photo)
     @proximity = @notice.data_sets.proximity.find_by(keyable: @photo)
   end
