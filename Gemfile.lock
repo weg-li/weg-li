@@ -332,7 +332,6 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-gnu)
       racc (~> 1.4)
-    numo-narray-alt (0.12.0)
     oauth (1.1.9)
       anonymous_loader (~> 0.1, >= 0.1.5)
       auth-sanitizer (~> 0.2, >= 0.2.5)
@@ -387,14 +386,6 @@ GEM
       cgi
       omniauth-oauth (~> 1.2)
       rack
-    onnxruntime (0.11.9)
-      ffi
-    onnxruntime (0.11.9-aarch64-linux)
-      ffi
-    onnxruntime (0.11.9-arm64-darwin)
-      ffi
-    onnxruntime (0.11.9-x86_64-linux)
-      ffi
     openssl (4.0.2)
     os (1.1.4)
     ostruct (0.6.3)
@@ -706,7 +697,6 @@ DEPENDENCIES
   net-pop
   net-sftp
   net-smtp
-  numo-narray-alt
   omniauth (>= 2.0)
   omniauth-amazon!
   omniauth-apple
@@ -715,7 +705,6 @@ DEPENDENCIES
   omniauth-rails_csrf_protection (>= 1.0)
   omniauth-telegram
   omniauth-twitter
-  onnxruntime
   openssl
   ostruct
   paper_trail

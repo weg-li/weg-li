@@ -49,6 +49,13 @@ class Vehicle
   # foreign plates as printed with their ISO country code, e.g. "(PL) CG 9121A".
   # German layout is only applied when it keeps every character, so plates the
   # patterns do not know (H suffix, new districts) stay as read.
+  # Whether two readings are the same plate, allowing for two misread characters and
+  # ignoring spacing and country prefixes like "(PL) ".
+  def self.same_plate?(text, other)
+    text = text.to_s.upcase.gsub(/[^A-Z0-9ÄÖÜ]/, "")
+    text.length >= 4 && DidYouMean::Levenshtein.distance(text, other.to_s.upcase.gsub(/[^A-Z0-9ÄÖÜ]/, "")) <= 2
+  end
+
   def self.registration(text, country: nil)
     text = text.to_s.strip.upcase
     return if text.blank?
