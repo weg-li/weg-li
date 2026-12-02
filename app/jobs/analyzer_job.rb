@@ -106,11 +106,11 @@ class AnalyzerJob < ApplicationJob
 
   # Hides bystanders' plates and faces if the user asked for it in their settings.
   def handle_redaction
-    return if @notice.user.photo_redaction_manual? || !PhotoRedactor.available?
+    return if @notice.user.photo_redaction_manual? || !NoticeRedactor.available?
 
     redactor = NoticeRedactor.new(@notice)
     @notice.photos.each { |photo| redactor.redact(photo, @notice.user.photo_redaction) }
-  rescue MiniMagick::Error, OnnxRuntime::Error
+  rescue VisionClient::Error
     Appsignal.increment_counter("analyzer_job.redaction_error", 1)
   end
 

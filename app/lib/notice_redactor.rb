@@ -5,6 +5,12 @@
 # analysis data stays attached. The original blob is kept privately as one of the
 # notice's original_photos and can be restored.
 class NoticeRedactor
+  MODES = %w[blur mask].freeze
+
+  def self.available?
+    VisionClient.configured?
+  end
+
   def initialize(notice)
     @notice = notice
   end
@@ -19,12 +25,11 @@ class NoticeRedactor
   end
 
   def redact(photo, mode)
+    raise ArgumentError, "Unknown redaction mode #{mode}" unless MODES.include?(mode)
+
     source = original(photo)&.blob || photo.blob
-    redactor = PhotoRedactor.new
-    jpeg, regions = source.open do |file|
-      regions = redactor.regions(file.path, keep: offender_plates)
-      [redactor.apply(file.path, regions, mode), regions]
-    end
+    regions = regions(source)
+    jpeg = vision.redact(source, regions, mode)
     blob = ActiveStorage::Blob.create_and_upload!(io: StringIO.new(jpeg), filename: photo.filename.to_s, content_type: "image/jpeg")
 
     previous = photo.blob
@@ -63,8 +68,21 @@ class NoticeRedactor
     @notice.data_sets.redaction.find_by(keyable: photo)
   end
 
+  # Every plate except the offender's, and every face. Without a known offender
+  # plate, plates are left alone so it cannot be hidden by mistake.
+  def regions(source)
+    analysis = vision.analyze([source])
+    keep = offender_plates
+    plates = keep.empty? ? [] : analysis["plates"].reject { |plate| keep.any? { |text| Vehicle.same_plate?(plate["text"], text) } }
+    (plates + analysis["faces"]).pluck("box")
+  end
+
+  def vision
+    @vision ||= VisionClient.new
+  end
+
   # Plates that stay readable: the registration on the notice and the offender's
-  # plate as read locally. Without either, PhotoRedactor leaves all plates alone.
+  # plate as read by the vision service.
   def offender_plates
     [@notice.registration, @notice.data_sets.vehicle_crop.first&.data&.dig("local_ocr")].compact_blank
   end

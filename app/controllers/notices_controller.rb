@@ -226,7 +226,7 @@ class NoticesController < ApplicationController
   def redact
     notice = current_user.notices.active.from_param(params[:id])
     photo = notice.photos.find(params[:photo_id])
-    mode = PhotoRedactor::MODES.include?(params[:mode]) ? params[:mode] : PhotoRedactor::MODES.first
+    mode = NoticeRedactor::MODES.include?(params[:mode]) ? params[:mode] : NoticeRedactor::MODES.first
     NoticeRedactor.new(notice).redact(photo, mode)
 
     redirect_back(fallback_location: notice_path(notice), notice: t("notices.redacted"))

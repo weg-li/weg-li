@@ -226,7 +226,11 @@ describe "notices", type: :request do
   end
 
   context "PATCH :redact and :restore" do
-    before { allow_any_instance_of(PhotoRedactor).to receive(:regions).and_return([[10, 10, 50, 50]]) }
+    before do
+      vision = instance_double(VisionClient, analyze: { "plates" => [], "faces" => [{ "box" => [10, 10, 50, 50] }] })
+      allow(vision).to receive(:redact).and_return("redacted")
+      allow(VisionClient).to receive(:new).and_return(vision)
+    end
 
     it "redacts a photo and restores the original" do
       photo = notice.photos.first

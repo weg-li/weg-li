@@ -38,8 +38,8 @@
                     = link_to(rails_blob_path(original, disposition: "attachment"), class: 'btn btn-sm btn-default', title: 'Original herunterladen') do
                       span.glyphicon.glyphicon-download-alt>
                       | Original herunterladen
-                  - elsif PhotoRedactor.available?
-                    - PhotoRedactor::MODES.each do |mode|
+                  - elsif NoticeRedactor.available?
+                    - NoticeRedactor::MODES.each do |mode|
                       = link_to(redact_notice_path(notice, photo_id: photo.id, mode:), method: :patch, class: 'btn btn-sm btn-default', title: 'Andere Kennzeichen und Gesichter unkenntlich machen') do
                         span.glyphicon.glyphicon-eye-close>
                         = mode == "mask" ? "Schwärzen" : "Weichzeichnen"
