@@ -1,0 +1,46 @@
+name: plate codes
+
+# Checks the KBA list of area codes monthly and opens (or updates) a pull request
+# when codes are missing from config/data/plates.json.
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Install pdftotext
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Add missing codes
+        run: bundle exec rake plates:sync_codes | tee codes.txt
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet config/data/plates.json; then exit 0; fi
+          branch=plate-codes-sync
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "fix: add new German plate area codes" config/data/plates.json
+          git push --force origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            {
+              echo "The KBA list of area codes has codes that are missing in plates.json:"
+              echo
+              sed 's/^/- /' codes.txt
+              echo
+              echo "Names are taken from the KBA list as is. Source: https://www.kba.de/SharedDocs/Downloads/DE/Presse/kfz_kennzeichenliste_faltblatt.pdf"
+            } > body.md
+            gh pr create --head "$branch" --title "Add new German plate area codes" --body-file body.md
+          fi
