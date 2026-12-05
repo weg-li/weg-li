@@ -5,6 +5,9 @@
 - if description
   .well.well-sm.callout-primary= description
 
+.well.well-sm.callout-warning
+  | Nutzer in <strong>Trier</strong> sind angehalten Beweisfotos mit Datum und Uhrzeit zu versehen! Wir werden in kürze eine Funktion bereitstellen, die das automatisch erledigt.
+
 .well
   = form.label :photos, class: "control-label control-label-required"
   = form.file_field :photos, id: 'fileupload', required: required, multiple: true, accept: "image/jpeg", direct_upload: true, class: "form-control-file input-droppable", upload_limit: upload_limit
