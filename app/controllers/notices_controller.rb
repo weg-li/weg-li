@@ -218,9 +218,26 @@ class NoticesController < ApplicationController
     @notice = current_user.notices.from_param(params[:id])
     @photo = @notice.photos.find(params[:photo_id])
     @exif = @notice.data_sets.exif.find_by(keyable: @photo)
-    @recognition = @notice.data_sets.gemini.find_by(keyable: @photo)
+    @recognition = @notice.data_sets.where(kind: %i[vehicle_crop gemini]).order(kind: :desc).find_by(keyable: @photo)
     @geolocation = @notice.data_sets.geocoder.find_by(keyable: @photo)
     @proximity = @notice.data_sets.proximity.find_by(keyable: @photo)
+  end
+
+  def redact
+    notice = current_user.notices.active.from_param(params[:id])
+    photo = notice.photos.find(params[:photo_id])
+    mode = NoticeRedactor::MODES.include?(params[:mode]) ? params[:mode] : NoticeRedactor::MODES.first
+    NoticeRedactor.new(notice).redact(photo, mode)
+
+    redirect_back(fallback_location: notice_path(notice), notice: t("notices.redacted"))
+  end
+
+  def restore
+    notice = current_user.notices.active.from_param(params[:id])
+    photo = notice.photos.find(params[:photo_id])
+    NoticeRedactor.new(notice).restore(photo)
+
+    redirect_back(fallback_location: notice_path(notice), notice: t("notices.restored"))
   end
 
   def destroy
@@ -330,6 +347,7 @@ class NoticesController < ApplicationController
   def purge
     notice = current_user.notices.active.from_param(params[:id])
     photo = notice.photos.find(params[:photo_id])
+    NoticeRedactor.new(notice).discard(photo)
     photo.purge_later
 
     respond_to do |format|

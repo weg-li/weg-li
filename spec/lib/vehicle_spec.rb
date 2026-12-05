@@ -70,6 +70,23 @@ describe Vehicle do
     expect(Vehicle.normalize("HÜB AB 123", text_divider: "-")).to eql("HÜB-AB 123")
   end
 
+  it "stores registrations by country" do
+    expect(Vehicle.registration("hh-ab 123")).to eql("HH AB 123")
+    expect(Vehicle.registration("BN X 1681 E", country: "DE")).to eql("BN X 1681E")
+    expect(Vehicle.registration("D AK 313H", country: "D")).to eql("D AK 313H")
+    expect(Vehicle.registration("LRO NP 16")).to eql("LRO NP 16")
+    expect(Vehicle.registration("CG 9121A", country: "pl")).to eql("(PL) CG 9121A")
+    expect(Vehicle.registration("AB-123-CD", country: "FRA")).to eql("AB-123-CD")
+    expect(Vehicle.registration(" ", country: "PL")).to be_nil
+  end
+
+  it "matches readings of the same plate" do
+    expect(Vehicle.same_plate?("B AB 123", "BAB128")).to be(true)
+    expect(Vehicle.same_plate?("(PL) CG 9121A", "CG9121A")).to be(true)
+    expect(Vehicle.same_plate?("B AB 123", "HH XY 99")).to be(false)
+    expect(Vehicle.same_plate?("B1", "B1")).to be(false)
+  end
+
   it "most likely" do
     plates = [
       ["RD WN 200", 1.0],

@@ -238,6 +238,7 @@ class Api::NoticesController < Api::ApplicationController
   def destroy_photo
     notice = current_user.notices.active.from_param(params[:id])
     photo = notice.photos.find(params[:photo_id])
+    NoticeRedactor.new(notice).discard(photo)
     photo.purge_later
     notice.save_incomplete!
 

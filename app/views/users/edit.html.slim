@@ -119,6 +119,12 @@
             | 
               Wähle den Analyse-Dienst für die automatische Erkennung von Kennzeichen und weiteren Inhalten auf den Beweisfotos aus.
 
+          = form.label :photo_redaction, class: "control-label"
+          = form.select :photo_redaction, User.photo_redactions.keys.map { |key| [t("users.photo_redaction.#{key}"), key] }, {}, class: "form-control", data: {'select2-disabled' => true}
+          = hint do
+            | 
+              Andere Kennzeichen als das des gemeldeten Fahrzeugs und Gesichter werden auf den Beweisfotos weichgezeichnet oder geschwärzt, bevor sie verschickt oder geteilt werden. Das Original bleibt für Dich gespeichert.
+
         .panel-footer.clearfix
           .pull-right
             = form.submit "speichern", class: "btn btn-success"
