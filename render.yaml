@@ -1,7 +1,7 @@
 databases:
   - name: weg-li-postgres
     databaseName: weg_li_postgres
-    plan: standard
+    plan: pro-4gb
 services:
   - type: pserv
     name: weg-li-redis
