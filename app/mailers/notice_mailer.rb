@@ -21,7 +21,7 @@ class NoticeMailer < ApplicationMailer
     elsif @district.wuppertal?
       SftpJob.perform_later(notice)
     else
-      photos.each do |photo|
+      @notice.photos.each do |photo|
         if @district.trier?
           photo_date = @notice.data_sets.exif.where(keyable: nil).take&.date_time || @notice.start_date
           text = photo_date.strftime("%d.%m.%Y %H:%M")
