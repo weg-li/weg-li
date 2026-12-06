@@ -123,6 +123,7 @@
                       = link_to url_for(@table_params.merge(filter: :remove))
                         span.glyphicon.glyphicon-remove>
                         | kein Filter
+              th
                 .dropdown
                   button class="btn btn-default btn-xs dropdown-toggle" type="button" data-toggle="dropdown"
                     => @table_params.dig(:filter, :tag).presence || "Tags"
@@ -131,7 +132,12 @@
                     - @tags.each do |tag_name|
                       li
                         = link_to url_for(@table_params.deep_merge(filter: { tag: tag_name }))
-                          = tag_name
+                          = tag.span(tag_name, class: 'label label-primary')
+                    li role="separator" class="divider"
+                    li
+                      = link_to url_for(@table_params.merge(filter: :remove))
+                        span.glyphicon.glyphicon-remove>
+                        | kein Filter
           tbody
             - if @notices.present?
               - @notices.each do |notice|
@@ -160,9 +166,16 @@
                   td
                     = link_to_notice(notice) do
                       = render 'status', status: notice.status
+                  td
+                    - if notice.tags.present?
+                      - notice.tags.each do |t|
+                        = link_to url_for(@table_params.deep_merge(filter: { tag: t.name })) do
+                          = tag.span(t, class: 'label label-primary')
+                    - else
+                      span.text-muted -
             - else
               tr
-                td(colspan=6)
+                td(colspan=7)
                   strong Keine Meldungen gefunden!
                   - if @table_params[:search][:term].present?
                     =<> tag.span(@table_params[:search][:term], class: 'label label-primary')

@@ -220,7 +220,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_18_090000) do
     t.integer "severity", default: 0
     t.string "location"
     t.datetime "sent_at", precision: nil
-    t.geography "lonlat", limit: {:srid=>4326, :type=>"st_point", :geographic=>true}
+    t.geography "lonlat", limit: {srid: 4326, type: "st_point", geographic: true}
     t.string "tbnr"
     t.datetime "end_date", precision: nil
     t.boolean "archived", default: false, null: false
