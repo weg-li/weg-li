@@ -213,6 +213,12 @@
                   = button_tag name: :bulk_action, value: :destroy, type: :submit, class: 'btn btn-link', data: { confirm: 'Die Meldungen endgültig löschen?' }
                     span.glyphicon.glyphicon-trash>
                     span bei Auswahl endgültig löschen
+            .form-inline style="display: inline-flex; align-items: center; gap: 8px; margin-left: 12px;"
+              = label_tag :bulk_tag_name, "Tag zu Auswahl hinzufügen", class: "sr-only"
+              = select_tag :tag_name, options_for_select(@tags), include_blank: "Tag auswählen oder neu eingeben", id: "bulk_tag_name", class: "form-control tag-input", data: { placeholder: "Tag auswählen oder neu eingeben" }
+              = button_tag name: :bulk_action, value: :tag, type: :submit, class: "btn btn-primary btn-sm"
+                span.glyphicon.glyphicon-tags>
+                | Tag anwenden
 
   .text-center
     = paginate @notices

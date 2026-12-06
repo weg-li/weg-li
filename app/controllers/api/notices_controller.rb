@@ -305,6 +305,9 @@ class Api::NoticesController < Api::ApplicationController
       photos: [],
     )
     permitted[:tag_list] = permitted.delete(:tags) if permitted.key?(:tags)
+    if permitted.key?(:tag_list)
+      permitted[:tag_list] = Array(permitted[:tag_list]).flat_map { |tag| tag.to_s.split(/[,;|]/) }.map(&:strip).reject(&:blank?)
+    end
     permitted
   end
 end

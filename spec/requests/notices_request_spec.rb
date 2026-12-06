@@ -127,6 +127,35 @@ describe "notices", type: :request do
         post(bulk_notices_path, params:)
       end.to(change { notice.reload.status })
     end
+
+    it "adds an existing tag to selected notices only" do
+      tagged_notice = Fabricate(:notice, user:, tag_list: "priority")
+      selected_notice = Fabricate(:notice, user:)
+      other_user_notice = Fabricate(:notice, tag_list: "")
+
+      post bulk_notices_path, params: { bulk_action: "tag", tag_name: "priority", selected: [selected_notice.id] }
+
+      expect(selected_notice.reload.tag_list).to include("priority")
+      expect(tagged_notice.reload.tag_list).to contain_exactly("priority")
+      expect(other_user_notice.reload.tag_list).to be_empty
+    end
+
+    it "creates and adds a new tag inline to selected notices" do
+      notices = Fabricate.times(2, :notice, user:)
+
+      post bulk_notices_path, params: { bulk_action: "tag", tag_name: "review later", selected: notices.map(&:id) }
+
+      expect(notices.map { |notice| notice.reload.tag_list.to_a }).to all(include("review later"))
+    end
+
+    it "does not apply an empty tag" do
+      notice = Fabricate(:notice, user:)
+
+      post bulk_notices_path, params: { bulk_action: "tag", tag_name: " ", selected: [notice.id] }
+
+      expect(notice.reload.tag_list).to be_empty
+      expect(response).to be_redirect
+    end
   end
 
   context "POST :create" do
@@ -177,7 +206,7 @@ describe "notices", type: :request do
     end
 
     it "updates custom tags from the edit form" do
-      patch notice_path(notice), params: { notice: { tag_list: "Repeat offender, dangerous location" } }
+      patch notice_path(notice), params: { notice: { tag_list: ["Repeat offender", "dangerous location"] } }
 
       expect(notice.reload.tag_list).to contain_exactly("Repeat offender", "dangerous location")
     end
