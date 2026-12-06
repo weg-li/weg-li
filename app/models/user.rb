@@ -17,8 +17,8 @@ class User < ApplicationRecord
 
   enum :access, { to_delete: -100, disabled: -99, user: 0, community: 1, studi: 2, admin: 42 }
   enum :analyzer, {
-    "gemini-3.1-flash-lite" => 0,
-    "gemini-3.5-flash-lite" => 1,
+    "gemini-3.1-flash-lite" => 0, # input $0.25, output $1.50 Paid Tier, per 1M tokens in USD
+    "gemini-3.5-flash-lite" => 1, # input $0.30, output $2.50 Paid Tier, per 1M tokens in USD
     "no_analyzer" => 2,
   }
 
