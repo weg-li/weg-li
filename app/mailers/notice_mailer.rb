@@ -24,7 +24,7 @@ class NoticeMailer < ApplicationMailer
       @notice.photos.each do |photo|
         if @district.trier?
           photo_date = @notice.data_sets.exif.where(keyable: nil).take&.date_time || @notice.start_date
-          text = photo_date.strftime("%d.%m.%Y %H:%M")
+          text = photo_date.strftime("%d.%m.%Y_%H:%M")
         end
         url = url_for_photo(photo, metadata: true, text: text)
         URI.open(url) { |file| attachments[photo.key] = file.read }

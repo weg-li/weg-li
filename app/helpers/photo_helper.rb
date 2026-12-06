@@ -53,7 +53,10 @@ module PhotoHelper
     width, height = CONFIG[size][:resize].split("x")
     quality = CONFIG[size][:quality]
     host = ENV.fetch("CDN_HOST", "https://images.weg.li")
-    draw = ",draw=((text='#{text}',font=(url='https://www.weg.li/fonts/Roboto-Regular.ttf'),color=white,bottom=6,left=6))" if text.present?
+    if text.present?
+      draw = "((text='#{text}',font=(url='https://www.weg.li/fonts/Roboto-Regular.ttf'),color=white,bottom=6,left=6))"
+      draw = ",draw=#{CGI.escape(draw)}"
+    end
     # https://developers.cloudflare.com/images/transform-images/transform-via-workers/
     "#{host}/cdn-cgi/image/width=#{width},height=#{height},fit=scale-down,metadata=#{metadata},quality=#{quality}#{draw}/storage/#{key}"
   end
