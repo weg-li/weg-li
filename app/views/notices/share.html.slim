@@ -73,10 +73,12 @@
             = hint do
               | Die E-Mail-Adresse der zuständigen Stelle wurde anhand der Postleitzahl ermittelt. #{link_to 'Adresse stimmt nicht', edit_district_path(@notice.district)}?
 
-          - if @notice.district.winowig? || @notice.district.owi21? || @notice.district.ploen?
+          - if @notice.district.winowig? || @notice.district.owi21? || @notice.district.ploen? || @notice.district.wuppertal?
             .well.well-sm.callout-primary Mit dieser Gemeinde nutzen wir eine Import-Datei für die Übermittlung der Anzeige in die Software #{@notice.district.config}.
           - elsif @notice.district.hamburg?
               / no PDF in hamburg /
+          - elsif @notice.district.trier?
+            .well.well-sm.callout-primary In Tier werden die Beweisfotos automatisch mit Datum und Uhrzeit auf den Beweisfotos versehen.
           - else
             .form-group
               .checkbox
