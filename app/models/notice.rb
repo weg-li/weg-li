@@ -479,7 +479,8 @@ LIMIT 10
 
   def suggestions_from_data_sets(attribute)
     @suggestions_from_data_sets ||= {}
-    @suggestions_from_data_sets[attribute] ||= data_sets.gemini.flat_map(&attribute)
+    # The vehicle crop is read at full resolution, so its suggestions come first.
+    @suggestions_from_data_sets[attribute] ||= (data_sets.vehicle_crop.to_a + data_sets.gemini.to_a).flat_map(&attribute)
   end
 
   def attachments
