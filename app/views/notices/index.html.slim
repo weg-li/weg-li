@@ -41,6 +41,7 @@
                   = hidden_field_tag('order[column]', @table_params[:order][:column])
                   = hidden_field_tag('order[value]', @table_params[:order][:value])
                   = hidden_field_tag('filter[status]', @table_params[:filter][:status])
+                  = hidden_field_tag('filter[tag]', @table_params[:filter][:tag])
                   = text_field_tag('search[term]', @table_params[:search][:term], placeholder: 'z.B. HH SV 1887', class: 'form-control', autofocus: true, aria: { label: 'Suche' })
                   span.input-group-btn
                     = button_tag(class: 'btn btn-default btn-sm', aria: { label: 'Suchen' })
@@ -122,6 +123,21 @@
                       = link_to url_for(@table_params.merge(filter: :remove))
                         span.glyphicon.glyphicon-remove>
                         | kein Filter
+              th
+                .dropdown
+                  button class="btn btn-default btn-xs dropdown-toggle" type="button" data-toggle="dropdown"
+                    => @table_params.dig(:filter, :tag).presence || "Tags"
+                    span.caret
+                  ul.dropdown-menu.dropdown-menu-right
+                    - @tags.each do |tag_name|
+                      li
+                        = link_to url_for(@table_params.deep_merge(filter: { tag: tag_name }))
+                          = tag.span(tag_name, class: 'label label-primary')
+                    li role="separator" class="divider"
+                    li
+                      = link_to url_for(@table_params.merge(filter: :remove))
+                        span.glyphicon.glyphicon-remove>
+                        | kein Filter
           tbody
             - if @notices.present?
               - @notices.each do |notice|
@@ -150,9 +166,16 @@
                   td
                     = link_to_notice(notice) do
                       = render 'status', status: notice.status
+                  td
+                    - if notice.tags.present?
+                      - notice.tags.each do |t|
+                        = link_to url_for(@table_params.deep_merge(filter: { tag: t.name })) do
+                          = tag.span(t, class: 'label label-primary')
+                    - else
+                      span.text-muted -
             - else
               tr
-                td(colspan=6)
+                td(colspan=7)
                   strong Keine Meldungen gefunden!
                   - if @table_params[:search][:term].present?
                     =<> tag.span(@table_params[:search][:term], class: 'label label-primary')
@@ -160,6 +183,8 @@
                     = render 'status', status: @table_params[:filter][:status]
                   - if @table_params[:filter][:incomplete].present?
                     = render 'status', status: :incomplete
+                  - if @table_params[:filter][:tag].present?
+                    =<> tag.span(@table_params[:filter][:tag], class: 'label label-primary')
       .panel-footer
         .row
           .col-lg-12
@@ -188,6 +213,12 @@
                   = button_tag name: :bulk_action, value: :destroy, type: :submit, class: 'btn btn-link', data: { confirm: 'Die Meldungen endgültig löschen?' }
                     span.glyphicon.glyphicon-trash>
                     span bei Auswahl endgültig löschen
+            .form-inline style="display: inline-flex; align-items: center; gap: 8px; margin-left: 12px;"
+              = label_tag :bulk_tag_name, "Tag zu Auswahl hinzufügen", class: "sr-only"
+              = select_tag :tag_name, options_for_select(@tags), include_blank: "Tag auswählen oder neu eingeben", id: "bulk_tag_name", class: "form-control tag-input", data: { placeholder: "Tag auswählen oder neu eingeben" }
+              = button_tag name: :bulk_action, value: :tag, type: :submit, class: "btn btn-primary btn-sm"
+                span.glyphicon.glyphicon-tags>
+                | Tag anwenden
 
   .text-center
     = paginate @notices

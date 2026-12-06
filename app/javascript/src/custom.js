@@ -11,7 +11,18 @@ $(document).ready(() => {
 });
 
 $(document).ready(() => {
-  $('select[data-select2-disabled!="true"]').select2({ theme: "bootstrap" });
+  $("select.tag-input").select2({
+    theme: "bootstrap",
+    tags: true,
+    tokenSeparators: [","],
+    width: "100%",
+    createTag: (params) => {
+      const term = $.trim(params.term);
+      if (term === "") return null;
+      return { id: term, text: term, newTag: true };
+    },
+  });
+  $('select[data-select2-disabled!="true"]:not(.tag-input)').select2({ theme: "bootstrap" });
 });
 
 $(document).ready(() => {

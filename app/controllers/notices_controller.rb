@@ -14,6 +14,8 @@ class NoticesController < ApplicationController
     filter = handle_table_params(:filter)
     @notices = @notices.where(status: filter[:status]) if filter[:status].present?
     @notices = @notices.incomplete if filter[:incomplete].present?
+    @notices = @notices.tagged_with(filter[:tag], on: :tags) if filter[:tag].present?
+    @tags = current_user.notices.joins(:tags).distinct.reorder("tags.name").pluck("tags.name")
 
     order = handle_table_params(:order)
     if order[:column].present?
@@ -302,6 +304,22 @@ class NoticesController < ApplicationController
       else
         flash[:notice] = "Keine Meldungen zum löschen gefunden!"
       end
+    when "tag"
+      tag_name = params[:tag_name].to_s.strip
+      if tag_name.blank?
+        flash[:alert] = "Bitte wähle einen Tag aus oder gib einen neuen ein."
+      elsif notices.present?
+        notice_count = notices.count
+        Notice.transaction do
+          notices.each do |notice|
+            notice.tag_list.add(tag_name)
+            notice.save_incomplete!
+          end
+        end
+        flash[:notice] = "Der Tag '#{tag_name}' wurde zu #{notice_count} Meldungen hinzugefügt."
+      else
+        flash[:alert] = "Bitte wähle mindestens eine Meldung aus."
+      end
     end
 
     redirect_to notices_path
@@ -360,7 +378,7 @@ class NoticesController < ApplicationController
   end
 
   def notice_update_params
-    params.require(:notice).permit(
+    permitted = params.require(:notice).permit(
       :tbnr,
       :start_date,
       :start_date_date,
@@ -384,8 +402,13 @@ class NoticesController < ApplicationController
       :expired_tuv,
       :expired_eco,
       :over_2_8_tons,
+      tag_list: [],
       photos: [],
     )
+    if permitted.key?(:tag_list)
+      permitted[:tag_list] = Array(permitted[:tag_list]).flat_map { |tag| tag.to_s.split(/[,;|]/) }.map(&:strip).reject(&:blank?)
+    end
+    permitted
   end
 
   def notice_upload_params

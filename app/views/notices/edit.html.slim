@@ -20,6 +20,14 @@
         = render('components/photos', notice: @notice, upload_button: true)
         = render('notice_form', notice: @notice, form: form)
 
+        .row
+          .col-lg-12
+            .form-group
+              = form.label :tag_list, "Tags", class: "control-label"
+              - tag_names = current_user.notices.joins(:tags).reorder(nil).distinct.pluck("tags.name").sort
+              = form.select :tag_list, options_for_select(tag_names, @notice.tag_list), {}, { multiple: true, class: "form-control tag-input", data: { placeholder: "Tag eingeben und Enter drücken" } }
+              = hint { "Interne Tags eingeben und mit Enter bestätigen. Die Tags werden nicht bei der Anzeige übermittelt!" }
+
         .spacer
 
         .row

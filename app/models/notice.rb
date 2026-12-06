@@ -12,6 +12,8 @@ class Notice < ApplicationRecord
 
   include Details
 
+  acts_as_taggable_on :tags
+
   acts_as_api
 
   api_accessible(:public_beta) do |api|
@@ -30,6 +32,7 @@ class Notice < ApplicationRecord
     api.add(:start_date)
     api.add(:end_date)
     api.add(:note)
+    api.add(:tag_names, as: :tags)
     api.add(:photos)
     api.add(:created_at)
     api.add(:updated_at)
@@ -174,6 +177,10 @@ class Notice < ApplicationRecord
     if attachables.any?
       attachment_changes["photos"] = ActiveStorage::Attached::Changes::CreateMany.new("photos", self, photos.blobs + attachables)
     end
+  end
+
+  def tag_names
+    tag_list.to_a
   end
 
   def wegli_email

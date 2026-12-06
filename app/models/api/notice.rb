@@ -55,6 +55,10 @@ class Api::Notice < Notice
     property :note do
       key :type, :string
     end
+    property :tags do
+      key :type, :array
+      items { key :type, :string }
+    end
     property :created_at do
       key :type, :string
       key :format, :"date-time"

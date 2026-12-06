@@ -97,3 +97,5 @@ group :development, :test do
   gem "rspec-retry"
   gem "webmock"
 end
+
+gem "acts-as-taggable-on", "~> 13.0"

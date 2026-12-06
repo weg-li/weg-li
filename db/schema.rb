@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_17_183032) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_18_090000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -220,7 +220,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_17_183032) do
     t.integer "severity", default: 0
     t.string "location"
     t.datetime "sent_at", precision: nil
-    t.geography "lonlat", limit: {:srid=>4326, :type=>"st_point", :geographic=>true}
+    t.geography "lonlat", limit: {srid: 4326, type: "st_point", geographic: true}
     t.string "tbnr"
     t.datetime "end_date", precision: nil
     t.boolean "archived", default: false, null: false
@@ -281,6 +281,35 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_17_183032) do
     t.index ["user_id"], name: "index_snippets_on_user_id"
   end
 
+  create_table "taggings", force: :cascade do |t|
+    t.bigint "tag_id", null: false
+    t.string "taggable_type"
+    t.bigint "taggable_id"
+    t.string "tagger_type"
+    t.bigint "tagger_id"
+    t.string "context", limit: 128
+    t.datetime "created_at"
+    t.index ["context"], name: "index_taggings_on_context"
+    t.index ["tag_id", "taggable_id", "taggable_type", "context", "tagger_id", "tagger_type"], name: "taggings_idx", unique: true
+    t.index ["tag_id"], name: "index_taggings_on_tag_id"
+    t.index ["taggable_id", "taggable_type", "context"], name: "taggings_taggable_context_idx"
+    t.index ["taggable_id", "taggable_type", "tagger_id", "context"], name: "taggings_idy"
+    t.index ["taggable_id"], name: "index_taggings_on_taggable_id"
+    t.index ["taggable_type", "taggable_id"], name: "index_taggings_on_taggable"
+    t.index ["taggable_type"], name: "index_taggings_on_taggable_type"
+    t.index ["tagger_id", "tagger_type"], name: "index_taggings_on_tagger_id_and_tagger_type"
+    t.index ["tagger_id"], name: "index_taggings_on_tagger_id"
+    t.index ["tagger_type", "tagger_id"], name: "index_taggings_on_tagger"
+  end
+
+  create_table "tags", force: :cascade do |t|
+    t.string "name"
+    t.integer "taggings_count", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_tags_on_name", unique: true
+  end
+
   create_table "user_messages", force: :cascade do |t|
     t.bigint "sender_id"
     t.bigint "receiver_id"
@@ -337,6 +366,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_17_183032) do
   add_foreign_key "blueprints", "users"
   add_foreign_key "exports", "users"
   add_foreign_key "notices", "blueprints"
+  add_foreign_key "taggings", "tags"
 
   create_view "homepages", materialized: true, sql_definition: <<-SQL
       SELECT ( SELECT count(*) AS count
