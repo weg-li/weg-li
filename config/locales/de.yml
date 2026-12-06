@@ -411,6 +411,7 @@ de:
       active: 'Aktive Melder'
       users: 'Registrierte Bürger'
       districts: 'Unterstützte Bezirke'
+      fines: 'Bußgeld seither'
     steps:
       photos:
         title: Erfassen

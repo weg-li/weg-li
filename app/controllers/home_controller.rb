@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class HomeController < ApplicationController
-  helper_method :goals, :statistics, :yearly_statistics, :count_sum
+  helper_method :goals, :statistics, :yearly_statistics, :count_sum, :total_fines
 
   def index; end
 
@@ -195,5 +195,16 @@ class HomeController < ApplicationController
 
   def statistics
     @statistics ||= Homepage.statistics
+  end
+
+  def total_fines
+    @total_fines ||= begin
+      latest_charges = Charge.select("DISTINCT ON (tbnr) tbnr, fine").order(:tbnr, valid_from: :desc)
+
+      Notice
+        .shared
+        .joins("INNER JOIN (#{latest_charges.to_sql}) latest_charges ON latest_charges.tbnr = notices.tbnr")
+        .sum("latest_charges.fine") || 0
+    end
   end
 end

@@ -10,6 +10,19 @@ describe "home", type: :request do
       expect(response).to be_successful
       assert_select("h1", "weg.li 🚲💨")
     end
+
+    it "shows the total fines for shared notices" do
+      charge = Fabricate(:charge, fine: 100)
+      Fabricate(:notice, charge:, status: :shared)
+      Fabricate(:notice, charge:, status: :shared)
+      Fabricate(:notice, charge: Fabricate(:charge, fine: 500), status: :open)
+
+      get root_path
+
+      expect(response).to be_successful
+      expect(response.body).to include("Bußgeld seither")
+      expect(response.body).to include(ApplicationController.helpers.number_to_currency(200))
+    end
   end
 
   context "GET :integrations" do

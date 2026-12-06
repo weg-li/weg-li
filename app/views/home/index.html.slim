@@ -185,3 +185,6 @@
         li.list-group-item
           .badge.pull-right= number_with_delimiter(value)
           = link_to t(key, scope: 'notices.statistics'), links[key], title: t(key, scope: 'notices.statistics')
+      li.list-group-item
+        .badge.pull-right= number_to_currency(total_fines)
+        = link_to t(:fines, scope: 'notices.statistics'), charges_path, title: t(:fines, scope: 'notices.statistics')
