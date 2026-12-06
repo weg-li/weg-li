@@ -21,7 +21,14 @@ class NoticeMailer < ApplicationMailer
     elsif @district.wuppertal?
       SftpJob.perform_later(notice)
     else
-      attach_photos(notice.photos)
+      photos.each do |photo|
+        if @district.trier?
+          photo_date = @notice.data_sets.exif.where(keyable: nil).take&.date_time || @notice.start_date
+          text = photo_date.strftime("%d.%m.%Y %H:%M")
+        end
+        url = url_for_photo(photo, metadata: true, text: text)
+        URI.open(url) { |file| attachments[photo.key] = file.read }
+      end
     end
 
     subject = "Anzeige #{@notice.registration} / #{@notice.charge.description}"
@@ -39,14 +46,5 @@ class NoticeMailer < ApplicationMailer
 
     subject = "Meldung übertragen: #{@notice.registration}"
     mail subject:, to: email_address_with_name(@user.email, @user.name)
-  end
-
-  private
-
-  def attach_photos(photos)
-    photos.each do |photo|
-      url = url_for_photo(photo, metadata: true)
-      URI.open(url) { |file| attachments[photo.key] = file.read }
-    end
   end
 end

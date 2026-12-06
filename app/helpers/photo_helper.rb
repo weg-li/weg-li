@@ -15,11 +15,11 @@ module PhotoHelper
     },
   }
 
-  def url_for_photo(photo, size: :default, metadata: false)
+  def url_for_photo(photo, size: :default, metadata: false, text: nil)
     if size == :original
       rails_storage_redirect_url(photo)
     else
-      cloudflare_image_resize_url(photo.key, size, metadata)
+      cloudflare_image_resize_url(photo.key, size, metadata, text)
     end
   end
 
@@ -48,12 +48,13 @@ module PhotoHelper
     content_tag(:div, "", style:, class:)
   end
 
-  def cloudflare_image_resize_url(key, size, metadata)
+  def cloudflare_image_resize_url(key, size, metadata, text = nil)
     metadata = metadata ? "keep" : "none"
     width, height = CONFIG[size][:resize].split("x")
     quality = CONFIG[size][:quality]
     host = ENV.fetch("CDN_HOST", "https://images.weg.li")
+    draw = ",draw=((text='#{text}',font=(url='https://www.weg.li/fonts/Roboto-Regular.ttf'),color=white,bottom=6,left=6))" if text.present?
     # https://developers.cloudflare.com/images/transform-images/transform-via-workers/
-    "#{host}/cdn-cgi/image/width=#{width},height=#{height},fit=scale-down,metadata=#{metadata},quality=#{quality}/storage/#{key}"
+    "#{host}/cdn-cgi/image/width=#{width},height=#{height},fit=scale-down,metadata=#{metadata},quality=#{quality}#{draw}/storage/#{key}"
   end
 end
