@@ -33,6 +33,15 @@ describe "notices", type: :request do
 
       expect(response).to be_successful
     end
+
+    it "renders the page when a shared notice has no charge number" do
+      stale_notice = Fabricate(:notice, status: :shared)
+      stale_notice.update_column(:tbnr, nil)
+
+      get new_notice_path
+
+      expect(response).to be_successful
+    end
   end
 
   context "GET :edit" do
