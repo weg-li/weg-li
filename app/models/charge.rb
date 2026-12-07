@@ -75,7 +75,7 @@ class Charge < ApplicationRecord
     end
 
     def parse_param(param)
-      param.split("-").first || param
+      param&.split("-")&.first || param
     end
   end
 
