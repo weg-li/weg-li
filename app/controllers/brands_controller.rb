@@ -10,6 +10,11 @@ class BrandsController < ApplicationController
 
   def show
     @brand = Brand.from_param(params[:id])
+    if %w[jpg png].include?(params[:format])
+      redirect_to @brand.url, status: :moved_permanently
+      return
+    end
+
     respond_to do |format|
       format.html do
         @since = (params[:since] || 4).to_i
@@ -17,10 +22,6 @@ class BrandsController < ApplicationController
         @notices = @brand.notices.shared.since(@since.weeks.ago)
       end
       format.json { render json: @brand.as_api_response(:public_beta) }
-      format.png do
-        # TODO: serve from assets directly?
-        send_data @brand.file.read, type: "image/jpeg", disposition: "inline"
-      end
     end
   end
 
