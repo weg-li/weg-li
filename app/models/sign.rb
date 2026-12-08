@@ -46,11 +46,11 @@ class Sign < ApplicationRecord
   end
 
   def url
-    Rails.application.routes.url_helpers.sign_url(self, Rails.configuration.action_mailer.default_url_options.merge(format: :png))
+    Rails.application.routes.url_helpers.root_url(Rails.configuration.action_mailer.default_url_options) + image
   end
 
   def file
-    Rails.root.join("app/assets/images", image)
+    Rails.root.join("public", image)
   end
 
   ID_REGEX = %r{([\d-]+\.?[\d-]*\d)-?([^.^/]*)}

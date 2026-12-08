@@ -46,9 +46,16 @@ describe "signs", type: :request do
       assert JSON.parse(response.body)
     end
 
-    it "gets a sign as png" do
+    it "permanently redirects legacy png urls to the public image" do
       @sign.update!(number: "301")
       get sign_path(@sign, format: :png)
+
+      expect(response).to have_http_status(:moved_permanently)
+      expect(response).to redirect_to("/signs/301.jpg.png")
+    end
+
+    it "serves the public sign image directly" do
+      get "/signs/301.jpg.png"
 
       expect(response).to be_successful
       expect(response.content_type).to eql("image/png")

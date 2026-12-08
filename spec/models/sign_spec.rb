@@ -19,7 +19,7 @@ describe Sign do
     end
 
     it "has an url" do
-      expect(sign.url).to eql("https://example.com/signs/270.1-40-nice-brudi.png")
+      expect(sign.url).to eql("https://example.com/signs/270.1-40.jpg.png")
     end
   end
 
@@ -47,7 +47,7 @@ describe Sign do
         {
           description: "bla",
           number: "999-1",
-          url: "https://example.com/signs/999-1-bla.png",
+          url: "https://example.com/signs/999-1.jpg.png",
           updated_at: nil,
           created_at: nil,
         },
