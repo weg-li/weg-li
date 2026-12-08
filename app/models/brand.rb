@@ -62,14 +62,14 @@ class Brand < ApplicationRecord
   end
 
   def url
-    Rails.application.routes.url_helpers.brand_url(self, Rails.configuration.action_mailer.default_url_options.merge(format: :jpg))
+    "/#{image(file.extname)}"
   end
 
   def file
-    file = Rails.root.join("app/assets/images", image(".jpg"))
+    file = Rails.root.join("public", image(".jpg"))
     return file if file.exist?
 
-    Rails.root.join("app/assets/images", image(".png"))
+    Rails.root.join("public", image(".png"))
   end
 
   def to_param
