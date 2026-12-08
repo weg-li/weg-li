@@ -16,12 +16,14 @@ class SignsController < ApplicationController
 
   def show
     @sign = Sign.from_param(params[:id])
+    if params[:format] == "png"
+      redirect_to "/#{@sign.image}", status: :moved_permanently
+      return
+    end
+
     respond_to do |format|
       format.html
       format.json { render json: @sign.as_api_response(:public_beta) }
-      format.png do
-        send_data @sign.file.read, type: "image/png", disposition: "inline"
-      end
     end
   end
 

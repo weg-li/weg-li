@@ -41,7 +41,7 @@
           - @signs.each do |sign|
             tr
               td
-              td = image_tag asset_url(sign.image), alt: '', class: 'img-thumbnail', style: "width: 5em;", title: sign.description if sign.file.exist?
+              td = image_tag sign.url, alt: '', class: 'img-thumbnail', style: "width: 5em;", title: sign.description if sign.file.exist?
               td = link_to(sign.number, sign, class: sign.category? ? 'text-muted' : '')
               td = link_to(sign.description, sign, class: sign.category? ? 'text-muted' : '')
         - else
