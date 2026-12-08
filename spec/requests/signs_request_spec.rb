@@ -51,11 +51,11 @@ describe "signs", type: :request do
       get sign_path(@sign, format: :png)
 
       expect(response).to have_http_status(:moved_permanently)
-      expect(response).to redirect_to("/signs/301.jpg.png")
+      expect(response).to redirect_to("/signs/301.png")
     end
 
     it "serves the public sign image directly" do
-      get "/signs/301.jpg.png"
+      get "/signs/301.png"
 
       expect(response).to be_successful
       expect(response.content_type).to eql("image/png")

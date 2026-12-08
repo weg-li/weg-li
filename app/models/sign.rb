@@ -42,7 +42,7 @@ class Sign < ApplicationRecord
   end
 
   def image
-    "signs/#{number}.jpg.png"
+    "signs/#{number}.png"
   end
 
   def url
