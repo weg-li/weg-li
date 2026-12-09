@@ -20,6 +20,12 @@ from pydantic import BaseModel, Field
 
 import pipeline
 
+APPSIGNAL_ACTIVE = os.environ.get("APPSIGNAL_ACTIVE", "false").lower() == "true"
+if APPSIGNAL_ACTIVE:
+    import appsignal
+
+    appsignal.start()
+
 app = FastAPI(title="weg.li vision")
 # Vehicle crops are returned for the offender and this many runner-ups, so the caller
 # can break a tie without a second request.
@@ -127,3 +133,9 @@ def redact(request: RedactRequest):
     except ValueError as error:
         raise HTTPException(422, str(error)) from None
     return Response(jpeg, media_type="image/jpeg")
+
+
+if APPSIGNAL_ACTIVE:
+    from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
+
+    FastAPIInstrumentor().instrument_app(app)

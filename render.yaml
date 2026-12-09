@@ -30,8 +30,17 @@ services:
         value: "640"
       - key: PLATE_OCR_VARIANT
         value: s
-      # Asked for once when the blueprint is applied: a key that can read the photo
-      # bucket, and the token the workers send (VISION_TOKEN in weg-li-production).
+      - key: APPSIGNAL_ACTIVE
+        value: "true"
+      - key: APPSIGNAL_APP_ENV
+        value: production
+      - key: APPSIGNAL_APP_NAME
+        value: weg-li
+      - key: APPSIGNAL_SEND_PARAMS
+        value: "false"
+      # Set these secrets when applying the blueprint.
+      - key: APPSIGNAL_PUSH_API_KEY
+        sync: false
       - key: GOOGLE_APPLICATION_CREDENTIALS
         sync: false
       - key: VISION_TOKEN

@@ -16,6 +16,11 @@ Defaults remain 640/S. Set `PLATE_DETECTOR_SIZE=512` to reduce detector activati
 memory and/or `PLATE_OCR_VARIANT=xs` to use the smaller OCR model. All four variants
 are included in the image; only the selected detector and OCR sessions are loaded.
 
+AppSignal instruments FastAPI requests and exceptions when `APPSIGNAL_ACTIVE=true`.
+The Render service reports to the existing `weg-li` production app. Set
+`APPSIGNAL_PUSH_API_KEY` for the vision service when applying the Render blueprint.
+Request parameters are disabled to avoid reporting photo blob keys or URLs.
+
 ## API
 
 All requests need `Authorization: Bearer $VISION_TOKEN`. Photos are referenced by
@@ -81,11 +86,12 @@ The service is the private service `weg-li-vision` in `render.yaml` and deploys 
 push to `master`. One-time setup:
 
 1. Create a random token, e.g. `openssl rand -hex 32`.
-2. Apply the blueprint in the Render dashboard. It asks for two values for `weg-li-vision`:
+2. Apply the blueprint in the Render dashboard. It asks for three values for `weg-li-vision`:
    - `GOOGLE_APPLICATION_CREDENTIALS`: a service account key (the JSON itself) that can
      read the photo bucket. The app's existing key works; a separate key with only
      `roles/storage.objectViewer` on `weg-li-production` is tighter.
    - `VISION_TOKEN`: the token from step 1.
+   - `APPSIGNAL_PUSH_API_KEY`: the organization push API key used by the existing `weg-li` AppSignal app.
 3. Add to the `weg-li-production` env group, so the workers can reach the service:
    - `VISION_TOKEN`: the same token
    - `VISION_URL`: the service's internal address from its Render page, e.g.
