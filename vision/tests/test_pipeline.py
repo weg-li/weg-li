@@ -8,7 +8,13 @@ import pipeline
 from pipeline import Plate
 
 FIXTURE = Path(__file__).parents[2] / "spec/fixtures/files/mercedes.jpg"
-models = pytest.mark.skipif(not all(pipeline.model_path(n).exists() for n in pipeline.MODELS), reason="models missing")
+
+
+def requires_models(*names):
+    return pytest.mark.skipif(not all(pipeline.model_path(name).exists() for name in names), reason="models missing")
+
+
+models = requires_models(*pipeline.active_model_names())
 
 
 def plate(text, photo=0, area=0.01, center_distance=0.1, confidence=0.9):
@@ -79,6 +85,31 @@ def test_detects_and_reads_plate():
     assert all(abs(a - b) <= 6 for a, b in zip(plates[0].box, [1739, 2375, 2270, 2565]))
 
 
+@pytest.mark.parametrize(("detector_size", "ocr_variant"), [(512, "s"), (640, "xs"), (512, "xs")])
+@requires_models("plate_detector_640", "plate_detector_512", "plate_ocr_s", "plate_ocr_xs")
+def test_alternative_model_settings_match_default(detector_size, ocr_variant):
+    image = pipeline.decode(FIXTURE.read_bytes())
+    baseline = pipeline.detect_plates(image, photo=3, detector_size=640, ocr_variant="s")
+    alternative = pipeline.detect_plates(image, photo=3, detector_size=detector_size, ocr_variant=ocr_variant)
+
+    assert [plate.text for plate in alternative] == [plate.text for plate in baseline] == ["RDWN200"]
+    assert len(alternative) == len(baseline) == 1
+    assert pipeline.overlap(alternative[0].box, baseline[0].box) >= 0.9
+
+
 @models
 def test_finds_no_faces_on_a_car():
     assert pipeline.detect_faces(pipeline.decode(FIXTURE.read_bytes())) == []
+
+
+@pytest.mark.parametrize(("detector_size", "ocr_variant"), [(256, "s"), (640, "small"), ("invalid", "xs"), (512, "invalid")])
+def test_rejects_unsupported_model_variants(detector_size, ocr_variant):
+    with pytest.raises(ValueError):
+        pipeline.select_model_variants(detector_size, ocr_variant)
+
+
+def test_selects_model_variants_from_environment(monkeypatch):
+    monkeypatch.setenv("PLATE_DETECTOR_SIZE", "512")
+    monkeypatch.setenv("PLATE_OCR_VARIANT", "xs")
+
+    assert pipeline.select_model_variants() == (512, "plate_detector_512", "plate_ocr_xs")

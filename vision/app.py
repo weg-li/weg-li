@@ -79,7 +79,7 @@ def plate_json(plate):
 
 @app.get("/health")
 def health():
-    return {"ok": all(pipeline.model_path(name).exists() for name in pipeline.MODELS)}
+    return {"ok": all(pipeline.model_path(name).exists() for name in pipeline.active_model_names())}
 
 
 @app.post("/analyze", dependencies=[Depends(authorize)])

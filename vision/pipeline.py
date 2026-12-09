@@ -19,18 +19,42 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 MODEL_DIR = Path(os.environ.get("MODEL_DIR", Path(__file__).parent / "models"))
 MODELS = {
-    "plate_detector": ("yolo-v9-t-640-license-plates-end2end.onnx",
-                       "https://github.com/ankandrew/open-image-models/releases/download/assets/yolo-v9-t-640-license-plates-end2end.onnx",
-                       "c3c1026ca7d0585dd88084d68182dd897113712fa734ae1557ca70174440c076"),
-    "plate_ocr": ("cct_s_v2_global.onnx",
-                  "https://github.com/ankandrew/cnn-ocr-lp/releases/download/arg-plates/cct_s_v2_global.onnx",
-                  "384bbbd2cea3ef54761d3df70822ef3a349ee1a112aeafddbe0e3ba06bc6e47b"),
+    "plate_detector_640": ("yolo-v9-t-640-license-plates-end2end.onnx",
+                           "https://github.com/ankandrew/open-image-models/releases/download/assets/yolo-v9-t-640-license-plates-end2end.onnx",
+                           "c3c1026ca7d0585dd88084d68182dd897113712fa734ae1557ca70174440c076"),
+    "plate_detector_512": ("yolo-v9-t-512-license-plates-end2end.onnx",
+                           "https://github.com/ankandrew/open-image-models/releases/download/assets/yolo-v9-t-512-license-plates-end2end.onnx",
+                           "746fdd358ec110418775d7c9d8d07910d48b1a21471f92bf4421f6510d6daade"),
+    "plate_ocr_s": ("cct_s_v2_global.onnx",
+                    "https://github.com/ankandrew/fast-plate-ocr/releases/download/arg-plates/cct_s_v2_global.onnx",
+                    "384bbbd2cea3ef54761d3df70822ef3a349ee1a112aeafddbe0e3ba06bc6e47b"),
+    "plate_ocr_xs": ("cct_xs_v2_global.onnx",
+                     "https://github.com/ankandrew/fast-plate-ocr/releases/download/arg-plates/cct_xs_v2_global.onnx",
+                     "8031afb5fdc6b4d80462c9d542f1284ebd2cfddf5dbacd62609848d7e2855f44"),
     "face_detector": ("face_detection_yunet_2026may.onnx",
                       "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2026may.onnx",
                       "ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0"),
 }
 
-DETECTOR_SIZE = 640
+DETECTOR_SIZES = {512: "plate_detector_512", 640: "plate_detector_640"}
+OCR_VARIANTS = {"s": "plate_ocr_s", "xs": "plate_ocr_xs"}
+
+
+def select_model_variants(detector_size=None, ocr_variant=None):
+    detector_size = str(detector_size if detector_size is not None else os.environ.get("PLATE_DETECTOR_SIZE", "640"))
+    ocr_variant = ocr_variant if ocr_variant is not None else os.environ.get("PLATE_OCR_VARIANT", "s")
+    try:
+        detector_model = DETECTOR_SIZES[int(detector_size)]
+    except (ValueError, KeyError):
+        raise ValueError("PLATE_DETECTOR_SIZE must be 512 or 640") from None
+    try:
+        ocr_model = OCR_VARIANTS[ocr_variant]
+    except KeyError:
+        raise ValueError("PLATE_OCR_VARIANT must be 's' or 'xs'") from None
+    return int(detector_size), detector_model, ocr_model
+
+
+DETECTOR_SIZE, PLATE_DETECTOR_MODEL, PLATE_OCR_MODEL = select_model_variants()
 DETECTOR_THRESHOLD = 0.4
 OCR_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_"
 # A plate seen in more photos wins; otherwise the best layout score must beat the
@@ -70,6 +94,10 @@ class Subject:
 
 def model_path(name):
     return MODEL_DIR / MODELS[name][0]
+
+
+def active_model_names():
+    return PLATE_DETECTOR_MODEL, PLATE_OCR_MODEL, "face_detector"
 
 
 @cache
@@ -113,16 +141,17 @@ def same_plate(text, other):
     return len(text) >= 4 and edit_distance(text, compact(other)) <= SAME_PLATE_DISTANCE
 
 
-def detect_plates(image, photo=0):
+def detect_plates(image, photo=0, *, detector_size=None, ocr_variant=None):
+    detector_size, detector_model, ocr_model = select_model_variants(detector_size, ocr_variant)
     height, width = image.shape[:2]
-    ratio = min(DETECTOR_SIZE / height, DETECTOR_SIZE / width)
+    ratio = min(detector_size / height, detector_size / width)
     resized = cv2.resize(image, (round(width * ratio), round(height * ratio)), interpolation=cv2.INTER_LINEAR)
-    pad_x = (DETECTOR_SIZE - resized.shape[1]) / 2
-    pad_y = (DETECTOR_SIZE - resized.shape[0]) / 2
+    pad_x = (detector_size - resized.shape[1]) / 2
+    pad_y = (detector_size - resized.shape[0]) / 2
     letterboxed = cv2.copyMakeBorder(resized, round(pad_y - 0.1), round(pad_y + 0.1), round(pad_x - 0.1), round(pad_x + 0.1),
                                      cv2.BORDER_CONSTANT, value=(114, 114, 114))
     tensor = letterboxed[:, :, ::-1].transpose(2, 0, 1)[None].astype(np.float32) / 255.0
-    rows = session("plate_detector").run(None, {"images": tensor})[0]
+    rows = session(detector_model).run(None, {"images": tensor})[0]
 
     boxes = []
     for _, x1, y1, x2, y2, _, score in rows:
@@ -132,7 +161,7 @@ def detect_plates(image, photo=0):
                int(np.clip((x2 - pad_x) / ratio, 0, width)), int(np.clip((y2 - pad_y) / ratio, 0, height))]
         if box[2] > box[0] and box[3] > box[1]:
             boxes.append((box, float(score)))
-    texts = read_plates(image, [box for box, _ in boxes])
+    texts = read_plates(image, [box for box, _ in boxes], model_name=ocr_model)
 
     plates = []
     for (box, score), text in zip(boxes, texts):
@@ -143,11 +172,11 @@ def detect_plates(image, photo=0):
     return plates
 
 
-def read_plates(image, boxes):
+def read_plates(image, boxes, *, model_name=None):
     if not boxes:
         return []
     crops = [cv2.resize(image[y1:y2, x1:x2], (128, 64), interpolation=cv2.INTER_LINEAR)[:, :, ::-1] for x1, y1, x2, y2 in boxes]
-    probabilities = session("plate_ocr").run(["plate"], {"input": np.stack(crops).astype(np.uint8)})[0]
+    probabilities = session(model_name or PLATE_OCR_MODEL).run(["plate"], {"input": np.stack(crops).astype(np.uint8)})[0]
     return ["".join(OCR_ALPHABET[i] for i in slots.argmax(axis=-1)).rstrip("_") for slots in probabilities]
 
 

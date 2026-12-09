@@ -11,6 +11,11 @@ Models (ONNX, MIT licensed, fetched with checksums at build time):
 - plate OCR: CCT from [fast-plate-ocr](https://github.com/ankandrew/fast-plate-ocr)
 - faces: [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet), via OpenCV
 
+The service supports YOLOv9 input sizes 640 and 512, and CCT OCR sizes S and XS.
+Defaults remain 640/S. Set `PLATE_DETECTOR_SIZE=512` to reduce detector activation
+memory and/or `PLATE_OCR_VARIANT=xs` to use the smaller OCR model. All four variants
+are included in the image; only the selected detector and OCR sessions are loaded.
+
 ## API
 
 All requests need `Authorization: Bearer $VISION_TOKEN`. Photos are referenced by
@@ -66,6 +71,9 @@ uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt py
 .venv/bin/python -m pytest
 VISION_TOKEN=dev ALLOW_URLS=1 .venv/bin/uvicorn app:app --reload
 ```
+
+The model-comparison tests require all four plate-model variants and compare
+alternative detector/OCR combinations with the 640/S baseline on the plate fixture.
 
 ## Deployment (Render)
 
