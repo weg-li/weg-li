@@ -72,6 +72,15 @@ describe "brands", type: :request do
       expect(response).to be_successful
       assert_select "h2", "weg.li Marken"
     end
+
+    it "permanently redirects old logo urls to the public logo" do
+      %i[jpg png].each do |format|
+        get brand_path(@brand, format:)
+
+        expect(response).to have_http_status(:moved_permanently)
+        expect(response).to redirect_to(@brand.url)
+      end
+    end
   end
 
   context "brands#edit" do
