@@ -4,7 +4,7 @@ WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY pipeline.py fetch_models.py app.py ./
+COPY pipeline.py fetch_models.py app.py __appsignal__.py ./
 RUN python fetch_models.py && chmod -R a+rX /app
 
 USER nobody
