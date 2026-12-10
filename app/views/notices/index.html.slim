@@ -210,6 +210,10 @@
                     span.glyphicon.glyphicon-status-shared>
                     span bei Auswahl 'gemeldet' markieren
                 li
+                  = button_tag name: :bulk_action, value: :remove_tags, type: :submit, class: 'btn btn-link', data: { confirm: 'Die Tags entfernen?' }
+                    span.glyphicon.glyphicon-tags>
+                    span bei Auswahl Tags entfernen
+                li
                   = button_tag name: :bulk_action, value: :destroy, type: :submit, class: 'btn btn-link', data: { confirm: 'Die Meldungen endgültig löschen?' }
                     span.glyphicon.glyphicon-trash>
                     span bei Auswahl endgültig löschen

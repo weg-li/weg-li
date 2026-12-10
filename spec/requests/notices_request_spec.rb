@@ -137,6 +137,18 @@ describe "notices", type: :request do
       end.to(change { notice.reload.status })
     end
 
+    it "removes tags from selected notices only" do
+      tagged_notice = Fabricate(:notice, user:, tag_list: "priority")
+      selected_notice = Fabricate(:notice, user:, tag_list: "priority")
+      other_user_notice = Fabricate(:notice, tag_list: "priority")
+
+      post bulk_notices_path, params: { bulk_action: "remove_tags", selected: [selected_notice.id] }
+
+      expect(selected_notice.reload.tag_list).to be_empty
+      expect(tagged_notice.reload.tag_list).to contain_exactly("priority")
+      expect(other_user_notice.reload.tag_list).to contain_exactly("priority")
+    end
+
     it "adds an existing tag to selected notices only" do
       tagged_notice = Fabricate(:notice, user:, tag_list: "priority")
       selected_notice = Fabricate(:notice, user:)

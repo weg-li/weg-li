@@ -297,6 +297,12 @@ class NoticesController < ApplicationController
       else
         flash[:notice] = "Keine offenen, vollständigen Meldungen zum markieren gefunden!"
       end
+    when "remove_tags"
+      notices.each do |notice|
+        notice.tags = []
+        notice.save_incomplete!
+      end
+      flash[:notice] = "Die Tags wurden entfernt"
     when "destroy"
       if notices.present?
         notices.destroy_all
