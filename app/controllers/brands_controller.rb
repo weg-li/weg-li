@@ -17,7 +17,7 @@ class BrandsController < ApplicationController
 
     respond_to do |format|
       format.html do
-        @since = (params[:since] || 4).to_i
+        @since = since_param(4)
         @display = %w[cluster heat multi].delete(params[:display]) || "cluster"
         @notices = @brand.notices.shared.since(@since.weeks.ago)
       end

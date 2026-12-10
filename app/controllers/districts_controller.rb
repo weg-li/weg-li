@@ -20,7 +20,7 @@ class DistrictsController < ApplicationController
   end
 
   def show
-    @since = (params[:since] || 4).to_i
+    @since = since_param(4)
     @display = %w[cluster heat multi].delete(params[:display]) || "cluster"
     @district = District.active.from_param(params[:id])
     @notices = @district.notices.since(@since.weeks.ago).shared
