@@ -245,7 +245,7 @@ class Notice < ApplicationRecord
     Notice.transaction do
       others.each do |other|
         other.photos.each do |photo|
-          photos.attach(photo.blob)
+          photos.attach(photo.blob) unless photos.attachments.any? { |attachment| attachment.blob_id == photo.blob_id }
         end
 
         other.data_sets.each do |data_set|
