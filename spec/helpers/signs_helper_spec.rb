@@ -3,6 +3,25 @@
 require "spec_helper"
 
 describe SignsHelper do
+  context "chargify" do
+    it "returns an array of signs" do
+      Fabricate.create(:charge, tbnr: "123456", description: "blubbi Falschperker 314")
+      expect(helper.chargify(nil)).to eql([])
+      expect(helper.chargify("314")).to eql([["123456", "blubbi Falschperker 314"]])
+    end
+  end
+
+  context "significant" do
+    it "returns an array of signs" do
+      Fabricate.create(:sign, number: "000", description: "bla")
+      Fabricate.create(:sign, number: "000.1", description: "bla")
+
+      expect(helper.significant(nil)).to eql(nil)
+      expect(helper.significant("hi")).to eql([])
+      expect(helper.significant("hi 000")).to eql([Sign.find_by(number: "000")])
+    end
+  end
+
   context "signify" do
     it "adds style to show signs" do
       Fabricate.create(:sign, number: "000", description: "bla")

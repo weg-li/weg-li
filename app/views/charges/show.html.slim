@@ -38,6 +38,22 @@ ul.nav.nav-tabs
 - if @charge.charge_variants.present?
   = render('charge_variants', charge_variants: @charge.charge_variants)
 
+.panel.panel-default.panel-nav
+  .panel-heading Betreffende Schilder/Zeichen
+  ul.list-group
+    - signs = significant(@charge.description)
+    - if signs.any?
+      - signs.each do |sign|
+        li.list-group-item
+          = link_to sign_path(sign)
+            - if sign.file.exist?
+              => image_tag sign.url, alt: sign.description, class: 'index-photo', title: sign.description
+            = "#{sign.description} (#{sign.number})"
+
+    - else
+      li.list-group-item.text-muted keine Schilder/Zeichen gefunden
+
+
 .spacer-lage
 
 .well

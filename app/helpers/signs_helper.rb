@@ -3,6 +3,16 @@
 module SignsHelper
   SIGNS_REGEX = /(\d{3,4}(\.\d{1,2})?(-\d{1,2})?)/
 
+  def chargify(number)
+    Memo::It.memo do
+      return [] if number.blank?
+
+      Charge.tbnrs_with_description.select do |_tbnr, description|
+        description.match(number)
+      end
+    end
+  end
+
   def signify(text, link: true)
     Memo::It.memo do
       return text if text.blank?
@@ -19,6 +29,14 @@ module SignsHelper
           link_to_if(link, match, sign_path(match), title: sign.description, class: "sign") + image
         end
       end.html_safe
+    end
+  end
+
+  def significant(text)
+    Memo::It.memo do
+      return text if text.blank?
+
+      text.scan(SIGNS_REGEX).map { |match| Sign.find_by(number: match) }.compact
     end
   end
 end

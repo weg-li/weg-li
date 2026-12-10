@@ -41,6 +41,12 @@ class Sign < ApplicationRecord
     @parent ||= self.class.from_param(parent_number)
   end
 
+  def children
+    return [] unless category?
+
+    @children ||= self.class.where("number LIKE ?", "#{number}-%")
+  end
+
   def image
     "signs/#{number}.png"
   end
