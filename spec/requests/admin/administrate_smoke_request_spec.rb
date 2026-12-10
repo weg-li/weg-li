@@ -22,6 +22,14 @@ describe "admin/administrate smoke", type: :request do
     end
   end
 
+  it "renders user enum fields as dropdowns" do
+    get edit_admin_user_path(admin)
+
+    document = Nokogiri::HTML(response.body)
+    expect(document.at_css('select[name="user[access]"]')).not_to be_nil
+    expect(document.at_css('select[name="user[analyzer]"]')).not_to be_nil
+  end
+
   def admin_route_groups
     @admin_route_groups ||= Rails.application.routes.routes.each_with_object({}) do |route, groups|
       next unless route.verb&.match?(/GET/)

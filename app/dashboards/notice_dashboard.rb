@@ -15,7 +15,7 @@ class NoticeDashboard < Administrate::BaseDashboard
     token: Field::String,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
-    status: Field::String.with_options(searchable: false),
+    status: Field::Enum.with_options(searchable: false),
     flags: Field::Number,
     start_date: Field::DateTime,
     end_date: Field::DateTime,
