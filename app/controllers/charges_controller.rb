@@ -9,7 +9,7 @@ class ChargesController < ApplicationController
   end
 
   def show
-    @since = (params[:since] || 4).to_i
+    @since = since_param(4)
     @display = %w[cluster heat multi].delete(params[:display]) || "cluster"
 
     @charges = Charge.by_param(params[:id]).ordered

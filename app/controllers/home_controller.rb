@@ -11,7 +11,7 @@ class HomeController < ApplicationController
 
   def map
     @limit = (params[:limit] || 5).to_i
-    @since = (params[:since] || "7").to_i
+    @since = since_param(7)
     @display = params[:display] || "cluster"
 
     @district = params[:district] || current_user&.city
@@ -31,7 +31,7 @@ class HomeController < ApplicationController
   end
 
   def stats
-    @since = (params[:since] || 4).to_i
+    @since = since_param(4)
     @display = params[:display] || "user"
     @interval = params[:interval] || "1 week"
   end

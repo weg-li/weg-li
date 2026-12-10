@@ -15,6 +15,13 @@ class ApplicationController < ActionController::Base
 
   private
 
+  def since_param(default)
+    value = params[:since].to_s
+    return default unless value.match?(/\A[1-9]\d*\z/)
+
+    [value.to_i, 365].min
+  end
+
   def session_expired
     redirect_to login_path, alert: "Ihre Sitzung ist abgelaufen"
   end

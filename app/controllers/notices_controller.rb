@@ -51,7 +51,7 @@ class NoticesController < ApplicationController
   end
 
   def map
-    @since = (params[:since] || "7").to_i
+    @since = since_param(7)
     @display = params[:display] || "cluster"
 
     @default_district = current_user.district || District.active.first
@@ -68,7 +68,7 @@ class NoticesController < ApplicationController
   end
 
   def stats
-    @since = (params[:since] || "8").to_i
+    @since = since_param(8)
 
     @notice_counts = Notice.count_over(current_user.notices.shared, weeks: @since)
     @notice_sums = Notice.sum_over(current_user.notices.shared, weeks: @since)

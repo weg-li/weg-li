@@ -84,6 +84,12 @@ describe "districts", type: :request do
       assert_select "h2", "weg.li Bezirke"
     end
 
+    it "limits an excessive since parameter" do
+      get district_path(@district, since: "15586052")
+
+      expect(response).to be_successful
+    end
+
     it "renders a district as json" do
       get district_path(@district, format: :json)
 
