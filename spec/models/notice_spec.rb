@@ -96,6 +96,19 @@ describe Notice do
       expect(notice.reload.flags).to eql(1)
       expect(notice.reload.note).to eql("Test")
     end
+
+    it "does not attach a photo that is already attached" do
+      notice = Fabricate(:notice)
+      other = Fabricate(:notice)
+      blob = notice.photos.first.blob
+      other.photos.detach
+      other.photos.attach(blob)
+      attachment_count = notice.photos.attachments.count
+
+      notice.merge!([other])
+
+      expect(notice.reload.photos.attachments.count).to eql(attachment_count)
+    end
   end
 
   context "wegli_email" do
