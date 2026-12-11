@@ -57,7 +57,7 @@ class Charge < ApplicationRecord
     "B" => "weniger schwerwiegende Zuwiderhandlung bei Fahrerlaubnis auf Probe",
   }
 
-  FAVS = %w[112454 141312 112262 141174 141194 141245 112474 142103 141322]
+  FAVS = %w[112454 141312 112655 142103 112262 141322 112051 141245 141174 112050 112030 112263 142284 141313 112216 112657 112373 112656 141194 141071]
 
   class << self
     def tbnrs_with_description
