@@ -83,6 +83,14 @@ class Charge < ApplicationRecord
     self.class.classification_name(classification)
   end
 
+  def fav?
+    FAVS.include?(tbnr)
+  end
+
+  def schema_image_path
+    "/img/schema/svg/#{tbnr}.svg"
+  end
+
   def fap_description
     FAP[fap] || "-"
   end

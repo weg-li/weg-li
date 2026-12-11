@@ -34,6 +34,9 @@ ul.nav.nav-tabs
             li.list-group-item
               span.small.text-muted #{Charge.human_attribute_name(:valid)}: #{l(charge.valid_from, format: :date)}#{' - ' + l(charge.valid_to, format: :date) if charge.valid_to}
               span< #{tag.span('historisiert', class: 'label label-warning') if charge.valid_to}
+            - if charge.fav?
+              li.list-group-item
+                = image_tag charge.schema_image_path, alt: 'Schematische Darstellung des Parkverstoßes', class: 'img-responsive center-block', title: "Schematische Darstellung des Parkverstoßes #{charge.description}"
 
 - if @charge.charge_variants.present?
   = render('charge_variants', charge_variants: @charge.charge_variants)

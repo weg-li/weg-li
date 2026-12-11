@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="336" viewBox="0 0 800 336" role="img" aria-labelledby="title description" xml:lang="de">
+  <title id="title">Gehwegparken · Tatbestand 112454</title>
+  <desc id="description">Draufsicht auf einen Pkw, der parallel zum Bordstein parkt. Zwei Räder stehen auf dem Gehweg, zwei auf der Fahrbahn.</desc>
+  <defs>
+    <clipPath id="frame">
+      <rect x="1" y="1" width="798" height="334" rx="8"/>
+    </clipPath>
+    <pattern id="pavers" width="88" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 0H88 M0 22H88 M0 0V22 M44 22V44" fill="none" stroke="#626a72" stroke-width="1" opacity=".58"/>
+    </pattern>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0V12" fill="none" stroke="#ffb24d" stroke-width="3" opacity=".35"/>
+    </pattern>
+    <rect id="tyre" width="39" height="17" rx="5"/>
+  </defs>
+
+  <rect x="1" y="1" width="798" height="334" rx="8" fill="#22272c"/>
+  <g clip-path="url(#frame)">
+    <!-- Gehweg, Bordstein und Fahrbahn -->
+    <path d="M0 0H800V175H0Z" fill="#41484f"/>
+    <path d="M0 0H800V175H0Z" fill="url(#pavers)"/>
+    <path d="M0 175H800V187H0Z" fill="#757f87"/>
+    <path d="M0 175H800" stroke="#aab3b9" stroke-width="2"/>
+    <path d="M0 187H800" stroke="#11161b" stroke-width="3" opacity=".8"/>
+    <path d="M0 299H800" stroke="#d7dee2" stroke-opacity=".52" stroke-width="3" stroke-dasharray="48 35"/>
+
+    <!-- Der markierte Bereich endet am Bordstein. -->
+    <path d="M283 175V124Q283 112 295 112H541Q553 112 553 124V175Z" fill="#ffb24d" fill-opacity=".12"/>
+    <path d="M283 175V124Q283 112 295 112H541Q553 112 553 124V175Z" fill="url(#hatch)"/>
+    <path d="M283 173V124Q283 112 295 112H541Q553 112 553 124V173" fill="none" stroke="#ffc169" stroke-width="2" stroke-dasharray="5 6"/>
+
+    <!-- Pkw in Draufsicht, mit der Front nach rechts -->
+    <g transform="translate(299 118)">
+      <rect x="1" y="24" width="241" height="106" rx="28" fill="#11161c" opacity=".6"/>
+      <g fill="#191f25" stroke="#0f1418" stroke-width="2">
+        <use href="#tyre" x="23" y="8"/>
+        <use href="#tyre" x="177" y="8"/>
+        <use href="#tyre" x="23" y="113"/>
+        <use href="#tyre" x="177" y="113"/>
+      </g>
+      <path d="M27 21H202Q225 21 234 36Q239 44 239 56V83Q239 96 233 104Q224 116 202 117H27Q7 116 3 98L0 86V53L3 41Q7 23 27 21Z" fill="#d9872d" stroke="#11171d" stroke-width="3"/>
+      <path d="M18 29H207Q220 29 227 41M18 109H207Q220 109 227 97" fill="none" stroke="#ffc47b" stroke-width="2" stroke-linecap="round"/>
+      <path d="M52 32L65 47V90L52 106Q44 100 44 87V52Q44 40 52 32Z" fill="#344653" stroke="#222e37" stroke-width="2"/>
+      <path d="M171 32Q191 45 191 69Q191 94 171 106L154 90V48Z" fill="#344653" stroke="#222e37" stroke-width="2"/>
+      <path d="M62 32H165L150 45H72ZM62 106H165L150 93H72Z" fill="#344653" stroke="#222e37" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="69" y="47" width="83" height="44" rx="8" fill="#f3a94e" stroke="#ad6428" stroke-width="2"/>
+      <path d="M171 24L178 18Q183 16 188 20L190 24M171 114L178 120Q183 122 188 118L190 114" fill="#e69a3c" stroke="#161c22" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M215 36L225 43M215 102L225 95" stroke="#fff1d2" stroke-width="5" stroke-linecap="round"/>
+      <path d="M11 43L13 36M11 95L13 102" stroke="#ff786f" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Beschriftungen -->
+    <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+      <text x="34" y="55" font-size="28" fill="#f1f3f5">Gehweg</text>
+      <text x="34" y="258" font-size="28" fill="#f1f3f5">Fahrbahn</text>
+      <path d="M559 96H552L528 122" fill="none" stroke="#ffc169" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="528" cy="122" r="4" fill="#ffc169"/>
+      <text x="570" y="82" font-size="25" fill="#ffd392">Zwei Räder</text>
+      <text x="570" y="111" font-size="25" fill="#ffd392">auf dem Gehweg</text>
+    </g>
+  </g>
+  <rect x="1" y="1" width="798" height="334" rx="8" fill="none" stroke="#5b656e"/>
+</svg>
