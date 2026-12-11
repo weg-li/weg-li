@@ -74,7 +74,7 @@ describe User do
 
     result = user.favorite_tbnrs
 
-    expect(result).to eq(%w[112464 141312 112030 112454 112262 141174 141194 141245 112474 142103])
+    expect(result).to eq(%w[112464 141312 112030 112454 112655 142103 112262 141322 112051 141245])
   end
 
   context "registration_suggestions" do
