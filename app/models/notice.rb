@@ -242,7 +242,7 @@ class Notice < ApplicationRecord
   end
 
   def merge!(others)
-    Notice.transaction do
+    with_lock do
       others.each do |other|
         other.photos.each do |photo|
           photos.attach(photo.blob) unless photos.attachments.any? { |attachment| attachment.blob_id == photo.blob_id }
