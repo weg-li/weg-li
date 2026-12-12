@@ -18,6 +18,9 @@ footer
         li
           = link_to exports_path, title: 'weg.li Exporte' do
             <span class="glyphicon glyphicon-compressed"></span> Exporte
+        li
+          = link_to api_path, title: 'weg.li API' do
+            <span class="glyphicon glyphicon-transfer"></span> API
 
       ul.list-unstyled.clearfix
         li
@@ -38,6 +41,9 @@ footer
 
       ul.list-unstyled.clearfix
         li
+          = link_to faq_path, title: 'weg.li FAQ' do
+            <span class="glyphicon glyphicon-info-sign"></span> FAQ
+        li
           = link_to wegeheld_path, title: 'weg.li + Wegeheld' do
             <span class="glyphicon glyphicon-phone"></span> weg.li + Wegeheld
         li
@@ -49,9 +55,6 @@ footer
         li
           = link_to integrations_path, title: 'weg.li Integrationen in Fachverfahren für Ordnungsämter' do
             <span class="glyphicon glyphicon-paperclip"></span> Fachverfahren
-        li
-          = link_to api_path, title: 'weg.li API' do
-            <span class="glyphicon glyphicon-transfer"></span> API
 
     .col-lg-5.col-xs-12
       ul.list-unstyled.clearfix
@@ -61,9 +64,6 @@ footer
         li
           = link_to privacy_path, title: 'weg.li Datenschutz' do
             <span class="glyphicon glyphicon-lock"></span> Datenschutz
-        li
-          = link_to faq_path, title: 'weg.li FAQ' do
-            <span class="glyphicon glyphicon-info-sign"></span> FAQ
         li
           = link_to donate_path, title: 'weg.li Sponsor werden' do
             <span class="glyphicon glyphicon-piggy-bank"></span> Spenden
