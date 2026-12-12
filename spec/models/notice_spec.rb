@@ -109,6 +109,17 @@ describe Notice do
 
       expect(notice.reload.photos.attachments.count).to eql(attachment_count)
     end
+
+    it "checks for existing photos after locking the notice" do
+      notice = Fabricate(:notice)
+      other = Fabricate(:notice, user: notice.user)
+      blob = other.photos.first.blob
+      notice.photos.attachments
+      Notice.find(notice.id).photos.attach(blob)
+
+      expect { notice.merge!([other]) }.not_to raise_error
+      expect(notice.reload.photos.attachments.map(&:blob_id)).to include(blob.id)
+    end
   end
 
   context "wegli_email" do
