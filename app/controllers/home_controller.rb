@@ -5,6 +5,8 @@ class HomeController < ApplicationController
 
   def index; end
 
+  def guide; end
+
   def robots
     @disallow = request.subdomain == "images"
   end

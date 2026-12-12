@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="205" viewBox="0 0 900 205" role="img" aria-labelledby="title description" xml:lang="de">
+<title id="title">Beobachtungsdauer mit zwei Uhrzeiten belegen</title>
+<desc id="description">Beispiel mit zwei Fotos um 08:14 und 08:18. Das Fahrzeug wurde dazwischen vier Minuten durchgehend beobachtet.</desc>
+<defs>
+ <clipPath id="frame"><rect x="1" y="1" width="898" height="203" rx="14"/></clipPath>
+ <pattern id="pavers" width="88" height="44" patternUnits="userSpaceOnUse"><path d="M0 0H88 M0 22H88 M0 0V22 M44 22V44" fill="none" stroke="#626a72" stroke-width="1" opacity=".65"/></pattern>
+ <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12" fill="none" stroke="#ffb24d" stroke-width="3" opacity=".45"/></pattern>
+</defs>
+<g clip-path="url(#frame)" font-family="Inter, Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="900" height="205" rx="0" fill="#22272c" stroke="none"/>
+<path d="M115 113H785" fill="none" stroke="#677680" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M115 113H785" fill="none" stroke="#ffc169" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/><circle cx="115" cy="113" r="9" fill="#ffc169"/><circle cx="785" cy="113" r="9" fill="#ffc169"/><g transform="translate(115 76) scale(0.86)" color="#ffc169"><path d="M-15 -9H-8L-5 -14H5L8 -9H15Q18 -9 18 -6V11Q18 14 15 14H-15Q-18 14 -18 11V-6Q-18 -9 -15 -9Z" fill="#263039" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><circle cy="2" r="6" fill="none" stroke="currentColor" stroke-width="2.7"/></g><g transform="translate(785 76) scale(0.86)" color="#ffc169"><path d="M-15 -9H-8L-5 -14H5L8 -9H15Q18 -9 18 -6V11Q18 14 15 14H-15Q-18 14 -18 11V-6Q-18 -9 -15 -9Z" fill="#263039" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><circle cy="2" r="6" fill="none" stroke="currentColor" stroke-width="2.7"/></g><text x="115" y="158" text-anchor="middle" font-size="36" fill="#f3f5f7" font-weight="700">08:14</text><text x="785" y="158" text-anchor="middle" font-size="36" fill="#f3f5f7" font-weight="700">08:18</text><text x="115" y="183" text-anchor="middle" font-size="20" fill="#c2ccd4" font-weight="400">Erstes Foto</text><text x="785" y="183" text-anchor="middle" font-size="20" fill="#c2ccd4" font-weight="400">Zweites Foto</text><text x="450" y="64" text-anchor="middle" font-size="40" fill="#ffd392" font-weight="700">4 Minuten</text><text x="450" y="94" text-anchor="middle" font-size="23" fill="#f3f5f7" font-weight="400">durchgehend beobachtet</text>
+</g>
+<rect x="1" y="1" width="898" height="203" rx="14" fill="none" stroke="#5b656e" stroke-width="2"/>
+</svg>

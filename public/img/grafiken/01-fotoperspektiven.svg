@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="290" viewBox="0 0 900 290" role="img" aria-labelledby="title description" xml:lang="de">
+<title id="title">Übersicht und Kennzeichen fotografieren</title>
+<desc id="description">Zwei Kamerastandorte auf dem Gehweg. Die Übersicht zeigt das Auto und den Bordstein. Eine nähere Aufnahme von vorne zeigt das Kennzeichen.</desc>
+<defs>
+ <clipPath id="frame"><rect x="1" y="1" width="898" height="288" rx="14"/></clipPath>
+ <pattern id="pavers" width="88" height="44" patternUnits="userSpaceOnUse"><path d="M0 0H88 M0 22H88 M0 0V22 M44 22V44" fill="none" stroke="#626a72" stroke-width="1" opacity=".65"/></pattern>
+ <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12" fill="none" stroke="#ffb24d" stroke-width="3" opacity=".45"/></pattern>
+</defs>
+<g clip-path="url(#frame)" font-family="Inter, Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="900" height="290" rx="0" fill="#22272c" stroke="none"/>
+<rect x="0" y="0" width="900" height="290" rx="0" fill="#282e34" stroke="none"/><rect x="0" y="0" width="900" height="155" rx="0" fill="#41484f" stroke="none"/><rect x="0" y="0" width="900" height="155" rx="0" fill="url(#pavers)" stroke="none"/><rect x="0" y="155" width="900" height="10" rx="0" fill="#757f87" stroke="none"/><path d="M0 155H900" fill="none" stroke="#aab3b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M0 166H900" fill="none" stroke="#191f25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M0 263H900" fill="none" stroke="#72808a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="46 34"/><rect x="293" y="110" width="269" height="45" rx="10" fill="#946435" stroke="none"/><rect x="293" y="110" width="269" height="45" rx="10" fill="url(#hatch)" stroke="none"/><path d="M111 111L311 97L379 215Z" fill="#ffc169" fill-opacity=".12"/><path d="M111 111L311 97M111 111L379 215" fill="none" stroke="#ffc169" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7" opacity=".75"/><path d="M702 116L525 156L546 206Z" fill="#d5e8f4" fill-opacity=".13"/><path d="M702 116L525 156M702 116L546 206" fill="none" stroke="#c5e0ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7" opacity=".82"/><g transform="translate(301 103) scale(1.05)" color="#f3f5f7">
+<rect x="1" y="24" width="241" height="106" rx="28" fill="#14191e" opacity=".66"/>
+<g fill="#191f25" stroke="#0f1418" stroke-width="2">
+  <rect x="23" y="8" width="39" height="17" rx="5"/><rect x="177" y="8" width="39" height="17" rx="5"/>
+  <rect x="23" y="113" width="39" height="17" rx="5"/><rect x="177" y="113" width="39" height="17" rx="5"/>
+</g>
+<path d="M27 21H202Q225 21 234 36Q239 44 239 56V83Q239 96 233 104Q224 116 202 117H27Q7 116 3 98L0 86V53L3 41Q7 23 27 21Z" fill="#d9872d" stroke="#11171d" stroke-width="3"/>
+<path d="M18 29H207Q220 29 227 41M18 109H207Q220 109 227 97" fill="none" stroke="#ffc47b" stroke-width="2" stroke-linecap="round"/>
+<path d="M52 32L65 47V90L52 106Q44 100 44 87V52Q44 40 52 32Z M171 32Q191 45 191 69Q191 94 171 106L154 90V48Z M62 32H165L150 45H72ZM62 106H165L150 93H72Z" fill="#344653" stroke="#222e37" stroke-width="2"/>
+<rect x="69" y="47" width="83" height="44" rx="8" fill="#f3a94e" stroke="#ad6428" stroke-width="2"/>
+<path d="M171 24L178 18Q183 16 188 20L190 24M171 114L178 120Q183 122 188 118L190 114" fill="#e69a3c" stroke="#161c22" stroke-width="2" stroke-linejoin="round"/>
+<path d="M215 36L225 43M215 102L225 95" fill="none" stroke="#fff1d2" stroke-width="5" stroke-linecap="round"/>
+<path d="M11 43L13 36M11 95L13 102" fill="none" stroke="#ff786f" stroke-width="4" stroke-linecap="round"/>
+<rect x="236" y="59" width="6" height="21" rx="2" fill="#f5f7f7" stroke="#22272c" stroke-width="1.5"/>
+</g><g transform="translate(111 111) scale(1.17)" color="#ffc169"><path d="M-15 -9H-8L-5 -14H5L8 -9H15Q18 -9 18 -6V11Q18 14 15 14H-15Q-18 14 -18 11V-6Q-18 -9 -15 -9Z" fill="#263039" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><circle cy="2" r="6" fill="none" stroke="currentColor" stroke-width="2.7"/></g><g transform="translate(702 116) scale(1.17)" color="#d5e8f4"><path d="M-15 -9H-8L-5 -14H5L8 -9H15Q18 -9 18 -6V11Q18 14 15 14H-15Q-18 14 -18 11V-6Q-18 -9 -15 -9Z" fill="#263039" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><circle cy="2" r="6" fill="none" stroke="currentColor" stroke-width="2.7"/></g><text x="35" y="44" text-anchor="start" font-size="30" fill="#ffd392" font-weight="700">A  Übersicht</text><text x="35" y="74" text-anchor="start" font-size="20" fill="#f3f5f7" font-weight="400">Fahrzeug und Bordstein</text><text x="863" y="44" text-anchor="end" font-size="30" fill="#d5e8f4" font-weight="700">B  Kennzeichen</text><text x="863" y="74" text-anchor="end" font-size="20" fill="#f3f5f7" font-weight="400">Bei Bedarf näher heran</text><text x="35" y="239" text-anchor="start" font-size="23" fill="#c2ccd4" font-weight="700">Fahrbahn</text><text x="863" y="142" text-anchor="end" font-size="20" fill="#c2ccd4" font-weight="700">Gehweg</text>
+</g>
+<rect x="1" y="1" width="898" height="288" rx="14" fill="none" stroke="#5b656e" stroke-width="2"/>
+</svg>

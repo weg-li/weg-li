@@ -34,6 +34,17 @@ describe "home", type: :request do
     end
   end
 
+  context "GET :guide" do
+    it "renders the markdown guide as HTML" do
+      get guide_path
+
+      expect(response).to be_successful
+      assert_select(".guide-content h1", "Parkverstöße dokumentieren und mit weg.li melden")
+      assert_select(".guide-content h2", "1. Situation prüfen")
+      assert_select(".guide-content a[href='https://www.weg.li/']")
+    end
+  end
+
   context "GET :robots" do
     it "shows the page" do
       host! "images.weg.li"

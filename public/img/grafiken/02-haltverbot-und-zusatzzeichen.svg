@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="244" viewBox="0 0 900 244" role="img" aria-labelledby="title description" xml:lang="de">
+<title id="title">Beschilderung zum Fahrzeug in Bezug setzen</title>
+<desc id="description">Links stehen Auto und Beschilderung auf derselben Straßenseite. Rechts zeigt eine Nahaufnahme das absolute Haltverbot mit dem Beispiel-Zusatzzeichen Montag bis Freitag, 7 bis 17 Uhr.</desc>
+<defs>
+ <clipPath id="frame"><rect x="1" y="1" width="898" height="242" rx="14"/></clipPath>
+ <pattern id="pavers" width="88" height="44" patternUnits="userSpaceOnUse"><path d="M0 0H88 M0 22H88 M0 0V22 M44 22V44" fill="none" stroke="#626a72" stroke-width="1" opacity=".65"/></pattern>
+ <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12" fill="none" stroke="#ffb24d" stroke-width="3" opacity=".45"/></pattern>
+</defs>
+<g clip-path="url(#frame)" font-family="Inter, Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="900" height="244" rx="0" fill="#22272c" stroke="none"/>
+<rect x="0" y="0" width="572" height="244" rx="0" fill="#282e34" stroke="none"/><rect x="0" y="0" width="572" height="104" rx="0" fill="#41484f" stroke="none"/><rect x="0" y="0" width="572" height="104" rx="0" fill="url(#pavers)" stroke="none"/><rect x="0" y="104" width="572" height="10" rx="0" fill="#757f87" stroke="none"/><path d="M0 104H572" fill="none" stroke="#aab3b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M0 115H572" fill="none" stroke="#191f25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M0 217H572" fill="none" stroke="#72808a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="46 34"/><text x="30" y="42" text-anchor="start" font-size="26" fill="#f3f5f7" font-weight="700">Schild und Fahrzeug im Bild</text><rect x="76" y="115" width="448" height="79" rx="9" fill="url(#hatch)" stroke="none"/><g transform="translate(269 108) scale(0.75)" color="#f3f5f7">
+<rect x="1" y="24" width="241" height="106" rx="28" fill="#14191e" opacity=".66"/>
+<g fill="#191f25" stroke="#0f1418" stroke-width="2">
+  <rect x="23" y="8" width="39" height="17" rx="5"/><rect x="177" y="8" width="39" height="17" rx="5"/>
+  <rect x="23" y="113" width="39" height="17" rx="5"/><rect x="177" y="113" width="39" height="17" rx="5"/>
+</g>
+<path d="M27 21H202Q225 21 234 36Q239 44 239 56V83Q239 96 233 104Q224 116 202 117H27Q7 116 3 98L0 86V53L3 41Q7 23 27 21Z" fill="#d9872d" stroke="#11171d" stroke-width="3"/>
+<path d="M18 29H207Q220 29 227 41M18 109H207Q220 109 227 97" fill="none" stroke="#ffc47b" stroke-width="2" stroke-linecap="round"/>
+<path d="M52 32L65 47V90L52 106Q44 100 44 87V52Q44 40 52 32Z M171 32Q191 45 191 69Q191 94 171 106L154 90V48Z M62 32H165L150 45H72ZM62 106H165L150 93H72Z" fill="#344653" stroke="#222e37" stroke-width="2"/>
+<rect x="69" y="47" width="83" height="44" rx="8" fill="#f3a94e" stroke="#ad6428" stroke-width="2"/>
+<path d="M171 24L178 18Q183 16 188 20L190 24M171 114L178 120Q183 122 188 118L190 114" fill="#e69a3c" stroke="#161c22" stroke-width="2" stroke-linejoin="round"/>
+<path d="M215 36L225 43M215 102L225 95" fill="none" stroke="#fff1d2" stroke-width="5" stroke-linecap="round"/>
+<path d="M11 43L13 36M11 95L13 102" fill="none" stroke="#ff786f" stroke-width="4" stroke-linecap="round"/>
+<rect x="236" y="59" width="6" height="21" rx="2" fill="#f5f7f7" stroke="#22272c" stroke-width="1.5"/>
+</g><path d="M133 86V104" fill="none" stroke="#c8d0d5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(133 69) scale(0.37)" color="#f3f5f7"><circle r="37" fill="#2470bc" stroke="#f55c56" stroke-width="7"/><path d="M-22 -22L22 22M22 -22L-22 22" fill="none" stroke="#f55c56" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><rect x="-47" y="45" width="94" height="58" rx="4" fill="#f5f6f7" stroke="#131619"/><text x="0" y="68" text-anchor="middle" font-size="21" fill="#171b1f" font-weight="700">Mo–Fr</text><text x="0" y="92" text-anchor="middle" font-size="21" fill="#171b1f" font-weight="700">7–17 h</text></g><path d="M151 94H202" fill="none" stroke="#ffc169" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/><text x="211" y="100" text-anchor="start" font-size="19" fill="#ffd392" font-weight="700">Gleiche Straßenseite</text><path d="M572 0V244" fill="none" stroke="#5b656e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text x="604" y="42" text-anchor="start" font-size="25" fill="#f3f5f7" font-weight="700">Zusatzzeichen lesbar</text><g transform="translate(736 106) scale(1.08)" color="#f3f5f7"><circle r="37" fill="#2470bc" stroke="#f55c56" stroke-width="7"/><path d="M-22 -22L22 22M22 -22L-22 22" fill="none" stroke="#f55c56" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><rect x="-47" y="45" width="94" height="58" rx="4" fill="#f5f6f7" stroke="#131619"/><text x="0" y="68" text-anchor="middle" font-size="21" fill="#171b1f" font-weight="700">Mo–Fr</text><text x="0" y="92" text-anchor="middle" font-size="21" fill="#171b1f" font-weight="700">7–17 h</text></g>
+</g>
+<rect x="1" y="1" width="898" height="242" rx="14" fill="none" stroke="#5b656e" stroke-width="2"/>
+</svg>

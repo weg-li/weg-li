@@ -271,6 +271,8 @@ GEM
       kaminari (>= 0.13.0)
       rails
     kaminari-core (1.2.2)
+    kramdown (2.6.1)
+      rexml (>= 3.4.4)
     language_server-protocol (3.17.0.6)
     launchy (3.1.1)
       addressable (~> 2.8)
@@ -692,6 +694,7 @@ DEPENDENCIES
   json (~> 2.21.2)
   kaminari
   kaminari-bootstrap (~> 3.0.1)
+  kramdown
   letter_opener
   listen
   matrix

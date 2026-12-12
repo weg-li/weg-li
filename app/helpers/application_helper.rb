@@ -1,6 +1,11 @@
 # frozen_string_literal: true
 
 module ApplicationHelper
+  def markdown_to_html(template)
+    markdown = ERB.new(Rails.root.join("app/views/#{template}").read).result(binding)
+    sanitize(Kramdown::Document.new(markdown).to_html)
+  end
+
   def canonical_tag
     href = content_for?(:canonical) ? content_for(:canonical) : url_for({ host: Rails.application.config.default_host })
     tag(:link, rel: :canonical, href:)

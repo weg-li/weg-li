@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="258" viewBox="0 0 900 258" role="img" aria-labelledby="title description" xml:lang="de">
+<title id="title">Eine konkrete Behinderung schildern</title>
+<desc id="description">Ein Pkw versperrt den Gehweg. Eine Person weicht auf die Fahrbahn aus und kehrt hinter dem Auto auf den Gehweg zurück.</desc>
+<defs>
+ <clipPath id="frame"><rect x="1" y="1" width="898" height="256" rx="14"/></clipPath>
+ <pattern id="pavers" width="88" height="44" patternUnits="userSpaceOnUse"><path d="M0 0H88 M0 22H88 M0 0V22 M44 22V44" fill="none" stroke="#626a72" stroke-width="1" opacity=".65"/></pattern>
+ <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12" fill="none" stroke="#ffb24d" stroke-width="3" opacity=".45"/></pattern>
+</defs>
+<g clip-path="url(#frame)" font-family="Inter, Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="900" height="258" rx="0" fill="#22272c" stroke="none"/>
+<rect x="0" y="0" width="900" height="258" rx="0" fill="#282e34" stroke="none"/><rect x="0" y="0" width="900" height="155" rx="0" fill="#41484f" stroke="none"/><rect x="0" y="0" width="900" height="155" rx="0" fill="url(#pavers)" stroke="none"/><rect x="0" y="155" width="900" height="10" rx="0" fill="#757f87" stroke="none"/><path d="M0 155H900" fill="none" stroke="#aab3b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M0 166H900" fill="none" stroke="#191f25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M0 231H900" fill="none" stroke="#72808a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="46 34"/><rect x="0" y="0" width="900" height="45" rx="0" fill="#2a3238" stroke="none"/><path d="M0 44H900" fill="none" stroke="#8d9ba4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text x="450" y="29" text-anchor="middle" font-size="19" fill="#c2ccd4" font-weight="400">Grundstücksmauer</text><rect x="323" y="46" width="253" height="109" rx="12" fill="url(#hatch)" stroke="none"/><g transform="translate(333 40) scale(0.97)" color="#f3f5f7">
+<rect x="1" y="24" width="241" height="106" rx="28" fill="#14191e" opacity=".66"/>
+<g fill="#191f25" stroke="#0f1418" stroke-width="2">
+  <rect x="23" y="8" width="39" height="17" rx="5"/><rect x="177" y="8" width="39" height="17" rx="5"/>
+  <rect x="23" y="113" width="39" height="17" rx="5"/><rect x="177" y="113" width="39" height="17" rx="5"/>
+</g>
+<path d="M27 21H202Q225 21 234 36Q239 44 239 56V83Q239 96 233 104Q224 116 202 117H27Q7 116 3 98L0 86V53L3 41Q7 23 27 21Z" fill="#d9872d" stroke="#11171d" stroke-width="3"/>
+<path d="M18 29H207Q220 29 227 41M18 109H207Q220 109 227 97" fill="none" stroke="#ffc47b" stroke-width="2" stroke-linecap="round"/>
+<path d="M52 32L65 47V90L52 106Q44 100 44 87V52Q44 40 52 32Z M171 32Q191 45 191 69Q191 94 171 106L154 90V48Z M62 32H165L150 45H72ZM62 106H165L150 93H72Z" fill="#344653" stroke="#222e37" stroke-width="2"/>
+<rect x="69" y="47" width="83" height="44" rx="8" fill="#f3a94e" stroke="#ad6428" stroke-width="2"/>
+<path d="M171 24L178 18Q183 16 188 20L190 24M171 114L178 120Q183 122 188 118L190 114" fill="#e69a3c" stroke="#161c22" stroke-width="2" stroke-linejoin="round"/>
+<path d="M215 36L225 43M215 102L225 95" fill="none" stroke="#fff1d2" stroke-width="5" stroke-linecap="round"/>
+<path d="M11 43L13 36M11 95L13 102" fill="none" stroke="#ff786f" stroke-width="4" stroke-linecap="round"/>
+<rect x="236" y="59" width="6" height="21" rx="2" fill="#f5f7f7" stroke="#22272c" stroke-width="1.5"/>
+</g><text x="32" y="81" text-anchor="start" font-size="24" fill="#f3f5f7" font-weight="700">Gehweg</text><text x="868" y="81" text-anchor="end" font-size="24" fill="#f3f5f7" font-weight="700">Gehweg</text><g transform="translate(147 106) scale(1.18)" color="#f3f5f7"><circle cx="0" cy="-12" r="5" fill="#ebf4f8" stroke="none"/><path d="M-10 2L0 -3L10 2M0 -3V9L-7 18M0 9L7 18" fill="none" stroke="#ebf4f8" stroke-width="3.5" stroke-linecap="round"/></g><path d="M179 106H238Q267 106 278 136L291 170Q303 197 338 197H565Q601 197 617 166L632 134Q647 106 687 106H742" fill="none" stroke="#151d24" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><path d="M179 106H238Q267 106 278 136L291 170Q303 197 338 197H565Q601 197 617 166L632 134Q647 106 687 106H742" fill="none" stroke="#c9e8fb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/><path d="M731 96L744 106L731 116" fill="none" stroke="#c9e8fb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><text x="450" y="224" text-anchor="middle" font-size="24" fill="#d5e8f4" font-weight="700">Person weicht auf die Fahrbahn aus</text>
+</g>
+<rect x="1" y="1" width="898" height="256" rx="14" fill="none" stroke="#5b656e" stroke-width="2"/>
+</svg>
