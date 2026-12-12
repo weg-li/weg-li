@@ -17,10 +17,102 @@ h3 #{@plate.name} #{@plate.prefix}
               => registration_label("#{@plate.prefix}-XYZ 123")
               = link_to "#{zip} #{name}", district_path(zip), title: name
 
-  - if @plate.zips.present?
-    .col-lg-6
-      .panel.panel-default
-        .panel-heading Postleitzahlen
-        ul.list-group
-          li.list-group-item
-            = @plate.zips.join(', ')
+    .panel.panel-default
+      .panel-heading Postleitzahlen
+      ul.list-group
+        li.list-group-item
+          = @plate.zips.present? ? @plate.zips.join(', ') : 'keine Einträge vorhanden'
+
+  .col-lg-3
+    .panel.panel-default
+      .panel-heading Allgemeines Kennzeichen
+      .panel-body= image_tag("/img/kennzeichen/svg/hh-allgemein.svg", alt: "Allgemeines Kennzeichen", class: "img-responsive")
+      .panel-footer Das schwarze Euro-Kennzeichen für zugelassene Fahrzeuge.
+
+    .panel.panel-default
+      .panel-heading Saisonkennzeichen
+      .panel-body= image_tag("/img/kennzeichen/svg/hh-saison.svg", alt: "Saisonkennzeichen", class: "img-responsive")
+      .panel-footer Zulassung für einen festgelegten jährlichen Betriebszeitraum.
+
+    .panel.panel-default
+      .panel-heading Oldtimerkennzeichen (H)
+      .panel-body= image_tag("/img/kennzeichen/svg/hh-oldtimer-h.svg", alt: "Oldtimerkennzeichen", class: "img-responsive")
+      .panel-footer Historisches Fahrzeug mit dem amtlichen Zusatz H.
+
+    .panel.panel-default
+      .panel-heading E-Kennzeichen
+      .panel-body= image_tag("/img/kennzeichen/svg/hh-elektro-e.svg", alt: "E-Kennzeichen", class: "img-responsive")
+      .panel-footer Amtlicher Zusatz E für begünstigte elektrisch betriebene Fahrzeuge.
+
+    .panel.panel-default
+      .panel-heading Saisonkennzeichen mit H oder E
+      .panel-body= image_tag("/img/kennzeichen/svg/hh-saison-h.svg", alt: "Saisonkennzeichen mit H", class: "img-responsive")
+      .panel-body= image_tag("/img/kennzeichen/svg/hh-saison-e.svg", alt: "Saisonkennzeichen mit E", class: "img-responsive")
+      .panel-footer Saisonzeitraum kombiniert mit Oldtimer- oder Elektro-Zusatz.
+
+    .panel.panel-default
+      .panel-heading Grünes Kennzeichen
+      .panel-body= image_tag("/img/kennzeichen/svg/hh-gruen.svg", alt: "Grünes Kennzeichen", class: "img-responsive")
+      .panel-footer Grüne Schrift für kraftfahrzeugsteuerbefreite Fahrzeuge.
+
+    .panel.panel-default
+      .panel-heading Kurzzeitkennzeichen
+      .panel-body= image_tag("/img/kennzeichen/svg/hh-kurzzeit.svg", alt: "Kurzzeitkennzeichen", class: "img-responsive")
+      .panel-footer Gelbes Ablaufdatum für Probe- und Überführungsfahrten.
+
+    .panel.panel-default
+      .panel-heading Rotes Kennzeichen 06
+      .panel-body= image_tag("/img/kennzeichen/svg/hh-haendler-06.svg", alt: "Rotes Kennzeichen 06", class: "img-responsive")
+      .panel-footer "Händlerkennzeichen" für wiederkehrende betriebliche Fahrten.
+
+    .panel.panel-default
+      .panel-heading Rotes Oldtimerkennzeichen 07
+      .panel-body= image_tag("/img/kennzeichen/svg/hh-oldtimer-07.svg", alt: "Rotes Oldtimerkennzeichen 07", class: "img-responsive")
+      .panel-footer Wechselnde Nutzung an eingetragenen Oldtimerfahrzeugen.
+
+    .panel.panel-default
+      .panel-heading Ausfuhrkennzeichen
+      .panel-body= image_tag("/img/kennzeichen/svg/hh-ausfuhr.svg", alt: "Ausfuhrkennzeichen", class: "img-responsive")
+      .panel-footer Rotes Ablaufdatum für die dauerhafte Verbringung ins Ausland.
+
+    .panel.panel-default
+      .panel-heading Tageszulassung
+      .panel-body= image_tag("/img/kennzeichen/svg/hh-tageszulassung.svg", alt: "Tageszulassung", class: "img-responsive")
+      .panel-footer Reguläres Kennzeichen mit vorläufigem Zulassungsnachweis für einen Tag.
+
+    .panel.panel-default
+      .panel-heading Wiederholungskennzeichen
+      .panel-body= image_tag("/img/kennzeichen/svg/hh-wiederholung.svg", alt: "Wiederholungskennzeichen", class: "img-responsive")
+      .panel-footer Wiederholung des hinteren Kennzeichens an Ladungsträgern oder bestimmten Anhängern.
+
+    .panel.panel-default
+      .panel-heading Behördenkennzeichen
+      .panel-body= image_tag("/img/kennzeichen/svg/hh-landesbehoerde.svg", alt: "Behördenkennzeichen", class: "img-responsive")
+      .panel-footer Besondere Kennzeichen für Bundes- und Landesorgane.
+
+  .col-lg-3
+    .panel.panel-default
+      .panel-heading Bundeswehr- und NATO-Kennzeichen
+      .panel-body= image_tag("/img/kennzeichen/svg/x-militaerkennzeichen.svg", alt: "Behördenkennzeichen", class: "img-responsive")
+      .panel-body= image_tag("/img/kennzeichen/svg/y-militaerkennzeichen.svg", alt: "Behördenkennzeichen", class: "img-responsive")
+      .panel-footer Y für Bundeswehrfahrzeuge, X für bestimmte internationale NATO-Hauptquartiere.
+
+    .panel.panel-default
+      .panel-heading Diplomaten- und Konsularkennzeichen
+      .panel-body= image_tag("/img/kennzeichen/svg/diplomatisches-corps.svg", alt: "Behördenkennzeichen", class: "img-responsive")
+      .panel-footer Besondere Zahlenkennzeichen sowie CC- oder CD-Zusatzzeichen.
+
+    .panel.panel-default
+      .panel-heading Versicherungskennzeichen
+      .panel-body= image_tag("/img/kennzeichen/svg/versicherung-moped.svg", alt: "Versicherungskennzeichen", class: "img-responsive")
+      .panel-footer Kleines Jahreskennzeichen für Mofa, Moped und weitere zulassungsfreie Fahrzeuge.
+
+    .panel.panel-default
+      .panel-heading Versicherungsplakette für E-Scooter
+      .panel-body= image_tag("/img/kennzeichen/svg/versicherung-e-scooter.svg", alt: "Versicherungskennzeichen", class: "img-responsive")
+      .panel-footer Kleine Klebeplakette mit Hologramm für Elektrokleinstfahrzeuge.
+
+    .panel.panel-default
+      .panel-heading Rotes Versicherungskennzeichen / rote Plakette
+      .panel-body= image_tag("/img/kennzeichen/svg/versicherung-moped-rot.svg", alt: "Versicherungskennzeichen", class: "img-responsive")
+      .panel-footer Rote Ausführung für wiederkehrende betriebliche Probe- und Überführungsfahrten.

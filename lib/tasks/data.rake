@@ -141,7 +141,7 @@ namespace :data do
     end
   end
 
-  task add_plates: :environment do
+  task import_plates: :environment do
     Plate.connection.truncate("plates")
     plates.each do |prefix, name|
       zips = zip_to_prefix.select { |_zip, p| p == prefix }.keys
