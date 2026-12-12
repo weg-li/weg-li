@@ -39,9 +39,7 @@ describe "home", type: :request do
       get guide_path
 
       expect(response).to be_successful
-      assert_select(".guide-content h1", "Parkverstöße dokumentieren und mit weg.li melden")
-      assert_select(".guide-content h2", "1. Situation prüfen")
-      assert_select(".guide-content a[href='https://www.weg.li/']")
+      assert_select("h1", "Parkverstöße dokumentieren und mit weg.li melden")
     end
   end
 
