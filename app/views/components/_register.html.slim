@@ -10,3 +10,4 @@ h2.text-center = text
       li.dropdown-header= t('home.select_oauth_provider')
       - login_links do |name, path, key|
         li= button_to("per #{name}", path, {class: 'btn btn-link'})
+      li= button_to("per Passkey", login_path, {class: 'btn btn-link', method: :get})

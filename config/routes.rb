@@ -29,6 +29,7 @@ Rails.application.routes.draw do
     resources :charges
     resources :charge_variants
     resources :authorizations
+    resources :passkeys, only: %i[index show destroy]
     resources :brands
 
     root to: "users#index"
@@ -147,6 +148,12 @@ Rails.application.routes.draw do
     unless Rails.env.production?
       get "/offline_login/:nickname", to: "sessions#offline_login"
     end
+
+    post "/passkeys/registration_options", to: "passkeys#registration_options", as: :passkey_registration_options
+    post "/passkeys", to: "passkeys#create", as: :passkeys
+    delete "/passkeys/:id", to: "passkeys#destroy", as: :passkey
+    post "/passkeys/authentication_options", to: "passkeys#authentication_options", as: :passkey_authentication_options
+    post "/passkeys/authenticate", to: "passkeys#authenticate", as: :passkey_authenticate
     post "/twitter_murks", to: "sessions#twitter_murks"
     get "/:provider/callback", to: "sessions#create", as: :provider_callback
     post "/:provider/callback", to: "sessions#create" # just for Apple

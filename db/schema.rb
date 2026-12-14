@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_18_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_095200) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -242,6 +242,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_18_090000) do
     t.index ["zip"], name: "index_notices_on_zip"
   end
 
+  create_table "passkeys", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "credential_id", null: false
+    t.text "public_key", null: false
+    t.bigint "sign_count", default: 0, null: false
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["credential_id"], name: "index_passkeys_on_credential_id", unique: true
+    t.index ["user_id"], name: "index_passkeys_on_user_id"
+  end
+
   create_table "plates", force: :cascade do |t|
     t.string "name"
     t.string "prefix"
@@ -343,10 +355,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_18_090000) do
     t.date "date_of_birth"
     t.integer "autosuggest", default: 0, null: false
     t.integer "analyzer", default: 0, null: false
+    t.string "webauthn_user_handle"
     t.index ["access"], name: "index_users_on_access"
     t.index ["api_token"], name: "index_users_on_api_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["token"], name: "index_users_on_token", unique: true
+    t.index ["webauthn_user_handle"], name: "index_users_on_webauthn_user_handle", unique: true
     t.index ["zip"], name: "index_users_on_zip"
   end
 
@@ -366,6 +380,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_18_090000) do
   add_foreign_key "blueprints", "users"
   add_foreign_key "exports", "users"
   add_foreign_key "notices", "blueprints"
+  add_foreign_key "passkeys", "users"
   add_foreign_key "taggings", "tags"
 
   create_view "homepages", materialized: true, sql_definition: <<-SQL

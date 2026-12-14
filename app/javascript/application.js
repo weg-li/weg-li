@@ -22,4 +22,5 @@ window.bb = require("billboard.js/dist/billboard.js").bb;
 require("./src/custom");
 require("./src/direct_uploads");
 require("./src/maps");
+require("./src/passkeys");
 require("./src/styleguide");

@@ -109,3 +109,4 @@
             ul.dropdown-menu aria-labelledby="login"
               - login_links do |name, path, key|
                 li= button_to("per #{name}", path, {class: 'btn btn-link'})
+              li= button_to("per Passkey", login_path, {class: 'btn btn-link', method: :get})

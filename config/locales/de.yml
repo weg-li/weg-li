@@ -295,6 +295,10 @@ de:
         hint: 'Wähle einen <a href="http://en.wikipedia.org/wiki/OAuth">OAuth</a> Anbieter aus und akzeptiere die benötigten Berechtigungen.'
         title: 'Warum OAuth?'
         text: 'OAuth ist ein offener Standard für Authentifizierung, der es dem Nutzer erlaubt, flexibel Berechtigungen zu erteilen oder zu entfernen.'
+      passkey:
+        hint: 'Verwende einen Passkey, den Du vorher im Profil eingerichtet hast.'
+        title: 'Mit Passkey anmelden'
+        text: 'Ein Passkey ist eine sichere Methode deines Browsers, um Dich im auf Webseiten einzuloggen. Deinen Passkey kannst Du in deinen weg.li Profil-Einstellungen einrichten.'
       email:
         hint: 'Du wirst zu <em>jedem</em> neuen Login per Mail eine neue Login E-Mail erhalten!'
         title: 'per E-Mail einloggen'

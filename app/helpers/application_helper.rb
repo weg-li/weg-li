@@ -111,8 +111,8 @@ module ApplicationHelper
     google_oauth2: "Google",
     telegram: "Telegram",
     github: "GitHub",
-    email: "E-Mail",
     twitter: "Twitter",
+    email: "E-Mail",
   }
 
   def login_links(providers = PROVIDERS)

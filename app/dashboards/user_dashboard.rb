@@ -10,6 +10,7 @@ class UserDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     notices: Field::HasMany,
     authorizations: Field::HasMany,
+    passkeys: Field::HasMany,
     bulk_uploads: Field::HasMany,
     id: Field::Number.with_options(searchable: true),
     email: Field::String,
@@ -69,6 +70,7 @@ class UserDashboard < Administrate::BaseDashboard
     :longitude,
     :notices,
     :authorizations,
+    :passkeys,
     :bulk_uploads,
   ].freeze
 

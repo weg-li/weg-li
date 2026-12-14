@@ -4,12 +4,27 @@
 
 .row
   .col-lg-6
-    button.btn.btn-success.btn-block.dropdown-toggle(type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false")
+    button.btn.btn-success.btn-block(type="button" data-passkey-login="true" data-options-url=passkey_authentication_options_path data-verify-url=passkey_authenticate_path)
+      | Mit Passkey anmelden
+    p.help-block(aria-live="polite" data-passkey-status="true")
+ 
+    ul.dropdown-menu
+      li.dropdown-header= t('home.select_oauth_provider')
+      - login_links do |name, path, key|
+        li= button_to("per #{name}", path, {class: 'btn btn-link'})
+      li= button_to("per Passkey", login_path, {class: 'btn btn-link', method: :get})
+  .col-lg-6
+    = render 'callout', section: 'sessions', key: 'passkey'
+
+.row
+  .col-lg-6
+    button.btn.btn-primary.btn-block.dropdown-toggle(type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false")
       == t('home.register_with_oauth')
 
     ul.dropdown-menu
       li.dropdown-header= t('home.select_oauth_provider')
       - login_links do |name, path, key|
         li= button_to("per #{name}", path, {class: 'btn btn-link'})
+      li= button_to("per Passkey", login_path, {class: 'btn btn-link', method: :get})
   .col-lg-6
     = render 'callout', section: 'sessions', key: 'provider'

@@ -34,6 +34,7 @@ class User < ApplicationRecord
   has_many :snippets, -> { order(:priority, [{ created_at: :desc }]) }, dependent: :destroy
   has_many :blueprints, -> { order(created_at: :desc) }, dependent: :destroy
   has_many :authorizations, -> { order(created_at: :desc) }, dependent: :destroy
+  has_many :passkeys, dependent: :destroy
   has_many :photos_attachments, through: :notices
 
   has_one_attached :signature

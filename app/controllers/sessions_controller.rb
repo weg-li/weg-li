@@ -58,6 +58,8 @@ class SessionsController < ApplicationController
 
   def email; end
 
+  def login; end
+
   def email_signup
     email = normalize_email(params[:email])
     if email.present?

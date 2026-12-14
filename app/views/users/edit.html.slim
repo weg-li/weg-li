@@ -140,6 +140,24 @@
         - login_links(ApplicationHelper::PROVIDERS.select {|p| !existing_providers.include?(p.to_s)}) do |name, path, key|
           p = button_to(t('users.connect_via', provider: name), path, {class: "btn btn-default btn-block"})
 
+    .panel.panel-default
+      .panel-heading Passkeys 🔑
+      .panel-body
+        p.btn-group
+          - current_user.passkeys.each do |passkey|
+            = link_to "#", class: "btn btn-default disabled"
+              span>= passkey.name                
+              span.glyphicon.glyphicon-ok
+            = link_to passkey_path(passkey), method: :delete, class: "btn btn-danger", data: { confirm: "Diesen Passkey wirklich entfernen?" }
+              span.glyphicon.glyphicon-trash
+
+        .input-group(data-passkey-registration="true" data-options-url=passkey_registration_options_path data-create-url=passkeys_path)
+          = text_field_tag :passkey_name, "", class: "form-control", placeholder: "Name, z. B. iPhone", aria: { label: "Passkey-Name" }, data: { passkey_name: true }
+          span.input-group-btn
+            button.btn.btn-default(type="button" data-passkey-register="true")
+              | Passkey hinzufügen
+            p.help-block(aria-live="polite" data-passkey-status="true")
+
     = render('api_token')
 
     .panel.panel-default

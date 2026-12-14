@@ -30,6 +30,14 @@ describe "admin/administrate smoke", type: :request do
     expect(document.at_css('select[name="user[analyzer]"]')).not_to be_nil
   end
 
+  it "allows admins to revoke a passkey" do
+    passkey = Fabricate(:passkey)
+
+    expect do
+      delete admin_passkey_path(passkey)
+    end.to change(Passkey, :count).by(-1)
+  end
+
   def admin_route_groups
     @admin_route_groups ||= Rails.application.routes.routes.each_with_object({}) do |route, groups|
       next unless route.verb&.match?(/GET/)
