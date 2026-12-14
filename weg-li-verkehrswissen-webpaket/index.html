@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Drei illustrierte Lernseiten zu Parkausweisen, blockierten Gehwegen und dem Abschleppen bei gefährdendem Parken.">
+  <title>Verkehrswissen · weg.li</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 17px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #1d2226;
+      color: #edf2f5;
+      --panel: #282f35;
+      --border: #53606a;
+      --blue: #a9e3f2;
+      --amber: #ffd392;
+    }
+    *, *::before, *::after { box-sizing: border-box }
+    body { margin: 0 }
+    a { color: var(--blue); text-underline-offset: .16em }
+    a:hover, summary:hover { color: var(--amber) }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 4px }
+    .wrap { max-width: 57rem; margin-inline: auto; padding-inline: clamp(1rem, 3.8vw, 2.25rem) }
+    .masthead { background: #242a30; border-bottom: 1px solid var(--border); padding-block: 1.65rem 1.25rem }
+    .wordmark { color: var(--amber); font-weight: 780; font-size: 1.28rem; text-decoration: none }
+    h1, h2, h3, h4 { line-height: 1.16; text-wrap: pretty; margin-block: 0 .7em }
+    h1 { font-size: clamp(1.9rem, 5vw, 2.85rem); margin-block: .2em .5em }
+    h2 { font-size: clamp(1.65rem, 4vw, 2.35rem) }
+    h3 { font-size: clamp(1.2rem, 3vw, 1.48rem); margin-top: 1.65em }
+    h4 { font-size: 1.05rem; margin-top: 1.4em }
+    nav { display: flex; flex-wrap: wrap; gap: .45rem .65rem }
+    nav a { border: 1px solid var(--border); border-radius: .35rem; padding: .3rem .66rem; text-decoration: none }
+    article { padding-block: 2.35rem 1.8rem; scroll-margin-top: 1rem }
+    article + article { border-top: 1px solid var(--border) }
+    article > p:first-of-type { font-size: 1.05rem; color: #e7edf0 }
+    p { margin-block: 0 .9rem }
+    li { margin-bottom: .45rem }
+    ul, ol { padding-inline-start: 1.4rem; margin-block: 0 1rem }
+    figure { margin: 1rem 0 1.2rem }
+    figure a { display: block }
+    img { display: block; width: min(100%, 800px); height: auto }
+    .tabelle { overflow-x: auto; border: 1px solid var(--border); border-radius: .4rem; margin-bottom: 1rem }
+    table { border-collapse: collapse; width: 100%; font-size: .94rem }
+    th, td { padding: .65rem .75rem; vertical-align: top; text-align: left; min-width: 6rem }
+    th { background: #333d45 }
+    td { background: var(--panel); border-top: 1px solid var(--border) }
+    th:last-child, td:last-child { min-width: 13rem }
+    blockquote, details { background: var(--panel); margin: .85rem 0 1.1rem; padding: .8rem 1rem; border-radius: .28rem }
+    blockquote { border-inline-start: 3px solid var(--blue) }
+    blockquote p:last-child, details p:last-child { margin-bottom: 0 }
+    summary { cursor: pointer; color: var(--blue); font-weight: 680 }
+    details[open] summary { margin-bottom: .5rem }
+    footer { border-top: 1px solid var(--border); color: #bfccd4; padding-block: 1rem }
+    @media (max-width: 30rem) {
+      :root { font-size: 16px }
+      th, td { padding: .52rem .55rem }
+      article { padding-block-start: 1.8rem }
+    }
+    @media print {
+      :root { color-scheme: light; background: white; color: #17212a; font-size: 11pt; --panel: #eef4f7; --blue: #174f70; --border: #a5b2b9 }
+      .masthead, th { background: #eef4f7 }
+      .wordmark, article > p:first-of-type { color: #17212a }
+      article + article { break-before: page; border-top: 0 }
+      .tabelle, figure, blockquote, details { break-inside: avoid }
+      h2, h3, h4 { break-after: avoid }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="wordmark" href="https://www.weg.li/">weg.li</a>
+      <h1>Verkehrswissen</h1>
+      <nav aria-label="Lernseiten"><a href="#parkausweise">Parkausweise</a><a href="#blockierter-gehweg">Blockierter Gehweg</a><a href="#gefaehrdung-und-abschleppen">Gefährdung und Abschleppen</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article id="parkausweise" aria-labelledby="parkausweise-welche-parkausweise-gibt-es">
+<h2 id="parkausweise-welche-parkausweise-gibt-es">Welche Parkausweise gibt es?</h2>
+<p>Ein blaues P mit Rollstuhlsymbol reserviert den Stellplatz für Fahrzeuge mit dem passenden blauen EU-Parkausweis. Andere Parkausweise erlauben bestimmte Ausnahmen. Welche das sind, erkennst Du an der Beschilderung und an der Genehmigung.</p>
+<figure><a href="grafiken/parkausweise-rollstuhlsymbol.svg"><img src="grafiken/parkausweise-rollstuhlsymbol.svg" alt="Ein öffentlicher Parkplatz mit Rollstuhlsymbol. Der blaue EU-Parkausweis berechtigt zum Parken auf diesem allgemeinen Behindertenparkplatz. Der orangefarbene Parkausweis gewährt andere Parkerleichterungen." /></a></figure>
+<h3 id="parkausweise-parkausweise-für-menschen-mit-behinderung">Parkausweise für Menschen mit Behinderung</h3>
+<div class="tabelle" tabindex="0" role="region" aria-label="Vergleichstabelle"><table>
+<thead>
+<tr class="header">
+<th>Ausweis</th>
+<th>Geltungsbereich</th>
+<th>Was er erlaubt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Blauer EU-Parkausweis</strong></td>
+<td>EU-weit nach den Regeln vor Ort</td>
+<td>Auf allgemeinen Behindertenparkplätzen mit Rollstuhlsymbol parken. Dazu kommen weitere Parkerleichterungen. Ist auf dem Zusatzzeichen eine Ausweisnummer angegeben, bleibt der Platz für diese Person reserviert.</td>
+</tr>
+<tr class="even">
+<td><strong>Orangefarbener Parkausweis</strong></td>
+<td>Deutschland</td>
+<td>Die im Bescheid genannten Parkerleichterungen nutzen, etwa bis zu drei Stunden im eingeschränkten Haltverbot mit Parkscheibe. Plätze mit Rollstuhlsymbol bleiben für den blauen EU-Parkausweis reserviert.</td>
+</tr>
+<tr class="odd">
+<td><strong>Gelber Parkausweis aus Mecklenburg-Vorpommern</strong></td>
+<td>Mecklenburg-Vorpommern, Schleswig-Holstein und Rheinland-Pfalz</td>
+<td>Die im Bescheid genannten Parkerleichterungen nutzen. Der Ausweis kommt dort auch für Menschen mit vorübergehend erheblicher Gehbehinderung in Betracht. Plätze mit Rollstuhlsymbol bleiben für den blauen EU-Parkausweis reserviert.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Der Parkausweis ist personengebunden. Er kann in dem Fahrzeug verwendet werden, mit dem die berechtigte Person selbst unterwegs ist oder befördert wird. Lege den Ausweis beim Parken von außen gut lesbar aus.</p>
+<h3 id="parkausweise-ausweise-für-handwerk-pflege-und-bewohnerparken">Ausweise für Handwerk, Pflege und Bewohnerparken</h3>
+<ul>
+<li><strong>Handwerk.</strong> Eine Ausnahmegenehmigung kann das Parken für einen Einsatz erleichtern. Prüfe, für welches Fahrzeug, welches Gebiet und welche Flächen sie ausgestellt ist und ob ein Einsatznachweis dazugehört.</li>
+<li><strong>Pflege.</strong> Für ambulante Pflegedienste können örtliche Genehmigungen den Besuch bei betreuten Personen erleichtern. Gebiet, Einsatz und Auflagen ergeben sich aus dem Bescheid.</li>
+<li><strong>Bewohnerparken.</strong> Ein Bewohnerparkausweis gilt im ausgewiesenen Gebiet nach der Beschilderung. Das kann das Parken auf für Bewohner reservierten Flächen oder eine Befreiung von der Parkscheinpflicht erlauben.</li>
+</ul>
+<h3 id="parkausweise-wo-du-einen-parkausweis-beantragst">Wo Du einen Parkausweis beantragst</h3>
+<p>Die Straßenverkehrsbehörde prüft Deinen Antrag. Den blauen EU-Parkausweis können unter anderem Menschen mit außergewöhnlicher Gehbehinderung (<strong>aG</strong>) oder Blindheit (<strong>Bl</strong>) erhalten. Der orangefarbene Ausweis ist für bestimmte weitere Gruppen vorgesehen.</p>
+<h3 id="parkausweise-so-prüfst-du-die-situation">So prüfst Du die Situation</h3>
+<ol type="1">
+<li><strong>Lies die Schilder.</strong> Welches Zusatzzeichen gilt an dieser Stelle? Ist der Platz an eine Ausweisnummer gebunden?</li>
+<li><strong>Schau von außen.</strong> Ist ein passender Ausweis erkennbar? Welche Geltungsdauer oder Auflage ist ablesbar?</li>
+<li><strong>Beschreibe Deine Beobachtung.</strong> Wenn ein Nachweis unklar ist, gib an, was Du von außen erkennen konntest. Die zuständige Stelle kann die Genehmigung prüfen.</li>
+</ol>
+<h3 id="parkausweise-fallfrage">Fallfrage</h3>
+<p>Mara hat einen orangefarbenen Parkausweis. Neben einem freien Platz mit Rollstuhlsymbol liegt ein Bereich im eingeschränkten Haltverbot. Ein anderer geeigneter Parkplatz ist in zumutbarer Entfernung nicht verfügbar. Wo darf sie parken?</p>
+<details class="loesung"><summary>Auflösung anzeigen</summary><p>Deckt ihre Genehmigung den Bereich ab, darf Mara im eingeschränkten Haltverbot bis zu drei Stunden parken. Mit der Parkscheibe belegt sie die Ankunftszeit. Der Stellplatz mit Rollstuhlsymbol ist für Fahrzeuge mit blauem EU-Parkausweis reserviert.</p></details>
+<h3 id="parkausweise-quellen">Quellen</h3>
+<ul>
+<li><a href="https://www.gesetze-im-internet.de/stvo_2013/__46.html">StVO · § 46 und Ausnahmegenehmigungen</a></li>
+<li><a href="https://www.gesetze-im-internet.de/stvo_2013/anlage_3.html">StVO · Anlage 3, Parkzeichen und Zusatzzeichen</a></li>
+<li><a href="https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99108010056001/herausgeber/MV-105475853/region/130000000000">Bundesportal · Blauer, orangefarbener und gelber Parkausweis in Mecklenburg-Vorpommern</a></li>
+<li><a href="https://service.berlin.de/dienstleistung/326439/">Service Berlin · Voraussetzungen und Nutzung des blauen EU-Parkausweises</a></li>
+<li><a href="https://www.service-bw.de/zufi/leistungen/6026637">Serviceportal Baden-Württemberg · Orangefarbener Parkausweis und Parkscheibe</a></li>
+<li><a href="https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99108003001000/herausgeber/BY-252/region/09">Bundesportal · Parkerleichterungen für Handwerk und soziale Dienste, Beispiel Bayern</a></li>
+<li><a href="https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99108001001000/herausgeber/HB-S1000030000009214/region/040000000000">Bundesportal · Bewohnerparkausweis, Beispiel Bremen</a></li>
+</ul>
+<p>Stand 14. Dezember 2026</p>
+</article>
+<article id="blockierter-gehweg" aria-labelledby="blockierter-gehweg-blockierter-gehweg--welche-rechte-hast-du">
+<h2 id="blockierter-gehweg-blockierter-gehweg--welche-rechte-hast-du">Blockierter Gehweg – welche Rechte hast Du?</h2>
+<p>Ein Gehweg muss zu Fuß, mit dem Rollstuhl oder mit dem Kinderwagen nutzbar bleiben. Fahrzeuge parken grundsätzlich auf dem rechten Seitenstreifen oder am rechten Fahrbahnrand. Auf dem Gehweg ist Parken zulässig, wenn Zeichen 315, eine entsprechende Parkflächenmarkierung oder eine einschlägige Ausnahmegenehmigung es erlaubt. Bei einer Freigabe müssen Fahrzeuge die vorgegebene Aufstellung einhalten (§ 12 Abs. 4 und 4a StVO, Anlagen 2 und 3).</p>
+<figure><a href="grafiken/blockierter-gehweg.svg"><img src="grafiken/blockierter-gehweg.svg" alt="Ein Pkw steht auf dem Gehweg zwischen Grundstücksmauer und Bordstein. Eine Person im Rollstuhl kommt an dem Fahrzeug nicht vorbei." /></a></figure>
+<h3 id="blockierter-gehweg-was-du-bei-einer-laufenden-blockade-tun-kannst">Was Du bei einer laufenden Blockade tun kannst</h3>
+<ol type="1">
+<li><strong>Bleib an einer sicheren Stelle.</strong> Wenn Du den Gehweg nicht passieren kannst, nutze eine sichere Querung oder einen sicheren Umweg, sofern das möglich ist.</li>
+<li><strong>Melde die Blockade direkt.</strong> Ruf den örtlichen Verkehrs- oder Ordnungsdienst an. Je nach örtlicher Zuständigkeit und Erreichbarkeit kannst Du Dich an die Polizeidienststelle wenden. Bei einem akuten Notfall wähle <strong>110</strong>.</li>
+<li><strong>Schildere, was vor Ort passiert.</strong> Nenne Ort, Hausnummer, Fahrzeug und die konkrete Folge. „Ich komme mit dem Rollstuhl nicht zwischen dem Fahrzeug und der Mauer hindurch“ hilft der zuständigen Stelle, die Lage einzuschätzen.</li>
+</ol>
+<p>Wenn die Situation vorbei ist, kannst Du Deine Beobachtung mit Ort, Zeit und vorhandenen Fotos bei der zuständigen Stelle anzeigen. Fotos kannst Du aus sicherer Position aufnehmen. Die bebilderte Anleitung erklärt, welche Angaben eine Meldung nachvollziehbar machen.</p>
+<h3 id="blockierter-gehweg-dein-recht-auf-eine-entscheidung">Dein Recht auf eine Entscheidung</h3>
+<p>Wird die Benutzung des Gehwegs durch unzulässiges Parken erheblich beeinträchtigt, kannst Du bei der Straßenverkehrsbehörde ein Einschreiten beantragen. Als Anwohnerin oder Anwohner hast Du in diesem Fall Anspruch auf eine <strong>ermessensfehlerfreie Entscheidung</strong>. Die Behörde muss den konkreten Fall prüfen und die betroffenen Interessen abwägen.</p>
+<p>Das gilt nach dem Bundesverwaltungsgericht grundsätzlich für den Gehweg auf Deiner eigenen Straßenseite im Abschnitt bis zur nächsten Querstraße. Besondere örtliche Gegebenheiten können den Bereich beeinflussen. Maßgeblich ist, wie stark die Benutzung des Gehwegs tatsächlich beeinträchtigt ist. Häufigkeit, Dauer und konkrete Folgen helfen bei der Prüfung.</p>
+<figure><a href="grafiken/gehweg-eigene-strassenseite.svg"><img src="grafiken/gehweg-eigene-strassenseite.svg" alt="Eine Skizze markiert den Gehweg auf der eigenen Straßenseite zwischen zwei Querstraßen. Das Wohnhaus liegt an diesem Abschnitt." /></a></figure>
+<h3 id="blockierter-gehweg-so-kannst-du-den-antrag-formulieren">So kannst Du den Antrag formulieren</h3>
+<blockquote>
+<p>Ich wohne in [Adresse]. Auf meiner Straßenseite zwischen [Querstraße A] und [Querstraße B] wird regelmäßig auf dem Gehweg geparkt. Am [Datum] um [Uhrzeit] stand ein Fahrzeug bei [genaue Stelle]. [Beschreibe die konkrete Beeinträchtigung.] Weitere Beobachtungen habe ich beigefügt. Ich beantrage ein Einschreiten gegen das unerlaubte Gehwegparken und bitte um eine schriftliche Entscheidung über meinen Antrag.</p>
+</blockquote>
+<h3 id="blockierter-gehweg-fallfrage">Fallfrage</h3>
+<p>Jeden Werktag stehen vor Deiner Häuserreihe Fahrzeuge auf dem Gehweg. Ein Nachbar mit Rollator muss wiederholt bis zur nächsten Querung zurückgehen. Was kannst Du tun?</p>
+<details class="loesung"><summary>Auflösung anzeigen</summary><p>Für die laufende Blockade rufst Du die zuständige Stelle an. Für das wiederkehrende Problem dokumentierst Du Zeiten, betroffene Stellen und die beobachteten Folgen. Damit kannst Du bei der Straßenverkehrsbehörde eine Entscheidung über Maßnahmen für Deinen Gehwegabschnitt beantragen.</p></details>
+<h3 id="blockierter-gehweg-quellen">Quellen</h3>
+<ul>
+<li><a href="https://www.gesetze-im-internet.de/stvo_2013/__12.html">StVO · § 12, Halten und Parken</a></li>
+<li><a href="https://www.gesetze-im-internet.de/stvo_2013/__25.html">StVO · § 25, Fußverkehr</a></li>
+<li><a href="https://www.gesetze-im-internet.de/stvo_2013/anlage_3.html">StVO · Anlage 3, Zeichen 315</a></li>
+<li><a href="https://www.gesetze-im-internet.de/stvo_2013/anlage_2.html">StVO · Anlage 2, Parkflächenmarkierung</a></li>
+<li><a href="https://www.bverwg.de/060624U3C5.23.0">Bundesverwaltungsgericht · Urteil vom 6. Juni 2024, 3 C 5.23</a></li>
+<li><a href="https://www.polizei-beratung.de/werkzeugkasten-fuer-kommunen/werkzeugkasten-tool/detail/falschparkende-abschleppen/">Polizeiliche Kriminalprävention · Ansprechpartner bei blockierten Verkehrswegen</a></li>
+<li><a href="https://www.weg.li/guide">weg.li · Parkverstöße dokumentieren und melden</a></li>
+</ul>
+<p>Stand 14. Dezember 2026</p>
+</article>
+<article id="gefaehrdung-und-abschleppen" aria-labelledby="gefaehrdung-und-abschleppen-parken-mit-gefährdung--wann-wird-abgeschleppt">
+<h2 id="gefaehrdung-und-abschleppen-parken-mit-gefährdung--wann-wird-abgeschleppt">Parken mit Gefährdung – wann wird abgeschleppt?</h2>
+<p>Wenn ein parkendes Fahrzeug den Verkehr gerade gefährdet oder erheblich behindert, melde die Lage telefonisch bei der zuständigen Stelle. Sie kann vor Ort prüfen, ob der Wagen entfernt werden muss. Bei einem akuten Notfall wähle <strong>110</strong>.</p>
+<h3 id="gefaehrdung-und-abschleppen-woran-erkennst-du-eine-konkrete-gefährdung">Woran erkennst Du eine konkrete Gefährdung?</h3>
+<div class="tabelle" tabindex="0" role="region" aria-label="Vergleichstabelle"><table>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Was Du beobachtest</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Parkverstoß</strong></td>
+<td>Ein Pkw steht verbotswidrig auf dem Radfahrstreifen.</td>
+</tr>
+<tr class="even">
+<td><strong>Behinderung</strong></td>
+<td>Eine Radfahrerin muss wegen des Pkws anhalten oder kann den Radfahrstreifen an dieser Stelle nicht weiter benutzen.</td>
+</tr>
+<tr class="odd">
+<td><strong>Gefährdung</strong></td>
+<td>Eine Radfahrerin weicht wegen des Pkws aus. Ein herannahendes Auto muss stark bremsen, um einen unmittelbar drohenden Zusammenstoß zu vermeiden.</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="grafiken/parken-mit-gefaehrdung.svg"><img src="grafiken/parken-mit-gefaehrdung.svg" alt="Ein orangefarbener Pkw versperrt den Radfahrstreifen. Die Ausweichlinie der Radfahrerin führt in die Fahrspur. Ein herannahendes Auto muss stark bremsen." /></a></figure>
+<p>Beschreibe, was Du selbst gesehen hast. Gib an, wer ausweichen oder bremsen musste und wie die Fahrzeuge zueinander standen. Wenn Du nur den abgestellten Pkw gesehen hast, beschreibe den blockierten Streifen. Die Behörde ordnet den Sachverhalt anhand der konkreten Beobachtungen ein (§ 1 Abs. 2 StVO, Bußgeldkatalog Nr. 52a).</p>
+<h3 id="gefaehrdung-und-abschleppen-wann-die-zuständige-stelle-abschleppen-lassen-kann">Wann die zuständige Stelle abschleppen lassen kann</h3>
+<p>Im öffentlichen Straßenraum veranlasst die zuständige Behörde oder Polizei das Umsetzen oder Abschleppen. Sie prüft nach dem anwendbaren Landesrecht, ob das Entfernen des Fahrzeugs erforderlich und verhältnismäßig ist. Das kommt etwa bei einem vollständig versperrten Gehweg, einer blockierten amtlich gekennzeichneten Feuerwehrzufahrt oder einem unberechtigt besetzten Behindertenparkplatz in Betracht. Wenn die fahrende Person sofort erreichbar ist und das Fahrzeug unverzüglich wegfahren kann, kann eine Aufforderung genügen.</p>
+<p>Auch eine erhebliche Behinderung oder eine Beeinträchtigung der Funktion einer besonders geschützten Fläche kann ein Einschreiten rechtfertigen. Für die laufende Blockade kannst Du sofort anrufen. Die Drei-Minuten-Regel in § 12 Abs. 2 StVO dient der Einordnung als Halten oder Parken.</p>
+<h3 id="gefaehrdung-und-abschleppen-wen-du-anrufst">Wen Du anrufst</h3>
+<figure><a href="grafiken/abschleppen-meldewege.svg"><img src="grafiken/abschleppen-meldewege.svg" alt="Bei einem akuten Notfall 110 wählen. Bei einer laufenden Blockade Verkehrs- oder Ordnungsdienst beziehungsweise örtliche Polizei anrufen. Vorbeigegangene Verstöße dokumentieren und anzeigen." /></a></figure>
+<ul>
+<li><strong>Akuter Notfall.</strong> Ruf <strong>110</strong>, wenn sofort polizeiliche Hilfe nötig ist, etwa wenn durch die Blockade ein Unfall unmittelbar droht.</li>
+<li><strong>Laufende Blockade.</strong> Ruf den örtlichen Verkehrs- oder Ordnungsdienst an. Je nach Zuständigkeit und Erreichbarkeit ist die örtliche Polizeidienststelle der Ansprechpartner. Bitte um Prüfung vor Ort.</li>
+<li><strong>Vorfall vorbei.</strong> Dokumentiere Deine Beobachtung und übermittle sie der zuständigen Stelle. Dafür kannst Du die Anleitung von weg.li nutzen.</li>
+</ul>
+<h4 id="gefaehrdung-und-abschleppen-beispiel-für-den-anruf">Beispiel für den Anruf</h4>
+<blockquote>
+<p>In [Ort], [Straße und Hausnummer], versperrt ein [Farbe, Fahrzeugart] mit dem Kennzeichen [Kennzeichen] den Radfahrstreifen. Der Wagen steht noch dort. Eben ist eine Radfahrerin ausgewichen. Ein Auto hinter ihr musste stark bremsen, um sie nicht zu erfassen. Können Sie bitte vor Ort prüfen, ob der Wagen entfernt werden muss?</p>
+</blockquote>
+<h3 id="gefaehrdung-und-abschleppen-wenn-es-an-derselben-stelle-regelmäßig-passiert">Wenn es an derselben Stelle regelmäßig passiert</h3>
+<p>Sammle belegbare Beobachtungen mit Ort, Uhrzeit und konkreten Folgen. Bitte den örtlichen Verkehrs- oder Ordnungsdienst um Kontrollen in den typischen Zeitfenstern und um den passenden telefonischen Meldeweg für laufende Blockaden. Melde einen neuen Vorfall über diesen Weg, solange die Blockade noch besteht.</p>
+<h3 id="gefaehrdung-und-abschleppen-fallfrage">Fallfrage</h3>
+<p>Der Pkw steht noch auf dem Radfahrstreifen. Du hast keinen Beinaheunfall gesehen, aber mehrere Radfahrende mussten bereits warten oder ausweichen. Was sagst Du am Telefon?</p>
+<details class="loesung"><summary>Auflösung anzeigen</summary><p>Nenne die Stelle, das Fahrzeug und die von Dir beobachteten Behinderungen. Sag, dass die Blockade noch besteht, und bitte um Prüfung vor Ort. Für die Entscheidung über das Entfernen zählt die aktuelle Lage.</p></details>
+<h3 id="gefaehrdung-und-abschleppen-quellen">Quellen</h3>
+<ul>
+<li><a href="https://www.gesetze-im-internet.de/stvo_2013/__1.html">StVO · § 1, Grundregeln</a></li>
+<li><a href="https://www.gesetze-im-internet.de/stvo_2013/__12.html">StVO · § 12, Halten und Parken</a></li>
+<li><a href="https://www.gesetze-im-internet.de/bkatv_2013/anlage.html">Bußgeldkatalog-Verordnung · Anlage, Nr. 52a</a></li>
+<li><a href="https://www.bverwg.de/090414U3C5.13.0">Bundesverwaltungsgericht · Urteil vom 9. April 2014, 3 C 5.13, insbesondere Rn. 12–16</a></li>
+<li><a href="https://www.polizei-beratung.de/werkzeugkasten-fuer-kommunen/werkzeugkasten-tool/detail/falschparkende-abschleppen/">Polizeiliche Kriminalprävention · Falschparkende abschleppen</a></li>
+<li><a href="https://www.hamburg.de/service/info/11264454/">Polizei Hamburg · Wann der Notruf 110 zuständig ist</a></li>
+<li><a href="https://www.stadt-koeln.de/service/produkt/falsch-geparktes-fahrzeug-melden">Stadt Köln · Beispiel für die telefonische Vor-Ort-Prüfung</a></li>
+<li><a href="https://www.weg.li/guide">weg.li · Parkverstöße dokumentieren und melden</a></li>
+</ul>
+<p>Stand 14. Dezember 2026</p>
+</article>
+  </main>
+  <footer>
+    <div class="wrap"><a href="https://www.weg.li/guide">Parkverstöße dokumentieren und mit weg.li melden</a></div>
+  </footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 module ApplicationHelper
   def markdown_to_html(template)
-    markdown = ERB.new(Rails.root.join("app/views/#{template}").read).result(binding)
+    markdown = ERB.new(Rails.root.join("app/views/markdown/#{template}.md").read).result(binding)
     sanitize(Kramdown::Document.new(markdown).to_html)
   end
 

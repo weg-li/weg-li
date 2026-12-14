@@ -5,7 +5,9 @@ class HomeController < ApplicationController
 
   def index; end
 
-  def guide; end
+  def guide
+    @kind = params[:kind] || :violation
+  end
 
   def robots
     @disallow = request.subdomain == "images"

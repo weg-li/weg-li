@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="270" viewBox="0 0 800 270" role="img" aria-labelledby="title description" xml:lang="de">
+  <title id="title">Wen Du wann erreichst</title>
+  <desc id="description">Bei einem akuten Notfall wähle 110. Bei einer laufenden Blockade rufe den Verkehrs- oder Ordnungsdienst beziehungsweise die örtliche Polizei an. Vorbeigegangene Verstöße kannst Du dokumentieren und anzeigen.</desc>
+  <defs>
+    <clipPath id="frame"><rect x="1" y="1" width="798" height="268" rx="8"/></clipPath>
+    
+  </defs>
+  <rect x="1" y="1" width="798" height="268" rx="8" fill="#22272c"/>
+  <g clip-path="url(#frame)" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#f1f3f5">
+<rect width="800" height="82" fill="#332b2e"/>
+    <rect y="82" width="800" height="104" fill="#35312b"/>
+    <rect y="186" width="800" height="84" fill="#27353d"/>
+    <path d="M0 82H800M0 186H800" stroke="#58646e" stroke-width="1.5"/>
+    <path d="M315 41h39m-9-8 9 8-9 8" fill="none" stroke="#ffb2a8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M315 133h39m-9-8 9 8-9 8" fill="none" stroke="#ffd392" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M315 226h39m-9-8 9 8-9 8" fill="none" stroke="#a9e3f2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="28" y="50" font-size="27">Akuter Notfall</text>
+    <text x="393" y="52" font-size="31" fill="#ffb2a8">110 wählen</text>
+    <text x="28" y="143" font-size="27">Laufende Blockade</text>
+    <text x="393" y="124" font-size="27" fill="#ffd392">Ordnungsdienst oder</text>
+    <text x="393" y="158" font-size="27" fill="#ffd392">örtliche Polizei anrufen</text>
+    <text x="28" y="237" font-size="27">Vorfall vorbei</text>
+    <text x="393" y="237" font-size="27" fill="#a9e3f2">Dokumentieren und anzeigen</text>
+  </g>
+  <rect x="1" y="1" width="798" height="268" rx="8" fill="none" stroke="#5b656e"/>
+</svg>

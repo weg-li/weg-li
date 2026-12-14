@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="336" viewBox="0 0 800 336" role="img" aria-labelledby="title description" xml:lang="de">
+  <title id="title">Parken auf dem Radfahrstreifen mit konkreter Gefährdung</title>
+  <desc id="description">Ein parkender Pkw versperrt den Radfahrstreifen. Die Ausweichlinie der Radfahrerin führt in die Fahrspur. Ein von hinten herannahender Pkw muss stark bremsen, um einen Zusammenstoß zu vermeiden.</desc>
+  <defs>
+    <clipPath id="frame"><rect x="1" y="1" width="798" height="334" rx="8"/></clipPath>
+    <pattern xmlns="http://www.w3.org/2000/svg" id="pavers" width="88" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 0H88 M0 22H88 M0 0V22 M44 22V44" fill="none" stroke="#626a72" stroke-width="1" opacity=".58" />
+    </pattern>
+    
+<pattern xmlns="http://www.w3.org/2000/svg" id="amber-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0V12" fill="none" stroke="#ffb24d" stroke-width="3" opacity=".33" />
+    </pattern>
+    
+<rect xmlns="http://www.w3.org/2000/svg" id="tyre" width="39" height="17" rx="5" />
+    
+<g xmlns="http://www.w3.org/2000/svg" id="car">
+      <rect x="1" y="24" width="241" height="106" rx="28" fill="#11161c" opacity=".6" />
+      <g fill="#191f25" stroke="#0f1418" stroke-width="2">
+        <use href="#tyre" x="23" y="8" />
+        <use href="#tyre" x="177" y="8" />
+        <use href="#tyre" x="23" y="113" />
+        <use href="#tyre" x="177" y="113" />
+      </g>
+      <path d="M27 21H202Q225 21 234 36Q239 44 239 56V83Q239 96 233 104Q224 116 202 117H27Q7 116 3 98L0 86V53L3 41Q7 23 27 21Z" fill="#d9872d" stroke="#11171d" stroke-width="3" />
+      <path d="M18 29H207Q220 29 227 41M18 109H207Q220 109 227 97" fill="none" stroke="#ffc47b" stroke-width="2" stroke-linecap="round" />
+      <path d="M52 32L65 47V90L52 106Q44 100 44 87V52Q44 40 52 32Z" fill="#344653" stroke="#222e37" stroke-width="2" />
+      <path d="M171 32Q191 45 191 69Q191 94 171 106L154 90V48Z" fill="#344653" stroke="#222e37" stroke-width="2" />
+      <path d="M62 32H165L150 45H72ZM62 106H165L150 93H72Z" fill="#344653" stroke="#222e37" stroke-width="2" stroke-linejoin="round" />
+      <rect x="69" y="47" width="83" height="44" rx="8" fill="#f3a94e" stroke="#ad6428" stroke-width="2" />
+      <path d="M171 24L178 18Q183 16 188 20L190 24M171 114L178 120Q183 122 188 118L190 114" fill="#e69a3c" stroke="#161c22" stroke-width="2" stroke-linejoin="round" />
+      <path d="M215 36L225 43M215 102L225 95" stroke="#fff1d2" stroke-width="5" stroke-linecap="round" />
+      <path d="M11 43L13 36M11 95L13 102" stroke="#ff786f" stroke-width="4" stroke-linecap="round" /></g>
+    
+<g xmlns="http://www.w3.org/2000/svg" id="blue-car">
+      <rect x="1" y="24" width="241" height="106" rx="28" fill="#11161c" opacity=".6" />
+      <g fill="#191f25" stroke="#0f1418" stroke-width="2">
+        <use href="#tyre" x="23" y="8" />
+        <use href="#tyre" x="177" y="8" />
+        <use href="#tyre" x="23" y="113" />
+        <use href="#tyre" x="177" y="113" />
+      </g>
+      <path d="M27 21H202Q225 21 234 36Q239 44 239 56V83Q239 96 233 104Q224 116 202 117H27Q7 116 3 98L0 86V53L3 41Q7 23 27 21Z" fill="#4b8097" stroke="#11171d" stroke-width="3" />
+      <path d="M18 29H207Q220 29 227 41M18 109H207Q220 109 227 97" fill="none" stroke="#a9e3f2" stroke-width="2" stroke-linecap="round" />
+      <path d="M52 32L65 47V90L52 106Q44 100 44 87V52Q44 40 52 32Z" fill="#344653" stroke="#222e37" stroke-width="2" />
+      <path d="M171 32Q191 45 191 69Q191 94 171 106L154 90V48Z" fill="#344653" stroke="#222e37" stroke-width="2" />
+      <path d="M62 32H165L150 45H72ZM62 106H165L150 93H72Z" fill="#344653" stroke="#222e37" stroke-width="2" stroke-linejoin="round" />
+      <rect x="69" y="47" width="83" height="44" rx="8" fill="#679db2" stroke="#365e72" stroke-width="2" />
+      <path d="M171 24L178 18Q183 16 188 20L190 24M171 114L178 120Q183 122 188 118L190 114" fill="#679db2" stroke="#161c22" stroke-width="2" stroke-linejoin="round" />
+      <path d="M215 36L225 43M215 102L225 95" stroke="#fff1d2" stroke-width="5" stroke-linecap="round" />
+      <path d="M11 43L13 36M11 95L13 102" stroke="#ff786f" stroke-width="4" stroke-linecap="round" /></g>
+    
+<g xmlns="http://www.w3.org/2000/svg" id="bike" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="13" cy="27" r="10.5" /><circle cx="51" cy="27" r="10.5" />
+      <path d="M13 27 23 10 34 27H13 M34 27 45 11H23 M51 27 43 4H36 M20 10 17 4 M12 4H23" />
+    </g>
+    
+  </defs>
+  <rect x="1" y="1" width="798" height="334" rx="8" fill="#22272c"/>
+  <g clip-path="url(#frame)" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#f1f3f5">
+<rect width="800" height="90" fill="#41484f"/>
+    <rect width="800" height="90" fill="url(#pavers)"/>
+    <rect y="90" width="800" height="101" fill="#644744"/>
+    <path d="M0 90H800" stroke="#aab3b9" stroke-width="2"/>
+    <path d="M0 192H800" stroke="#e9edef" stroke-width="4"/>
+    <path d="M0 307H800" stroke="#d7dee2" stroke-opacity=".52" stroke-width="3" stroke-dasharray="48 35"/>
+
+    <rect x="408" y="96" width="218" height="89" rx="7" fill="#ffb24d" fill-opacity=".11"/>
+    <rect x="408" y="96" width="218" height="89" rx="7" fill="url(#amber-hatch)" stroke="#ffbf64" stroke-width="1.8" stroke-dasharray="5 6"/>
+    <use href="#car" transform="translate(427 91) scale(.76)"/>
+    <path d="M527 60V111" fill="none" stroke="#ffbf64" stroke-width="2"/>
+    <circle cx="527" cy="111" r="3.5" fill="#ffbf64"/>
+
+    <path d="M170 146H228C288 146 293 236 361 236H382" fill="none" stroke="#22272c" stroke-width="7" stroke-linecap="round"/>
+    <path d="M170 146H228C288 146 293 236 361 236H382" fill="none" stroke="#a9e3f2" stroke-width="3.5" stroke-dasharray="8 7" stroke-linecap="round"/>
+    <path d="M369 229L382 236L369 243" fill="none" stroke="#a9e3f2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#bike" transform="translate(388 211) scale(.95)" color="#a9e3f2"/>
+    <use href="#blue-car" transform="translate(120 203) scale(.83)"/>
+    <path d="M327 249l12-10m-9 24h15m-18 10 12 9" stroke="#ffa297" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M520 273H479L356 261" fill="none" stroke="#ffa297" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="356" cy="261" r="3.5" fill="#ffa297"/>
+
+    <text x="26" y="53" font-size="28">Radfahrstreifen</text>
+    <text x="527" y="51" font-size="25" text-anchor="middle" fill="#ffd392">Pkw parkt</text>
+    <text x="25" y="139" font-size="24" fill="#bcebf7">Radfahrerin</text>
+    <text x="25" y="170" font-size="24" fill="#bcebf7">weicht aus</text>
+    <text x="532" y="280" font-size="25" fill="#ffb2a8">Pkw bremst stark</text>
+    <text x="771" y="328" font-size="23" text-anchor="end">Fahrbahn</text>
+
+    <circle cx="733" cy="43" r="29" fill="#15538c" stroke="#fff" stroke-width="2"/>
+    <use href="#bike" transform="translate(709 29) scale(.75)" color="#fff"/>
+  </g>
+  <rect x="1" y="1" width="798" height="334" rx="8" fill="none" stroke="#5b656e"/>
+</svg>
