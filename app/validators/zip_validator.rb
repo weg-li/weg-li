@@ -16,6 +16,7 @@ class ZipValidator < ActiveModel::EachValidator
     private
 
     def read_zips
+      # TODO: read zips from db instead, make sure all are available
       zips_and_city = CSV.parse(File.read("config/data/PLZ_Ort_Landkreis_Bundesland_Mapping_DE.csv"), headers: true, col_sep: ";")
       zips_and_city["PLZ"].uniq.compact
     end
