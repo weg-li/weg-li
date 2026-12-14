@@ -21,7 +21,7 @@ describe "home", type: :request do
 
       expect(response).to be_successful
       expect(response.body).to include("Bußgeld seither")
-      expect(response.body).to include(ApplicationController.helpers.number_to_currency(200))
+      expect(response.body).to include("200 €")
     end
   end
 
