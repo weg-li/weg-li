@@ -4,6 +4,7 @@ class ChargesController < ApplicationController
   def index
     respond_to do |format|
       format.html { @charges = search_scope }
+      # TODO: Remove this soon, API is deprecated
       format.json { render json: Charge.active.as_api_response(:public_beta) }
     end
   end
@@ -19,6 +20,7 @@ class ChargesController < ApplicationController
 
   def list
     respond_to do |format|
+      # TODO: Remove this soon, API is deprecated
       format.csv do
         csv_data = CSV.generate(force_quotes: true) do |csv|
           csv << %w[Nr TBNR Tatbestand]

@@ -4,6 +4,7 @@ class PlatesController < ApplicationController
   def index
     respond_to do |format|
       format.html { @plates = search_scope }
+      # TODO: Remove this soon, API is deprecated
       format.csv do
         csv_data = CSV.generate(force_quotes: true) do |csv|
           csv << %w[Name Ortskennzeichen]
@@ -21,6 +22,7 @@ class PlatesController < ApplicationController
         @districts = District.where(zip: @plate.zips).pluck(:name, :zip).group_by { |name, _zip| name }
         render :show
       end
+      # TODO: Remove this soon, API is deprecated
       format.json { render json: @plate.as_api_response(:public_beta) }
     end
   end

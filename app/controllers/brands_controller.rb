@@ -4,6 +4,7 @@ class BrandsController < ApplicationController
   def index
     respond_to do |format|
       format.html { @brands = search_scope }
+      # TODO: Remove this soon, API is deprecated
       format.json { render json: Brand.active.as_api_response(:public_beta) }
     end
   end
@@ -21,6 +22,7 @@ class BrandsController < ApplicationController
         @display = %w[cluster heat multi].delete(params[:display]) || "cluster"
         @notices = @brand.notices.shared.since(@since.weeks.ago)
       end
+      # TODO: Remove this soon, API is deprecated
       format.json { render json: @brand.as_api_response(:public_beta) }
     end
   end

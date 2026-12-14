@@ -6,6 +6,7 @@ class DistrictsController < ApplicationController
   def index
     respond_to do |format|
       format.html { @districts = search_scope }
+      # TODO: Remove this soon, API is deprecated
       format.json { render json: District.active.as_api_response(:public_beta) }
       format.csv do
         csv_data = CSV.generate(force_quotes: true) do |csv|
@@ -27,6 +28,7 @@ class DistrictsController < ApplicationController
 
     respond_to do |format|
       format.html
+      # TODO: Remove this soon, API is deprecated
       format.json { render json: @district.as_api_response(:public_beta) }
     end
   end
