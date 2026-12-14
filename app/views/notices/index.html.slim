@@ -29,6 +29,32 @@
             span.glyphicon.glyphicon-plus>
             | Meldung erfassen
         .col-xs-4.text-right
+          .dropdown style="display: inline-block;"
+            - start_date_filter = @table_params.dig(:filter, :start_date).to_s
+            - start_date_filter_label = { 'last_week' => '7 Tage', 'last_month' => '30 Tage', 'last_half_year' => '6 Monate' }[start_date_filter] || start_date_filter.presence || 'Tatzeit'
+            button.btn.btn-default.btn-sm.dropdown-toggle type="button" data-toggle="dropdown" aria-label="Tatzeit filtern"
+              => start_date_filter_label
+              span.caret
+            ul.dropdown-menu.dropdown-menu-right
+              li
+                = link_to 'letzten 7 Tage', url_for(@table_params.deep_merge(filter: { start_date: 'last_week' }))
+              li
+                = link_to 'letzten 30 Tage', url_for(@table_params.deep_merge(filter: { start_date: 'last_month' }))
+              li
+                = link_to 'letzten 6 Monate', url_for(@table_params.deep_merge(filter: { start_date: 'last_half_year' }))
+              li.divider
+              li
+                = form_tag(url_for, method: :get, class: 'form-dropdown', autocomplete: :off)
+                  = hidden_field_tag('order[column]', @table_params.dig(:order, :column))
+                  = hidden_field_tag('order[value]', @table_params.dig(:order, :value))
+                  = hidden_field_tag('search[term]', @table_params.dig(:search, :term))
+                  = hidden_field_tag('filter[status]', @table_params.dig(:filter, :status))
+                  = hidden_field_tag('filter[incomplete]', @table_params.dig(:filter, :incomplete))
+                  = hidden_field_tag('filter[tag]', @table_params.dig(:filter, :tag))
+                  .input-group.input-group-sm
+                    = date_field_tag('filter[start_date]', start_date_filter.match?(/\A\d{4}-\d{2}-\d{2}\z/) ? start_date_filter : nil, class: 'form-control', aria: { label: 'Tatzeit' })
+                    span.input-group-btn
+                      = button_tag 'filtern', class: 'btn btn-default btn-sm'
           button.btn.btn-default.btn-sm.dropdown-toggle type="button" data-toggle="dropdown" aria-label=(["Suche", @table_params[:search][:term].presence].compact.join(": "))
             span.glyphicon.glyphicon-search<>
             - if @table_params[:search][:term].present?
@@ -90,7 +116,7 @@
                 - else
                   = link_to url_for(@table_params.deep_merge(order: {column: :created_at, value: 'ASC'})), aria: { label: 'Nach Erstellt aufsteigend sortieren' }
                     span.glyphicon.glyphicon-arrow-up.smaller.text-muted
-              th
+              th(nowrap)
                 => Notice.human_attribute_name(:date)
                 - if @table_params.dig(:order, :column) == 'start_date'
                   - if @table_params.dig(:order, :value) == 'ASC'
@@ -220,7 +246,7 @@
             .form-inline style="display: inline-flex; align-items: center; gap: 8px; margin-left: 12px;"
               = label_tag :bulk_tag_name, "Tag zu Auswahl hinzufügen", class: "sr-only"
               = select_tag :tag_name, options_for_select(@tags), include_blank: "Tag auswählen oder neu eingeben", id: "bulk_tag_name", class: "form-control tag-input", data: { placeholder: "Tag auswählen oder neu eingeben" }
-              = button_tag name: :bulk_action, value: :tag, type: :submit, class: "btn btn-primary btn-sm"
+              = button_tag name: :bulk_action, value: :tag, type: :submit, class: "btn btn-default btn-sm"
                 span.glyphicon.glyphicon-tags>
                 | Tag anwenden
 

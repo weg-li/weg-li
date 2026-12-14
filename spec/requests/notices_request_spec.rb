@@ -13,9 +13,44 @@ describe "notices", type: :request do
 
   context "index" do
     it "index works" do
+      Fabricate(:notice, user:)
+
       get notices_path
 
       expect(response).to be_ok
+      date_filter_form = Nokogiri::HTML(response.body).at_css('input[name="filter[start_date]"]').ancestors("form").first
+      expect(date_filter_form["method"]).to eq("get")
+    end
+
+    it "filters notices from the last week" do
+      recent_notice = Fabricate(:notice, user:, start_date: 3.days.ago)
+      older_notice = Fabricate(:notice, user:, start_date: 2.weeks.ago)
+
+      get notices_path(filter: { start_date: "last_week" })
+
+      expect(response.body).to include(edit_notice_path(recent_notice))
+      expect(response.body).not_to include(edit_notice_path(older_notice))
+    end
+
+    it "filters notices from the last month" do
+      recent_notice = Fabricate(:notice, user:, start_date: 2.weeks.ago)
+      older_notice = Fabricate(:notice, user:, start_date: 2.months.ago)
+
+      get notices_path(filter: { start_date: "last_month" })
+
+      expect(response.body).to include(edit_notice_path(recent_notice))
+      expect(response.body).not_to include(edit_notice_path(older_notice))
+    end
+
+    it "filters notices by a specific start date" do
+      selected_date = 2.weeks.ago.to_date
+      matching_notice = Fabricate(:notice, user:, start_date: selected_date.in_time_zone)
+      other_notice = Fabricate(:notice, user:, start_date: (selected_date - 1.day).in_time_zone)
+
+      get notices_path(filter: { start_date: selected_date.iso8601 })
+
+      expect(response.body).to include(edit_notice_path(matching_notice))
+      expect(response.body).not_to include(edit_notice_path(other_notice))
     end
   end
 

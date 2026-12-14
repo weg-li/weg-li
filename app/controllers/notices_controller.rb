@@ -15,6 +15,20 @@ class NoticesController < ApplicationController
     @notices = @notices.where(status: filter[:status]) if filter[:status].present?
     @notices = @notices.incomplete if filter[:incomplete].present?
     @notices = @notices.tagged_with(filter[:tag], on: :tags) if filter[:tag].present?
+    case filter[:start_date]
+    when "last_week"
+      @notices = @notices.where(start_date: 1.week.ago..)
+    when "last_month"
+      @notices = @notices.where(start_date: 1.month.ago..)
+    when "last_half_year"
+      @notices = @notices.where(start_date: 6.months.ago..)
+    when /\A\d{4}-\d{2}-\d{2}\z/
+      begin
+        @notices = @notices.where(start_date: Date.iso8601(filter[:start_date]).all_day)
+      rescue Date::Error => e
+        raise ActionController::BadRequest, e.message
+      end
+    end
     @tags = current_user.notices.joins(:tags).distinct.reorder("tags.name").pluck("tags.name")
 
     order = handle_table_params(:order)
