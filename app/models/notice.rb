@@ -242,10 +242,10 @@ class Notice < ApplicationRecord
   end
 
   def merge!(others)
-    with_lock do
+    transaction do
       others.each do |other|
-        other.photos.each do |photo|
-          photos.attach(photo.blob) unless photos.attachments.any? { |attachment| attachment.blob_id == photo.blob_id }
+        other.photos.each do |attachment|
+          attachment.update!(record: self)
         end
 
         other.data_sets.each do |data_set|
@@ -258,10 +258,10 @@ class Notice < ApplicationRecord
         self.tbnr ||= other.tbnr
         self.flags ||= other.flags
         self.note ||= other.note
-        save_incomplete!
-
         other.destroy!
       end
+
+      save_incomplete!
     end
   end
 

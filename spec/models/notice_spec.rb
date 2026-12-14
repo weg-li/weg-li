@@ -88,37 +88,15 @@ describe Notice do
       notice = Fabricate(:notice, color: nil, location: nil, tbnr: nil, flags: nil, note: nil)
       others = Fabricate.times(2, :notice, registration: notice.registration, user: notice.user, start_date: notice.start_date, brand: "Mercedes-Benz", color: "black", location: "Am Weiher 123", flags: 1, note: "Test")
 
-      notice.merge!(others)
+      expect do
+        notice.merge!(others)
+      end.to change { Notice.count }.by(-2)
 
       expect(notice.reload.brand).to eql("Mercedes-Benz")
       expect(notice.reload.color).to eql("black")
       expect(notice.reload.location).to eql("Am Weiher 123")
       expect(notice.reload.flags).to eql(1)
       expect(notice.reload.note).to eql("Test")
-    end
-
-    it "does not attach a photo that is already attached" do
-      notice = Fabricate(:notice)
-      other = Fabricate(:notice)
-      blob = notice.photos.first.blob
-      other.photos.detach
-      other.photos.attach(blob)
-      attachment_count = notice.photos.attachments.count
-
-      notice.merge!([other])
-
-      expect(notice.reload.photos.attachments.count).to eql(attachment_count)
-    end
-
-    it "checks for existing photos after locking the notice" do
-      notice = Fabricate(:notice)
-      other = Fabricate(:notice, user: notice.user)
-      blob = other.photos.first.blob
-      notice.photos.attachments
-      Notice.find(notice.id).photos.attach(blob)
-
-      expect { notice.merge!([other]) }.not_to raise_error
-      expect(notice.reload.photos.attachments.map(&:blob_id)).to include(blob.id)
     end
   end
 
