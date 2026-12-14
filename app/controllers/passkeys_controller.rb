@@ -84,17 +84,12 @@ class PasskeysController < ApplicationController
       user_verification: true,
     )
 
-    expected_user_handle = passkey.user.webauthn_user_handle
-    unless credential.user_handle.present? && expected_user_handle.present? &&
-           ActiveSupport::SecurityUtils.secure_compare(credential.user_handle, expected_user_handle)
-      return render json: { error: "Passkey-Login fehlgeschlagen. Bitte erneut versuchen." }, status: :unauthorized
-    end
-
     passkey.update!(sign_count: credential.sign_count)
     sign_in(passkey.user)
 
     render json: { redirect_url: notices_path }
-  rescue ActiveRecord::RecordNotFound, WebAuthn::Error, ArgumentError, KeyError, TypeError, ActionController::ParameterMissing
+  rescue ActiveRecord::RecordNotFound, WebAuthn::Error, ArgumentError, KeyError, TypeError, ActionController::ParameterMissing => e
+    Rails.logger.warn("Passkey authentication rejected: #{e.class}")
     render json: { error: "Passkey-Login fehlgeschlagen. Bitte erneut versuchen." }, status: :unauthorized
   end
 end
