@@ -43,6 +43,10 @@ Rails.application.routes.draw do
 
   namespace :api, constraints: { format: :json } do
     resources :notices do
+      collection do
+        patch :tags
+      end
+
       member do
         patch :mail
         delete "photos/:photo_id", action: :destroy_photo, as: :photo

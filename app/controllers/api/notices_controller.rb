@@ -36,6 +36,65 @@ class Api::NoticesController < Api::ApplicationController
     render json: notices.as_api_response(:public_beta)
   end
 
+  swagger_path "/notices/tags" do
+    operation :patch do
+      key :summary, "Add or remove tags from Notices"
+      key :description, "Adds and removes tags on the specified notices owned by the authorized user"
+      key :tags, ["notice"]
+      parameter do
+        key :name, :body
+        key :in, :body
+        key :description, "Notice IDs and tags to add or remove"
+        key :required, true
+        schema do
+          key :type, :object
+          property :notice_ids do
+            key :type, :array
+            items { key :type, :integer }
+          end
+          property :add_tags do
+            key :type, :array
+            items { key :type, :string }
+          end
+          property :remove_tags do
+            key :type, :array
+            items { key :type, :string }
+          end
+        end
+      end
+      response 200 do
+        key :description, "updated notices"
+        schema do
+          key :type, :array
+          items { key :$ref, :Notice }
+        end
+      end
+      response :default do
+        key :description, "unexpected error"
+        schema { key :$ref, :Error }
+      end
+    end
+  end
+
+  def tags
+    permitted = params.permit(notice_ids: [], add_tags: [], remove_tags: [])
+    notice_ids = permitted[:notice_ids]
+    add_tags = permitted[:add_tags]
+    remove_tags = permitted[:remove_tags]
+
+    notices = current_user.notices.where(id: notice_ids.uniq)
+
+    notices.each do |notice|
+      tag_list = notice.tag_list
+      tag_list.remove(*remove_tags)
+      tag_list.add(*add_tags)
+      notice.tag_list = tag_list
+      notice.save_incomplete!
+    end
+
+    render json: notices.reload.as_api_response(:public_beta)
+  end
+
   swagger_path "/notices" do
     operation :post do
       key :summary, "Create Notice"

@@ -54,6 +54,24 @@ describe "api/notices", type: :request do
     end
   end
 
+  context "PATCH: tags" do
+    it "adds and removes tags on the selected notices" do
+      notices = Fabricate.times(2, :notice, user: @user, tag_list: "keep, remove")
+      other_notice = Fabricate(:notice, user: @user, tag_list: "remove")
+
+      patch tags_api_notices_path, params: {
+        notice_ids: notices.map(&:id),
+        add_tags: ["added"],
+        remove_tags: ["remove"],
+      }, headers: @headers
+
+      expect(response).to be_ok
+      expect(notices.map { |notice| notice.reload.tag_list.to_a }).to all(match_array(%w[keep added]))
+      expect(other_notice.reload.tag_list).to contain_exactly("remove")
+      expect(response.parsed_body.map { |notice| notice.fetch("tags") }).to all(match_array(%w[keep added]))
+    end
+  end
+
   context "GET: show" do
     it "show works" do
       notice = Fabricate(:notice, user: @user)
