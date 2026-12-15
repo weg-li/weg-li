@@ -48,9 +48,9 @@ class Api::NoticesController < Api::ApplicationController
         key :required, true
         schema do
           key :type, :object
-          property :notice_ids do
+          property :tokens do
             key :type, :array
-            items { key :type, :integer }
+            items { key :type, :string }
           end
           property :add_tags do
             key :type, :array
@@ -77,12 +77,12 @@ class Api::NoticesController < Api::ApplicationController
   end
 
   def tags
-    permitted = params.permit(notice_ids: [], add_tags: [], remove_tags: [])
-    notice_ids = permitted[:notice_ids]
+    permitted = params.permit(tokens: [], add_tags: [], remove_tags: [])
+    tokens = permitted[:tokens]
     add_tags = permitted[:add_tags]
     remove_tags = permitted[:remove_tags]
 
-    notices = current_user.notices.where(id: notice_ids.uniq)
+    notices = current_user.notices.where(token: tokens)
 
     notices.each do |notice|
       tag_list = notice.tag_list

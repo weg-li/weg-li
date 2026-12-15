@@ -60,7 +60,7 @@ describe "api/notices", type: :request do
       other_notice = Fabricate(:notice, user: @user, tag_list: "remove")
 
       patch tags_api_notices_path, params: {
-        notice_ids: notices.map(&:id),
+        tokens: notices.map(&:token),
         add_tags: ["added"],
         remove_tags: ["remove"],
       }, headers: @headers
