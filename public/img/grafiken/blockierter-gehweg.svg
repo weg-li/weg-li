@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="306" viewBox="0 0 800 306" role="img" aria-labelledby="title description" xml:lang="de">
+  <title id="title">Ein Pkw versperrt den Gehweg</title>
+  <desc id="description">Ein Pkw steht auf dem Gehweg zwischen Grundstücksmauer und Bordstein. Eine Person im Rollstuhl kann nicht zwischen dem Fahrzeug und der Mauer hindurchfahren.</desc>
+  <defs>
+    <clipPath id="frame"><rect x="1" y="1" width="798" height="304" rx="8"/></clipPath>
+    <pattern xmlns="http://www.w3.org/2000/svg" id="pavers" width="88" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 0H88 M0 22H88 M0 0V22 M44 22V44" fill="none" stroke="#626a72" stroke-width="1" opacity=".58" />
+    </pattern>
+    
+<pattern xmlns="http://www.w3.org/2000/svg" id="amber-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0V12" fill="none" stroke="#ffb24d" stroke-width="3" opacity=".33" />
+    </pattern>
+    
+<rect xmlns="http://www.w3.org/2000/svg" id="tyre" width="39" height="17" rx="5" />
+    
+<g xmlns="http://www.w3.org/2000/svg" id="car">
+      <rect x="1" y="24" width="241" height="106" rx="28" fill="#11161c" opacity=".6" />
+      <g fill="#191f25" stroke="#0f1418" stroke-width="2">
+        <use href="#tyre" x="23" y="8" />
+        <use href="#tyre" x="177" y="8" />
+        <use href="#tyre" x="23" y="113" />
+        <use href="#tyre" x="177" y="113" />
+      </g>
+      <path d="M27 21H202Q225 21 234 36Q239 44 239 56V83Q239 96 233 104Q224 116 202 117H27Q7 116 3 98L0 86V53L3 41Q7 23 27 21Z" fill="#d9872d" stroke="#11171d" stroke-width="3" />
+      <path d="M18 29H207Q220 29 227 41M18 109H207Q220 109 227 97" fill="none" stroke="#ffc47b" stroke-width="2" stroke-linecap="round" />
+      <path d="M52 32L65 47V90L52 106Q44 100 44 87V52Q44 40 52 32Z" fill="#344653" stroke="#222e37" stroke-width="2" />
+      <path d="M171 32Q191 45 191 69Q191 94 171 106L154 90V48Z" fill="#344653" stroke="#222e37" stroke-width="2" />
+      <path d="M62 32H165L150 45H72ZM62 106H165L150 93H72Z" fill="#344653" stroke="#222e37" stroke-width="2" stroke-linejoin="round" />
+      <rect x="69" y="47" width="83" height="44" rx="8" fill="#f3a94e" stroke="#ad6428" stroke-width="2" />
+      <path d="M171 24L178 18Q183 16 188 20L190 24M171 114L178 120Q183 122 188 118L190 114" fill="#e69a3c" stroke="#161c22" stroke-width="2" stroke-linejoin="round" />
+      <path d="M215 36L225 43M215 102L225 95" stroke="#fff1d2" stroke-width="5" stroke-linecap="round" />
+      <path d="M11 43L13 36M11 95L13 102" stroke="#ff786f" stroke-width="4" stroke-linecap="round" /></g>
+    
+<g xmlns="http://www.w3.org/2000/svg" id="wheelchair" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="23" cy="7" r="4.3" fill="currentColor" stroke="none" />
+      <path d="M22 16l2 13h12l6 12h6M24 23h10M18 22a13 13 0 1 0 16 19" />
+    </g>
+    
+  </defs>
+  <rect x="1" y="1" width="798" height="304" rx="8" fill="#22272c"/>
+  <g clip-path="url(#frame)" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#f1f3f5">
+<rect width="800" height="188" fill="#41484f"/>
+    <rect width="800" height="188" fill="url(#pavers)"/>
+    <rect width="800" height="49" fill="#2b3238"/>
+    <path d="M0 49H800" stroke="#8d9ba4" stroke-width="2"/>
+    <rect y="188" width="800" height="10" fill="#757f87"/>
+    <path d="M0 188H800" stroke="#aab3b9" stroke-width="2"/>
+    <path d="M0 198H800" stroke="#11161b" stroke-width="2"/>
+    <path d="M0 272H800" stroke="#d7dee2" stroke-opacity=".52" stroke-width="3" stroke-dasharray="48 35"/>
+
+    <rect x="329" y="53" width="255" height="131" rx="7" fill="#ffb24d" fill-opacity=".09"/>
+    <rect x="329" y="53" width="255" height="131" rx="7" fill="url(#amber-hatch)" stroke="#ffbf64" stroke-width="1.8" stroke-dasharray="5 6"/>
+    <use href="#car" transform="translate(344 54) scale(.94)"/>
+    <use href="#wheelchair" transform="translate(73 91) scale(1.25)" color="#a9e3f2"/>
+    <path d="M141 125H310m-12-7 12 7-12 7" fill="none" stroke="#a9e3f2" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M320 111V139" stroke="#a9e3f2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M609 113H595L575 125" fill="none" stroke="#ffbf64" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="575" cy="125" r="3.5" fill="#ffbf64"/>
+
+    <text x="400" y="33" font-size="23" text-anchor="middle" fill="#d2dbe1">Grundstücksmauer</text>
+    <text x="30" y="83" font-size="27">Gehweg</text>
+    <text x="89" y="173" font-size="24" fill="#a9e3f2">Kein Durchkommen</text>
+    <text x="620" y="112" font-size="24" fill="#ffd392">Pkw auf dem</text>
+    <text x="620" y="142" font-size="24" fill="#ffd392">Gehweg</text>
+    <text x="30" y="244" font-size="26">Fahrbahn</text>
+  </g>
+  <rect x="1" y="1" width="798" height="304" rx="8" fill="none" stroke="#5b656e"/>
+</svg>

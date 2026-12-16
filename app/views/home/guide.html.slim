@@ -1,6 +1,15 @@
-- set_title "weg.li Anleitung zur Meldung von Falschparkern"
+- set_title "weg.li Academy: Anleitung zur Meldung von Falschparkern, Verkehrszeichen, Schildern, Symbolen etc"
 - set_meta_description "weg.li Anleitung zur Meldung von Falschparkern, Verkehrszeichen, Schildern und Symbolen. Schritt-für-Schritt Anleitung für Bürger:innen, Behörden und Ordnungsämter."
 
-= markdown_to_html("home/_guide.md.erb")
+ul.nav.nav-tabs
+  - @kinds.each do |kind|
+    li(class="#{'active' if kind == @kind}")
+      = link_to t("guide.#{kind}.link"), guide_path(kind: kind)
+
+.tab-content
+  .tab-pane(class="active")
+      .panel.panel-default.panel-nav
+        .panel-heading= t("guide.#{@kind}.title")
+        .panel-body= markdown_to_html(@kind)
 
 = link_to "Anleitung als PDF herunterladen", "/pdf/melden.pdf", class: "btn btn-primary", target: "_blank"

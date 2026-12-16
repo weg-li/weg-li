@@ -1,4 +1,5 @@
 app/assets/stylesheets/**/*
+app/views/markdown/**/*
 config/**/*
 public/packs*/**/*
 babel.config.js

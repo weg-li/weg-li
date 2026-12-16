@@ -35,11 +35,29 @@ describe "home", type: :request do
   end
 
   context "GET :guide" do
-    it "renders the markdown guide as HTML" do
-      get guide_path
+    {
+      "violation" => "Parkverstöße dokumentieren und mit weg.li melden",
+      "rights" => "Blockierter Gehweg – welche Rechte hast Du?",
+      "towing" => "Parken mit Gefährdung – wann wird abgeschleppt?",
+      "documents" => "Welche Parkausweise gibt es?",
+      "plates" => "Allgemeines Kennzeichen",
+    }.each do |kind, heading|
+      it "renders the #{kind} guide" do
+        get guide_path(kind:)
+
+        expect(response).to be_successful
+
+        assert_select(".panel-body h1", heading)
+      end
+    end
+
+    it "falls back to the violation guide for an unknown kind" do
+      get guide_path(kind: "unknown")
 
       expect(response).to be_successful
-      assert_select("h1", "Parkverstöße dokumentieren und mit weg.li melden")
+      assert_select(".nav-tabs li.active a", "Parkverstoß melden")
+      assert_select(".panel-heading", "weg.li Academy: Parkverstoß melden")
+      assert_select(".panel-body h1", "Parkverstöße dokumentieren und mit weg.li melden")
     end
   end
 

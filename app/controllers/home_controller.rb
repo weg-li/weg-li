@@ -5,7 +5,10 @@ class HomeController < ApplicationController
 
   def index; end
 
-  def guide; end
+  def guide
+    @kinds = %w[violation rights towing documents plates]
+    @kind = @kinds.include?(params[:kind]) ? params[:kind] : "violation"
+  end
 
   def robots
     @disallow = request.subdomain == "images"

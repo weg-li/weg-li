@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="280" viewBox="0 0 800 280" role="img" aria-labelledby="title description" xml:lang="de">
+  <title id="title">Parkplatz mit Rollstuhlsymbol</title>
+  <desc id="description">Am öffentlichen Stellplatz steht Zeichen 314 mit Rollstuhlsymbol. Hier berechtigt der blaue EU-Parkausweis zum Parken. Der orangefarbene Ausweis gewährt andere Parkerleichterungen.</desc>
+  <defs>
+    <clipPath id="frame"><rect x="1" y="1" width="798" height="278" rx="8"/></clipPath>
+    <pattern xmlns="http://www.w3.org/2000/svg" id="pavers" width="88" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 0H88 M0 22H88 M0 0V22 M44 22V44" fill="none" stroke="#626a72" stroke-width="1" opacity=".58" />
+    </pattern>
+    
+<g xmlns="http://www.w3.org/2000/svg" id="wheelchair" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="23" cy="7" r="4.3" fill="currentColor" stroke="none" />
+      <path d="M22 16l2 13h12l6 12h6M24 23h10M18 22a13 13 0 1 0 16 19" />
+    </g>
+    
+  </defs>
+  <rect x="1" y="1" width="798" height="278" rx="8" fill="#22272c"/>
+  <g clip-path="url(#frame)" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#f1f3f5">
+<rect width="396" height="102" fill="#41484f"/>
+    <rect width="396" height="102" fill="url(#pavers)"/>
+    <rect y="102" width="396" height="9" fill="#757f87"/>
+    <path d="M0 102H396" stroke="#aab3b9" stroke-width="2"/>
+    <rect x="70" y="111" width="253" height="121" fill="#304758" stroke="#e1e9ed" stroke-width="2.5"/>
+    <use href="#wheelchair" transform="translate(149 121) scale(1.95)" color="#e5edf1"/>
+    <path d="M0 257H396" stroke="#9ba5ab" stroke-opacity=".60" stroke-width="3" stroke-dasharray="43 32"/>
+
+    <text x="26" y="40" font-size="26">Parkplatz mit</text>
+    <text x="26" y="73" font-size="26">Rollstuhlsymbol</text>
+    <rect x="284" y="11" width="51" height="51" rx="3" fill="#15538c" stroke="#fff" stroke-width="2"/>
+    <text x="309.5" y="50" font-size="38" text-anchor="middle" fill="#fff">P</text>
+    <rect x="282" y="67" width="55" height="31" rx="2" fill="#f1f3f5" stroke="#22272c" stroke-width="1.5"/>
+    <use href="#wheelchair" transform="translate(291 68) scale(.64)" color="#22272c"/>
+
+    <rect x="396" width="404" height="280" fill="#2b3238"/>
+    <path d="M396 0V280M424 139H771" stroke="#59646c" stroke-width="1.5"/>
+    <rect x="424" y="58" width="52" height="37" rx="5" fill="#194e79" stroke="#bce6f4" stroke-width="2"/>
+    <use href="#wheelchair" transform="translate(428 59) scale(.77)" color="#f1f3f5"/>
+    <text x="493" y="72" font-size="25">Blauer EU-Parkausweis</text>
+    <text x="493" y="105" font-size="23" fill="#a9e3f2">Hier gültig</text>
+    <rect x="424" y="174" width="52" height="37" rx="5" fill="#ac6928" stroke="#ffbf64" stroke-width="2"/>
+    <path d="M435 188h28m-28 9h17" fill="none" stroke="#fff2db" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="493" y="175" font-size="24">Orangefarbener</text>
+    <text x="493" y="202" font-size="24">Parkausweis</text>
+    <text x="493" y="235" font-size="22" fill="#ffd392">Andere Parkerleichterungen</text>
+  </g>
+  <rect x="1" y="1" width="798" height="278" rx="8" fill="none" stroke="#5b656e"/>
+</svg>

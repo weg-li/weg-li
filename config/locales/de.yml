@@ -267,6 +267,22 @@ de:
   home:
     register_with_oauth: 'Anmelden via Apple & Co <span class="caret"></span>'
     select_oauth_provider: 'Wähle eine der Möglichkeiten zum Anmelden:'
+  guide:
+    violation:
+      link: 'Parkverstoß melden'
+      title: 'weg.li Academy: Parkverstoß melden'
+    plates:
+      link: 'Kennzeichen verstehen'
+      title: 'weg.li Academy: Kennzeichen verstehen'
+    rights:
+      link: 'Rechte gegen Falschparker'
+      title: 'weg.li Academy: Rechte gegen Falschparker'
+    towing:
+      link: 'regelhaftes Abschleppen'
+      title: 'weg.li Academy: regelhaftes Abschleppen'
+    documents:
+      link: 'Parkausweise verstehen'
+      title: 'weg.li Academy: Parkausweise erkennen und verstehen'
   sessions:
     sign_in_provider: 'Einfach mit OAuth anmelden'
     enter_data: 'Bitte gib Deine Daten ein'
