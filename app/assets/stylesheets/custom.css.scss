@@ -466,8 +466,12 @@ ul.droppable-list {
 
 pre.charge {
   overflow-y: scroll;
+  overflow-x: hidden;
   height: 25vh;
   min-height: 100px;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
 .me-thumb {
