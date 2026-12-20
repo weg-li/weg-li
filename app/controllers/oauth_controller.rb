@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class OAuthController < ApplicationController
+class OauthController < ApplicationController
   skip_forgery_protection only: :token
 
   def authorize
@@ -14,7 +14,7 @@ class OAuthController < ApplicationController
     end
 
     code = SecureRandom.urlsafe_base64(48)
-    OAuthAuthorizationCode.create!(
+    OauthAuthorizationCode.create!(
       user: current_user,
       code_digest: digest(code),
       client_id: params[:client_id],
@@ -38,7 +38,7 @@ class OAuthController < ApplicationController
       return render_oauth_error("unsupported_grant_type")
     end
 
-    authorization = OAuthAuthorizationCode.usable.find_by(
+    authorization = OauthAuthorizationCode.usable.find_by(
       code_digest: digest(params[:code].to_s),
       client_id: params[:client_id],
       redirect_uri: params[:redirect_uri],
