@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_095200) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_103918) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -242,6 +242,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_095200) do
     t.index ["zip"], name: "index_notices_on_zip"
   end
 
+  create_table "oauth_authorization_codes", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "code_digest", null: false
+    t.string "client_id", null: false
+    t.string "redirect_uri", null: false
+    t.string "code_challenge", null: false
+    t.datetime "expires_at", null: false
+    t.datetime "used_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code_digest"], name: "index_oauth_authorization_codes_on_code_digest", unique: true
+    t.index ["user_id"], name: "index_oauth_authorization_codes_on_user_id"
+  end
+
   create_table "passkeys", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "credential_id", null: false
@@ -380,6 +394,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_095200) do
   add_foreign_key "blueprints", "users"
   add_foreign_key "exports", "users"
   add_foreign_key "notices", "blueprints"
+  add_foreign_key "oauth_authorization_codes", "users"
   add_foreign_key "passkeys", "users"
   add_foreign_key "taggings", "tags"
 

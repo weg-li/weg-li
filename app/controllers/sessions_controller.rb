@@ -11,7 +11,7 @@ class SessionsController < ApplicationController
     if authorization.present?
       sign_in(authorization.user)
 
-      redirect_to notices_path, notice: t("sessions.welcome_back", nickname: authorization.user.name)
+      redirect_to oauth_authorize_redirect(notices_path), notice: t("sessions.welcome_back", nickname: authorization.user.name)
     elsif signed_in?
       current_user.authorizations.find_or_create_by!(provider: auth["provider"], uid: auth["uid"])
 
@@ -28,7 +28,7 @@ class SessionsController < ApplicationController
     user = User.find_by!(token: params[:token])
     user.validate!
 
-    redirect_to notices_path, notice: t("sessions.validation_successful")
+    redirect_to oauth_authorize_redirect(notices_path), notice: t("sessions.validation_successful")
   end
 
   def destroy
@@ -120,7 +120,7 @@ class SessionsController < ApplicationController
       UserMailer.signup(@user).deliver_later
       sign_in(@user)
 
-      redirect_to session.delete(:auth_path), notice: t("sessions.welcome", nickname: @user.nickname)
+      redirect_to oauth_authorize_redirect(session.delete(:auth_path)), notice: t("sessions.welcome", nickname: @user.nickname)
     else
       email = normalize_email(params[:user][:email])
       check_existing_user(email)
