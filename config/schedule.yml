@@ -26,6 +26,9 @@ data_cleanup:
 notice_archiver:
   cron: '0 4 * * * Europe/Berlin'
   class: 'Scheduled::NoticeArchiverJob'
+sftp_exchange_check:
+  cron: '0 4 * * * Europe/Berlin'
+  class: 'Scheduled::SftpExchangeCheckJob'
 export:
   cron: '0 3 * * mon Europe/Berlin'
   class: 'Scheduled::ExportJob'

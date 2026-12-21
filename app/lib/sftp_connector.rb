@@ -54,4 +54,19 @@ class SftpConnector
       sftp.upload!(io, File.join(remote_subfolder, filename))
     end
   end
+
+  def entries(subfolder: "")
+    Net::SFTP.start(@host, @username, **@connection_options) do |sftp|
+      remote_subfolder = File.join(@remote_directory, subfolder)
+      entries = []
+
+      sftp.dir.foreach(remote_subfolder) do |entry|
+        next if [".", ".."].include?(entry.name)
+
+        entries << entry.name
+      end
+
+      entries
+    end
+  end
 end

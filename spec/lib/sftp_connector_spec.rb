@@ -51,4 +51,18 @@ describe SftpConnector do
 
     connector.upload_to_subfolder("/tmp/report.zip", "/incoming", "report.zip")
   end
+
+  it "lists entry names in a directory" do
+    directory = double("directory")
+    folder_entry = double("folder entry", name: "folder")
+    file_entry = double("file entry", name: "report.zip")
+
+    allow(Net::SFTP).to receive(:start).and_yield(sftp)
+    allow(sftp).to receive(:dir).and_return(directory)
+    allow(directory).to receive(:foreach).with("/files/").and_yield(folder_entry).and_yield(file_entry)
+
+    result = connector.entries
+
+    expect(result).to eq(["folder", "report.zip"])
+  end
 end
