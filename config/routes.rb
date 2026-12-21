@@ -2,6 +2,9 @@ Rails.application.routes.draw do
   mount Rswag::Ui::Engine => "/api-docs"
   mount Sidekiq::Web => "/sidekiq", :constraints => AdminConstraint.new
 
+  get "/oauth/authorize", to: "oauth#authorize", as: :oauth_authorize
+  post "/oauth/token", to: "oauth#token", as: :oauth_token
+
   resources :apidocs, only: [:index]
 
   namespace :admin do

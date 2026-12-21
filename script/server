@@ -10,6 +10,7 @@ export GOOGLE_CONSUMER_SECRET=UPq0r1YoKno2cz0e9dYB9sKr
 export GOOGLE_CLOUD_PROJECT=weg-li
 export GOOGLE_CLOUD_KEYFILE=config/secrets/gcloud.json
 export CDN_HOST=http://localhost:3000
+export OAUTH_CLIENTS='{"wegli-mobile":["wegli-mobile://oauth/callback"]}'
 export WEB_CONCURRENCY=2
 export RAILS_MIN_THREADS=2
 export VERBOSE_LOGGING=1

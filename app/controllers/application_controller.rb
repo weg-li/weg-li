@@ -15,6 +15,11 @@ class ApplicationController < ActionController::Base
 
   private
 
+  def oauth_authorize_redirect(default)
+    oauth_params = session.delete(:oauth_authorize_params)
+    oauth_params.present? ? oauth_authorize_path(oauth_params) : default
+  end
+
   def since_param(default)
     value = params[:since].to_s
     return default unless value.match?(/\A[1-9]\d*\z/)

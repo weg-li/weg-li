@@ -150,3 +150,13 @@ Unterstützen Sie dieses Projekt mit Ihrer Organisation. Ihr Logo wird hier mit 
 
 As long as you retain this notice you can do whatever you want with this stuff.
 If we meet some day, and you think this stuff is worth it, you can buy me some beers in return.
+
+## Mobile OAuth authorization code flow
+
+The server exposes `GET /oauth/authorize` and `POST /oauth/token` for native app clients. Configure exact native redirect URIs with `OAUTH_CLIENTS`, for example:
+
+```sh
+OAUTH_CLIENTS='{"wegli-mobile":["wegli-mobile://oauth/callback"]}'
+```
+
+Clients must use PKCE (`S256`). Redirect the user to `/oauth/authorize` with `response_type=code`, `client_id`, `redirect_uri`, `code_challenge`, `code_challenge_method=S256`, and optional `state`. After login, the authorization response contains `code` and `state` at the registered redirect URI. Exchange it with `POST /oauth/token` using `grant_type=authorization_code`, `code`, `client_id`, `redirect_uri`, and `code_verifier`. The response includes `access_token` and `api_token`; both contain the user's weg.li API token. API requests accept that token in `X-API-KEY` or as `Authorization: Bearer ...`.

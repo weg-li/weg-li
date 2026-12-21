@@ -87,7 +87,7 @@ class PasskeysController < ApplicationController
     passkey.update!(sign_count: credential.sign_count)
     sign_in(passkey.user)
 
-    render json: { redirect_url: notices_path }
+    render json: { redirect_url: oauth_authorize_redirect(notices_path) }
   rescue ActiveRecord::RecordNotFound, WebAuthn::Error, ArgumentError, KeyError, TypeError, ActionController::ParameterMissing => e
     Rails.logger.warn("Passkey authentication rejected: #{e.class}")
     render json: { error: "Passkey-Login fehlgeschlagen. Bitte erneut versuchen." }, status: :unauthorized

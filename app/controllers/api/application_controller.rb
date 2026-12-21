@@ -19,11 +19,16 @@ class Api::ApplicationController < ActionController::Base
   attr_reader :current_user
 
   def api_sign_in
-    api_token = request.headers["X-API-KEY"] || params["X-API-KEY"]
+    api_token = request.headers["X-API-KEY"] || params["X-API-KEY"] || bearer_token
     return render_api_error(401, "API token is required") if api_token.blank?
 
     @current_user = User.active.find_by(api_token:)
     render_api_error(401, "Invalid API token") if @current_user.blank?
+  end
+
+  def bearer_token
+    authorization = request.headers["Authorization"].to_s
+    authorization.strip.match(/\ABearer\s+(.+)\z/i)&.[](1)
   end
 
   def render_api_error(code, message)
