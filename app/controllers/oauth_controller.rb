@@ -72,7 +72,7 @@ class OauthController < ApplicationController
   end
 
   def registered_redirect_uris
-    JSON.parse(ENV.fetch("OAUTH_CLIENTS", "{}"))
+    JSON.parse(ENV["OAUTH_CLIENTS"])
   end
 
   def pkce_valid?(challenge, verifier)

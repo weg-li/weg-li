@@ -28,7 +28,7 @@ class Api::ApplicationController < ActionController::Base
 
   def bearer_token
     authorization = request.headers["Authorization"].to_s
-    authorization.match(/\ABearer\s+(.+)\z/i)&.[](1)
+    authorization.strip.match(/\ABearer\s+(.+)\z/i)&.[](1)
   end
 
   def render_api_error(code, message)
