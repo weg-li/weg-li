@@ -56,17 +56,15 @@ class SftpConnector
   end
 
   def entries(subfolder: "")
+    remote_subfolder = File.join(@remote_directory, subfolder)
+    entries = []
     Net::SFTP.start(@host, @username, **@connection_options) do |sftp|
-      remote_subfolder = File.join(@remote_directory, subfolder)
-      entries = []
-
       sftp.dir.foreach(remote_subfolder) do |entry|
         next if [".", ".."].include?(entry.name)
 
         entries << entry.name
       end
-
-      entries
     end
+    entries
   end
 end
