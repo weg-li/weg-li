@@ -8,6 +8,8 @@ class Reply < ApplicationRecord
 
   validates :sender, :subject, :content, presence: true
 
+  scope :active, -> { joins(:notice).merge(Notice.active) }
+
   scope :search,
         lambda { |term|
           joins(:notice).where(

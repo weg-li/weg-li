@@ -70,7 +70,7 @@ Rails.application.routes.draw do
     resource :user, only: [:show]
   end
 
-  resources :replies
+  resources :replies, only: [:index]
   resources :snippets
   resources :blueprints
   resources :brands, except: [:destroy]

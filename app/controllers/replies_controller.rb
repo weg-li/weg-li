@@ -6,7 +6,7 @@ class RepliesController < ApplicationController
   def index
     @table_params = { search: {}, order: {} }
 
-    @replies = current_user.replies.includes(:notice).page(params[:page])
+    @replies = current_user.replies.active.includes(:notice).page(params[:page])
 
     search = params[:search]
     if search.present?
