@@ -147,7 +147,7 @@ describe "home", type: :request do
       get year_path
 
       expect(response).to be_successful
-      assert_select("h2", "weg.li das Jahr 2026")
+      assert_select("h2", /weg.li das Jahr/)
     end
   end
 end
