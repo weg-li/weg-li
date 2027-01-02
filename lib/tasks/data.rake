@@ -149,6 +149,22 @@ namespace :data do
     end
   end
 
+  task import_shares: :environment do
+    d = JSON.parse(Rails.root.join("config/data/wegli-marktanteile-kba-2026.json").read)
+    brands = d["brands"]
+    brands.each do |brand|
+      token = brand["token"]
+      share = brand["market_share_percent"]
+      if share
+        puts "updating #{token} with share #{share}"
+        brand = Brand.from_param(token) rescue next
+        brand.update!(share: share)
+      else
+        puts "ignoring #{token} with share #{share}"
+      end
+    end
+  end
+
   private
 
   def zips_and_osm

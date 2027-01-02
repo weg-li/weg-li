@@ -1,0 +1,4001 @@
+{
+  "country": "DE",
+  "stock_date": "2026-01-01",
+  "compiled_on": "2027-01-02",
+  "national_registered_vehicles": 61341244,
+  "national_stock_by_vehicle_scope": {
+    "pkw": 49486487,
+    "kraftraeder": 5071468,
+    "nutzfahrzeuge": 6783289
+  },
+  "brand_count": 180,
+  "status_counts": {
+    "alias": 1,
+    "corporate_group": 2,
+    "estimate": 30,
+    "lower_bound": 37,
+    "operator": 13,
+    "out_of_scope": 1,
+    "published_classes": 64,
+    "unavailable": 32
+  },
+  "methodology": {
+    "scope": "Zugelassener Kfz-Bestand in Deutschland. Pkw einschließlich Wohnmobilen, Krafträder und Nutzfahrzeuge einschließlich Lkw, Omnibussen und Zugmaschinen. Kfz-Anhänger, Fahrräder sowie nur mit Versicherungskennzeichen betriebene Fahrzeuge gehören nicht zum Nenner.",
+    "formula": "market_share = registered_vehicles / national_registered_vehicles. market_share_percent = market_share × 100, vor Rundung.",
+    "classification": "Amtliche Pkw-Markenzahlen aus FZ 17.1, Herstellerbestände für Krafträder und Nutzfahrzeuge aus FZ 17.5 und FZ 2.7 sowie zusätzliche Typbestände aus FZ 6. HSN und TSN wurden, soweit möglich, mit der Fabrikmarke und Fahrzeugklasse in den KBA-Typverzeichnissen abgeglichen. Kind stammt aus der weg.li-Liste und dient nicht als Filter.",
+    "estimates": "Gemeinsam ausgewiesene Bestände wurden dort anteilig aufgeteilt, wo Modelle oder Fabrikmarken eine nachvollziehbare Stichprobe liefern. Bei einer älteren separat ausgewiesenen Herstellerzahl kann deren Anteil am damaligen gesamten Kfz-Bestand auf den aktuellen Gesamtbestand übertragen werden. Die Annahmen stehen am jeweiligen Eintrag.",
+    "limitations": "Einträge können in nicht einzeln aufgeschlüsselten Herstellern enthalten sein. Typbestände lassen Fahrzeuge ohne nationale Typzuordnung aus. Wohnmobile können zusätzlich in den Zahlen ihrer Basisfahrzeuge enthalten sein. Typdaten und Herstellerwerte sind keine lückenlose, disjunkte Zerlegung des deutschen Kfz-Bestands. Die Anteile sind daher nicht auf 100 Prozent normiert.",
+    "null_values": "null bedeutet keine belastbare eigenständige Bestandszahl innerhalb des definierten Kfz-Bestands. Diese Werte dürfen nicht als 0 interpretiert werden.",
+    "status": {
+      "published_classes": "Anzahl aus separat ausgewiesenen KBA-Klassen. Kleine Bestände in anderen Klassen können in Sammelpositionen stehen.",
+      "lower_bound": "Mindestens so viele Fahrzeuge sind anhand der veröffentlichten Typdaten eindeutig zuordenbar.",
+      "estimate": "Mindestens ein Bestandteil ist geschätzt oder verwendet einen Herstellerbestand als Näherung für die Marke. Bei enthaltenen Typ-Untergrenzen kann der Gesamtwert ebenfalls unvollständig sein.",
+      "alias": "Derselbe Markenbestand wird beim referenzierten Token geführt.",
+      "corporate_group": "Hersteller- oder Konzernbezeichnung mit mehreren bereits aufgeführten Marken.",
+      "operator": "Verleih- oder Sharingangebot. Die Flotte wird in den verwendeten KBA-Daten nicht als Marke dieses Betreibers veröffentlicht.",
+      "out_of_scope": "Die zugeordneten Fahrzeuge sind Anhänger und liegen außerhalb des Kfz-Nenners.",
+      "unavailable": "Keine belastbare separate KBA-Bestandszahl oder sichere Typzuordnung gefunden."
+    },
+    "component_methods": {
+      "published": "Direkt ausgewiesene Anzahl oder Summe unterschiedlicher, zugeordneter KBA-Zeilen derselben Fahrzeugklasse.",
+      "typed_minimum": "Summe der identifizierten Typen.",
+      "proportional_estimate": "Anteilig aufgeteilte oder um die Schätzung für eine separat geführte Marke bereinigte Anzahl.",
+      "manufacturer_proxy": "Herstellerbestand als Näherung für die zugehörige Marke.",
+      "previous_share_projection": "Fortschreibung des zuletzt separat veröffentlichten Anteils am gesamten deutschen Kfz-Bestand."
+    }
+  },
+  "sources": {
+    "wegli": "https://www.weg.li/brands.json",
+    "bestand": "https://www.kba.de/DE/Presse/Pressemitteilungen/Fahrzeugbestand/2026/pm09_fz_bestand_pm_komplett.html?snn=827402",
+    "fz2": "https://www.kba.de/SharedDocs/Downloads/DE/Statistik/Fahrzeuge/FZ2/fz2_2026.xlsx?__blob=publicationFile",
+    "fz2_2025": "https://www.kba.de/SharedDocs/Downloads/DE/Statistik/Fahrzeuge/FZ2/fz2_2025.xlsx?__blob=publicationFile&v=3",
+    "fz6": "https://www.kba.de/SharedDocs/Downloads/DE/Statistik/Fahrzeuge/FZ6/fz6_2026.xlsx?__blob=publicationFile&v=5",
+    "fz17": "https://www.kba.de/SharedDocs/Downloads/DE/Statistik/Fahrzeuge/FZ17/fz17_2026.xlsx?__blob=publicationFile&v=6",
+    "sv": "https://www.kba.de/DE/Themen/Typgenehmigung/CoC_Daten_Fahrzeugtypdaten/CoC_Daten_Fahrzeugtypdaten_node.html",
+    "sv42_edition": "https://www.trabantteam-freital.de/extra/schluesselnummern/pdfs/kba_sv42_20250815.pdf",
+    "methodology": "https://www.kba.de/DE/Statistik/Fahrzeuge/fz_methodik/fz_methodische_erlaueterungen_202402_pdf.pdf?__blob=publicationFile&v=2"
+  },
+  "source_attribution": "Kraftfahrt-Bundesamt, Flensburg, Datenlizenz Deutschland – Namensnennung – Version 2.0. Zuordnung, Schätzungen und Aufbereitung für weg.li.",
+  "brands": [
+    {
+      "token": "setra",
+      "name": "Setra",
+      "kind": "truck",
+      "registered_vehicles": 11699,
+      "market_share": 0.000190719966,
+      "market_share_percent": 0.0190719966,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 8959,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz2",
+            "fz6"
+          ],
+          "estimate_basis": {
+            "reference_group_count": 35787,
+            "matched_sample_count": 7222,
+            "sample_group_count": 28847,
+            "group": "EVOBUS nach Busbaureihen"
+          }
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 2731,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz2",
+            "fz6"
+          ],
+          "estimate_basis": {
+            "reference_group_count": 6970,
+            "matched_sample_count": 2115,
+            "sample_group_count": 5398,
+            "group": "DAIMLER BUSES nach Busbaureihen"
+          }
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 9,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "saic",
+      "name": "SAIC Motor",
+      "kind": "car",
+      "related_tokens": [
+        "mg",
+        "maxus"
+      ],
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "corporate_group",
+      "notes": [
+        "Der Eintrag bezeichnet den Herstellerkonzern. Dessen getrennt ausgewiesene Fahrzeugmarken stehen unter ihren jeweiligen weg.li-Tokens."
+      ],
+      "manufacturer_reference": {
+        "kba_label": "SAIC (RC)",
+        "registered_pkw": 73708,
+        "sources": [
+          "fz2"
+        ]
+      }
+    },
+    {
+      "token": "chausson",
+      "name": "Chausson",
+      "kind": "van",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable",
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein."
+      ],
+      "shared_type_reference": {
+        "labels": [
+          "Challenger",
+          "Chausson"
+        ],
+        "registered_vehicles": 586,
+        "sources": [
+          "fz6"
+        ]
+      }
+    },
+    {
+      "token": "audi",
+      "name": "Audi",
+      "kind": "car",
+      "registered_vehicles": 3295351,
+      "market_share": 0.053721619992,
+      "market_share_percent": 5.3721619992,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 3295351,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "AUDI"
+        }
+      ]
+    },
+    {
+      "token": "chrysler",
+      "name": "Chrysler",
+      "kind": "car",
+      "registered_vehicles": 25007,
+      "market_share": 0.000407670245,
+      "market_share_percent": 0.0407670245,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 25007,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "CHRYSLER"
+        }
+      ]
+    },
+    {
+      "token": "fiat",
+      "name": "Fiat",
+      "kind": "car",
+      "registered_vehicles": 1471437,
+      "market_share": 0.023987726757,
+      "market_share_percent": 2.3987726757,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 1297698,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "FIAT"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 173739,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz6",
+            "sv"
+          ],
+          "typed_single_brand": 130193,
+          "typed_shared_estimate": 43546
+        }
+      ],
+      "notes": [
+        "Bei Nutzfahrzeugen mit gemeinsamem Typenschlüssel wurden die in den Typdaten genannten Marken proportional zu den eindeutig zugeordneten Nutzfahrzeugen gewichtet. Nicht typisierte Nutzfahrzeuge bleiben dabei offen."
+      ]
+    },
+    {
+      "token": "volkswagen",
+      "name": "Volkswagen",
+      "kind": "car",
+      "registered_vehicles": 11184535,
+      "market_share": 0.182333031916,
+      "market_share_percent": 18.2333031916,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 10315640,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "VW"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 868895,
+          "method": "published",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "VOLKSWAGEN (D)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "mercedes-benz",
+      "name": "Mercedes-Benz",
+      "kind": "car",
+      "registered_vehicles": 5740693,
+      "market_share": 0.093586184851,
+      "market_share_percent": 9.3586184851,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 4735891,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "MERCEDES"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 26828,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz2",
+            "fz6"
+          ],
+          "kba_label": "EVOBUS",
+          "deduction": 8959
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 4239,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz2",
+            "fz6"
+          ],
+          "kba_label": "DAIMLER BUSES",
+          "deduction": 2731
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 5813,
+          "method": "manufacturer_proxy",
+          "sources": [
+            "fz2"
+          ],
+          "kba_label": "DAIMLER (D), Kraftomnibusse"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 967922,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz2",
+            "fz6"
+          ],
+          "kba_label": "DAIMLER (D), verbleibender Bestand der Transporter und übrigen leichten Nutzfahrzeuge"
+        }
+      ]
+    },
+    {
+      "token": "multicar",
+      "name": "Multicar",
+      "kind": "truck",
+      "registered_vehicles": 36879,
+      "market_share": 0.0006012105,
+      "market_share_percent": 0.06012105,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 36879,
+          "method": "previous_share_projection",
+          "sources": [
+            "fz2_2025",
+            "fz6",
+            "bestand"
+          ],
+          "historical_count": 36733,
+          "historical_date": "2025-01-01",
+          "historical_national_total": 61097943,
+          "typed_current_minimum": 9253,
+          "kba_label": "MULTICAR"
+        }
+      ]
+    },
+    {
+      "token": "gmc",
+      "name": "GMC",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "addax",
+      "name": "ADDAX",
+      "kind": "truck",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "yamaha",
+      "name": "Yamaha",
+      "kind": "bike",
+      "registered_vehicles": 628714,
+      "market_share": 0.010249449783,
+      "market_share_percent": 1.0249449783,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 608356,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "YAMAHA (BR/E/I/J/RC/RI/THA/USA/VN)",
+            "YAMAHA (E)",
+            "YAMAHA (F)",
+            "YAMAHA (I)",
+            "YAMAHA (J)",
+            "YAMAHA (RC)",
+            "YAMAHA (RI)",
+            "YAMAHA (THA)"
+          ]
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 20358,
+          "method": "published",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "YAMAHA (J)",
+            "YAMAHA (USA)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "ineos",
+      "name": "Ineos",
+      "kind": "car",
+      "registered_vehicles": 1657,
+      "market_share": 2.701282e-05,
+      "market_share_percent": 0.002701282,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 1657,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "INEOS"
+        }
+      ]
+    },
+    {
+      "token": "xpeng",
+      "name": "Xiaopeng Motor",
+      "kind": "car",
+      "registered_vehicles": 3072,
+      "market_share": 5.0080497e-05,
+      "market_share_percent": 0.0050080497,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 3072,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "XPENG"
+        }
+      ]
+    },
+    {
+      "token": "lucid-motors",
+      "name": "Lucid Motors",
+      "kind": "car",
+      "registered_vehicles": 566,
+      "market_share": 9.227071e-06,
+      "market_share_percent": 0.0009227071,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 566,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "LUCID"
+        }
+      ]
+    },
+    {
+      "token": "ktm",
+      "name": "KTM",
+      "kind": "bike",
+      "registered_vehicles": 236117,
+      "market_share": 0.003849237228,
+      "market_share_percent": 0.3849237228,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 236117,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "KTM (A)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "vauxhall",
+      "name": "Vauxhall",
+      "kind": "car",
+      "registered_vehicles": 71,
+      "market_share": 1.157459e-06,
+      "market_share_percent": 0.0001157459,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 71,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "tier",
+      "name": "Tier",
+      "kind": "scooter",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "operator"
+    },
+    {
+      "token": "ducati",
+      "name": "Ducati",
+      "kind": "bike",
+      "registered_vehicles": 116067,
+      "market_share": 0.001892152693,
+      "market_share_percent": 0.1892152693,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 116067,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "DUCATI (I/THA)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "piaggio",
+      "name": "Piaggio",
+      "kind": "car",
+      "registered_vehicles": 173441,
+      "market_share": 0.002827477708,
+      "market_share_percent": 0.2827477708,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 164907,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz17",
+            "fz6"
+          ],
+          "estimate_basis": {
+            "reference_group_count": 529748,
+            "matched_sample_count": 129607,
+            "sample_group_count": 416351,
+            "group": "Rest der Piaggio-Herstellergruppe nach Abzug erkennbarer Fremdmarken, unter anderem Vespa, Aprilia, Moto Guzzi, Gilera und Derbi"
+          }
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 8534,
+          "method": "published",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "PIAGGIO (I)"
+          ]
+        }
+      ],
+      "notes": [
+        "Die Aufteilung nach Modellnamen lässt unklare Typen im Piaggio-Restbestand. Die Piaggio-Schätzung kann deswegen zu hoch ausfallen."
+      ]
+    },
+    {
+      "token": "ora",
+      "name": "Ora",
+      "kind": "car",
+      "registered_vehicles": 5934,
+      "market_share": 9.6737523e-05,
+      "market_share_percent": 0.0096737523,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 5934,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz17",
+            "fz6"
+          ],
+          "estimate_basis": {
+            "reference_group_count": 7453,
+            "matched_sample_count": 5906,
+            "sample_group_count": 7418,
+            "group": "GWM einschließlich ORA und WEY"
+          }
+        }
+      ]
+    },
+    {
+      "token": "adria",
+      "name": "Adria",
+      "kind": "truck",
+      "registered_vehicles": 2979,
+      "market_share": 4.8564388e-05,
+      "market_share_percent": 0.0048564388,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "wohnmobile",
+          "registered_vehicles": 2979,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ],
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein.",
+        "Wohnanhänger zählen weder zum Kfz-Zähler noch zum Nenner."
+      ],
+      "excluded_trailer_reference": {
+        "kba_label": "ADRIA MOBIL (SLO)",
+        "registered_trailers": 23968,
+        "sources": [
+          "fz2"
+        ]
+      }
+    },
+    {
+      "token": "carthago",
+      "name": "Carthago",
+      "kind": "truck",
+      "registered_vehicles": 12069,
+      "market_share": 0.000196751797,
+      "market_share_percent": 0.0196751797,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "wohnmobile",
+          "registered_vehicles": 12069,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ],
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein."
+      ]
+    },
+    {
+      "token": "smith-automobile-company",
+      "name": "Smith Automobile Company",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "isdera",
+      "name": "Isdera",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "mercedes-benz-trucks",
+      "name": "Mercedes-Benz Trucks",
+      "kind": "truck",
+      "registered_vehicles": 194679,
+      "market_share": 0.003173704792,
+      "market_share_percent": 0.3173704792,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 194679,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz2",
+            "fz6"
+          ],
+          "kba_label": "DAIMLER (D)",
+          "vehicle_class_estimate": {
+            "lkw": {
+              "group_count": 916130,
+              "estimated_trucks": 24054,
+              "sample": {
+                "van": 74506,
+                "truck": 2009
+              }
+            },
+            "sattelzugmaschinen": {
+              "group_count": 66229,
+              "estimated_trucks": 66229,
+              "sample": {
+                "truck": 2923
+              }
+            },
+            "land_forst_zugmaschinen": {
+              "group_count": 34938,
+              "estimated_trucks": 34938,
+              "sample": {
+                "truck": 8037
+              }
+            },
+            "sonstige_zugmaschinen": {
+              "group_count": 29239,
+              "estimated_trucks": 29239,
+              "sample": {
+                "truck": 13212
+              }
+            },
+            "sonstige_kfz": {
+              "group_count": 116065,
+              "estimated_trucks": 40219,
+              "sample": {
+                "van": 826,
+                "truck": 438
+              }
+            }
+          }
+        }
+      ],
+      "notes": [
+        "Die Baureihenaufteilung ist eine Näherung. Bei den unklaren historischen Daimler-Typen ist die Trennung von Transportern, schweren Lkw und Sonderfahrzeugen weniger genau."
+      ]
+    },
+    {
+      "token": "aiways",
+      "name": "Aiways",
+      "kind": "car",
+      "registered_vehicles": 661,
+      "market_share": 1.0775784e-05,
+      "market_share_percent": 0.0010775784,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 661,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "AIWAYS"
+        }
+      ]
+    },
+    {
+      "token": "iveco",
+      "name": "Iveco",
+      "kind": "truck",
+      "registered_vehicles": 167895,
+      "market_share": 0.002737065456,
+      "market_share_percent": 0.2737065456,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 19085,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "IVECO"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 148810,
+          "method": "manufacturer_proxy",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "IVECO (D)",
+            "IVECO (F/I)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "pontiac",
+      "name": "Pontiac",
+      "kind": "car",
+      "registered_vehicles": 74,
+      "market_share": 1.206366e-06,
+      "market_share_percent": 0.0001206366,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 74,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "PONTIAC"
+        }
+      ]
+    },
+    {
+      "token": "great-wall-motor-gwm",
+      "name": "Great Wall Motor (GWM)",
+      "kind": "car",
+      "registered_vehicles": 1519,
+      "market_share": 2.476311e-05,
+      "market_share_percent": 0.002476311,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 1519,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz17",
+            "fz6"
+          ],
+          "reported_group_count": 7453,
+          "deduction": 5934,
+          "kba_label": "GWM"
+        }
+      ],
+      "notes": [
+        "Gesamtwert GWM laut KBA: 7.453 Pkw. Hier wird der verbleibende Bestand nach Abzug des geschätzten Anteils für den weg.li-Eintrag Ora ausgewiesen."
+      ]
+    },
+    {
+      "token": "daf",
+      "name": "DAF",
+      "kind": "truck",
+      "registered_vehicles": 43683,
+      "market_share": 0.000712130977,
+      "market_share_percent": 0.0712130977,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 103,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "DAF TRUCKS"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 43580,
+          "method": "published",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "DAF TRUCKS (NL)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "wartburg",
+      "name": "Wartburg",
+      "kind": "car",
+      "registered_vehicles": 9162,
+      "market_share": 0.00014936117,
+      "market_share_percent": 0.014936117,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 9137,
+          "method": "manufacturer_proxy",
+          "sources": [
+            "fz2"
+          ],
+          "kba_label": "AUTOMOB-EISENACH-AWE"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 25,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "tata",
+      "name": "Tata",
+      "kind": "car",
+      "registered_vehicles": 2,
+      "market_share": 3.2604e-08,
+      "market_share_percent": 3.2604e-06,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 2,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "bolt",
+      "name": "Bolt",
+      "kind": "scooter",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "operator"
+    },
+    {
+      "token": "kawasaki",
+      "name": "Kawasaki",
+      "kind": "bike",
+      "registered_vehicles": 388741,
+      "market_share": 0.006337351098,
+      "market_share_percent": 0.6337351098,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 381524,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "KAWASAKI (J)"
+          ]
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 7217,
+          "method": "published",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "KAWASAKI MOTORS (J)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "volvo-trucks",
+      "name": "Volvo Trucks",
+      "kind": "truck",
+      "registered_vehicles": 40127,
+      "market_share": 0.000654160193,
+      "market_share_percent": 0.0654160193,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 40127,
+          "method": "manufacturer_proxy",
+          "sources": [
+            "fz2"
+          ],
+          "kba_label": "VOLVO (S), Lastkraftwagen und Sattelzugmaschinen"
+        }
+      ],
+      "notes": [
+        "Der KBA-Herstellerwert für Lastkraftwagen und Sattelzugmaschinen dient als Näherung für die Marke Volvo Trucks."
+      ]
+    },
+    {
+      "token": "microcar",
+      "name": "Microcar",
+      "kind": "car",
+      "registered_vehicles": 1,
+      "market_share": 1.6302e-08,
+      "market_share_percent": 1.6302e-06,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 1,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "knaus",
+      "name": "Knaus",
+      "kind": "truck",
+      "registered_vehicles": 7262,
+      "market_share": 0.000118386905,
+      "market_share_percent": 0.0118386905,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "wohnmobile",
+          "registered_vehicles": 7262,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ],
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein.",
+        "Wohnanhänger zählen weder zum Kfz-Zähler noch zum Nenner."
+      ]
+    },
+    {
+      "token": "emmy",
+      "name": "Emmy",
+      "kind": "scooter",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "operator"
+    },
+    {
+      "token": "dethleffs",
+      "name": "Dethleffs",
+      "kind": "truck",
+      "registered_vehicles": 21220,
+      "market_share": 0.000345933643,
+      "market_share_percent": 0.0345933643,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "wohnmobile",
+          "registered_vehicles": 21220,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ],
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein.",
+        "Wohnanhänger zählen weder zum Kfz-Zähler noch zum Nenner."
+      ],
+      "excluded_trailer_reference": {
+        "kba_label": "DETHLEFFS",
+        "registered_trailers": 59389,
+        "sources": [
+          "fz2"
+        ]
+      }
+    },
+    {
+      "token": "harley-davidson",
+      "name": "Harley Davidson",
+      "kind": "bike",
+      "registered_vehicles": 308145,
+      "market_share": 0.005023455344,
+      "market_share_percent": 0.5023455344,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 308145,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "HARLEY-DAVIDSON (USA)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "john-deere",
+      "name": "John Deere",
+      "kind": "car",
+      "registered_vehicles": 202967,
+      "market_share": 0.0033088178,
+      "market_share_percent": 0.33088178,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 202967,
+          "method": "manufacturer_proxy",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "DEERE (D)",
+            "DEERE (USA)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "dfsk",
+      "name": "DFSK",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "concorde",
+      "name": "Concorde",
+      "kind": "truck",
+      "registered_vehicles": 13,
+      "market_share": 2.11929e-07,
+      "market_share_percent": 2.11929e-05,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "wohnmobile",
+          "registered_vehicles": 13,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ],
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein."
+      ]
+    },
+    {
+      "token": "rapido",
+      "name": "Rapido",
+      "kind": "truck",
+      "registered_vehicles": 176,
+      "market_share": 2.869195e-06,
+      "market_share_percent": 0.0002869195,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "wohnmobile",
+          "registered_vehicles": 176,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ],
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein.",
+        "Wohnanhänger zählen weder zum Kfz-Zähler noch zum Nenner."
+      ],
+      "excluded_trailer_reference": {
+        "kba_label": "RAPIDO-CARAVANES (F)",
+        "registered_trailers": 3152,
+        "sources": [
+          "fz2"
+        ]
+      }
+    },
+    {
+      "token": "tabbert",
+      "name": "Tabbert",
+      "kind": "truck",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable",
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein.",
+        "Wohnanhänger zählen weder zum Kfz-Zähler noch zum Nenner."
+      ]
+    },
+    {
+      "token": "dong-feng",
+      "name": "Dong Feng",
+      "kind": "car",
+      "registered_vehicles": 114,
+      "market_share": 1.858456e-06,
+      "market_share_percent": 0.0001858456,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 114,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ],
+      "notes": [
+        "Die zugeordneten Fahrzeuge sind Dongfeng-Traktoren. Der Bestand der Pkw unter diesem Namen bleibt offen."
+      ]
+    },
+    {
+      "token": "daimler-truck",
+      "name": "Daimler Truck",
+      "kind": "truck",
+      "same_as_token": "mercedes-benz-trucks",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "alias",
+      "manufacturer_reference": {
+        "kba_label": "DAIMLER TRUCK",
+        "registered_vehicles_typed": 53827,
+        "sources": [
+          "fz6"
+        ]
+      }
+    },
+    {
+      "token": "xgo",
+      "name": "XGO",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable",
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein."
+      ]
+    },
+    {
+      "token": "togg",
+      "name": "Togg",
+      "kind": "car",
+      "registered_vehicles": 148,
+      "market_share": 2.412732e-06,
+      "market_share_percent": 0.0002412732,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 148,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "TOGG"
+        }
+      ]
+    },
+    {
+      "token": "pilote",
+      "name": "Pilote",
+      "kind": "truck",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable",
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein."
+      ]
+    },
+    {
+      "token": "microlino",
+      "name": "Microlino",
+      "kind": "car",
+      "registered_vehicles": 904,
+      "market_share": 1.473723e-05,
+      "market_share_percent": 0.001473723,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 904,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "range-rover",
+      "name": "Range Rover",
+      "kind": "car",
+      "registered_vehicles": 71847,
+      "market_share": 0.00117126741,
+      "market_share_percent": 0.117126741,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 71847,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz17",
+            "fz6",
+            "sv"
+          ],
+          "estimate_basis": {
+            "reference_group_count": 128210,
+            "matched_sample_count": 64184,
+            "sample_group_count": 114536,
+            "group": "LAND ROVER einschließlich Range Rover, Evoque und Velar"
+          }
+        }
+      ]
+    },
+    {
+      "token": "acura",
+      "name": "Acura",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "leapmotor",
+      "name": "Leapmotor",
+      "kind": "car",
+      "registered_vehicles": 7450,
+      "market_share": 0.000121451727,
+      "market_share_percent": 0.0121451727,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 7450,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "LEAPMOTOR"
+        }
+      ]
+    },
+    {
+      "token": "artega",
+      "name": "Artega",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "baic",
+      "name": "BAIC",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "daimler-buses",
+      "name": "DAIMLER BUSES",
+      "kind": "truck",
+      "related_tokens": [
+        "mercedes-benz",
+        "setra"
+      ],
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "corporate_group",
+      "manufacturer_reference": {
+        "kba_label": "DAIMLER BUSES",
+        "registered_vehicles": 6970,
+        "sources": [
+          "fz2"
+        ]
+      }
+    },
+    {
+      "token": "vinfast",
+      "name": "VinFast",
+      "kind": "car",
+      "registered_vehicles": 445,
+      "market_share": 7.254499e-06,
+      "market_share_percent": 0.0007254499,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 445,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "VINFAST"
+        }
+      ]
+    },
+    {
+      "token": "zeekr",
+      "name": "Zeekr",
+      "kind": "car",
+      "registered_vehicles": 23,
+      "market_share": 3.74952e-07,
+      "market_share_percent": 3.74952e-05,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 23,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "ZEEKR"
+        }
+      ]
+    },
+    {
+      "token": "fuso",
+      "name": "Fuso",
+      "kind": "truck",
+      "registered_vehicles": 6505,
+      "market_share": 0.000106046105,
+      "market_share_percent": 0.0106046105,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 6505,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "aprilia",
+      "name": "Aprilia",
+      "kind": "bike",
+      "registered_vehicles": 91306,
+      "market_share": 0.001488492799,
+      "market_share_percent": 0.1488492799,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 60950,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz17",
+            "fz6"
+          ],
+          "estimate_basis": {
+            "reference_group_count": 529748,
+            "matched_sample_count": 47903,
+            "sample_group_count": 416351,
+            "group": "PIAGGIO nach modellbezogener Zuordnung der Aprilia-Typen"
+          }
+        },
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 30356,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "APRILIA (I)"
+        }
+      ]
+    },
+    {
+      "token": "triumph",
+      "name": "Triumph",
+      "kind": "car",
+      "registered_vehicles": 116148,
+      "market_share": 0.001893473174,
+      "market_share_percent": 0.1893473174,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 3619,
+          "method": "manufacturer_proxy",
+          "sources": [
+            "fz2"
+          ],
+          "kba_label": "TRIUMPH (UK)"
+        },
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 112529,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "TRIUMPH (UK)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "chery",
+      "name": "Chery",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "next-e-go-mobile",
+      "name": "Next.e.GO Mobile",
+      "kind": "car",
+      "registered_vehicles": 828,
+      "market_share": 1.3498259e-05,
+      "market_share_percent": 0.0013498259,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 828,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "scania",
+      "name": "Scania",
+      "kind": "truck",
+      "registered_vehicles": 55490,
+      "market_share": 0.000904611586,
+      "market_share_percent": 0.0904611586,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 55490,
+          "method": "published",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "SCANIA (S)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "vespa",
+      "name": "Vespa",
+      "kind": "bike",
+      "registered_vehicles": 276692,
+      "market_share": 0.004510700826,
+      "market_share_percent": 0.4510700826,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 271355,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz17",
+            "fz6"
+          ],
+          "estimate_basis": {
+            "reference_group_count": 529748,
+            "matched_sample_count": 213269,
+            "sample_group_count": 416351,
+            "group": "PIAGGIO nach modellbezogener Zuordnung der Vespa-Typen"
+          }
+        },
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 5337,
+          "method": "manufacturer_proxy",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "VESPA-RSM",
+            "MOTO VESPA (E)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "morelo",
+      "name": "Morelo",
+      "kind": "truck",
+      "registered_vehicles": 6,
+      "market_share": 9.7813e-08,
+      "market_share_percent": 9.7813e-06,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "wohnmobile",
+          "registered_vehicles": 6,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ],
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein."
+      ]
+    },
+    {
+      "token": "alfa-romeo",
+      "name": "Alfa Romeo",
+      "kind": "car",
+      "registered_vehicles": 98670,
+      "market_share": 0.001608542533,
+      "market_share_percent": 0.1608542533,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 98670,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "ALFA ROMEO"
+        }
+      ]
+    },
+    {
+      "token": "byd",
+      "name": "BYD",
+      "kind": "car",
+      "registered_vehicles": 18643,
+      "market_share": 0.000303922757,
+      "market_share_percent": 0.0303922757,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 18536,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "BYD"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 107,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "fisker",
+      "name": "Fisker",
+      "kind": "car",
+      "registered_vehicles": 548,
+      "market_share": 8.93363e-06,
+      "market_share_percent": 0.000893363,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 467,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "FISKER"
+        },
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 81,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ],
+      "notes": [
+        "Ergänzt um typisierte Fisker Karma des früheren Unternehmens, soweit sie über den separaten Herstellerschlüssel 1588 identifiziert werden."
+      ]
+    },
+    {
+      "token": "hobby",
+      "name": "Hobby",
+      "kind": "truck",
+      "registered_vehicles": 20054,
+      "market_share": 0.000326925225,
+      "market_share_percent": 0.0326925225,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "wohnmobile",
+          "registered_vehicles": 20054,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ],
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein.",
+        "Wohnanhänger zählen weder zum Kfz-Zähler noch zum Nenner."
+      ],
+      "excluded_trailer_reference": {
+        "kba_label": "HOBBY-WOHNWAGENWERK",
+        "registered_trailers": 139388,
+        "sources": [
+          "fz2"
+        ]
+      }
+    },
+    {
+      "token": "man",
+      "name": "MAN",
+      "kind": "truck",
+      "registered_vehicles": 330816,
+      "market_share": 0.005393043545,
+      "market_share_percent": 0.5393043545,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 10070,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "MAN"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 320746,
+          "method": "published",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "MAN NUTZFAHRZEUGE (A)",
+            "MAN TRUCK & BUS"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "beyerland",
+      "name": "Beyerland",
+      "kind": "van",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable",
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein.",
+        "Wohnanhänger zählen weder zum Kfz-Zähler noch zum Nenner."
+      ]
+    },
+    {
+      "token": "lime",
+      "name": "Lime",
+      "kind": "scooter",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "operator"
+    },
+    {
+      "token": "ahorn",
+      "name": "Ahorn",
+      "kind": "truck",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable",
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein."
+      ]
+    },
+    {
+      "token": "hymer",
+      "name": "Hymer",
+      "kind": "truck",
+      "registered_vehicles": 40751,
+      "market_share": 0.000664332794,
+      "market_share_percent": 0.0664332794,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "wohnmobile",
+          "registered_vehicles": 40751,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ],
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein.",
+        "Wohnanhänger zählen weder zum Kfz-Zähler noch zum Nenner."
+      ]
+    },
+    {
+      "token": "myradl",
+      "name": "MyRadl",
+      "kind": "scooter",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "operator"
+    },
+    {
+      "token": "skywell",
+      "name": "SKYWELL",
+      "kind": "car",
+      "registered_vehicles": 75,
+      "market_share": 1.222668e-06,
+      "market_share_percent": 0.0001222668,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 75,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "voi",
+      "name": "Voi",
+      "kind": "scooter",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "operator"
+    },
+    {
+      "token": "goupil",
+      "name": "Goupil",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "dott",
+      "name": "Dott",
+      "kind": "scooter",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "operator"
+    },
+    {
+      "token": "bird",
+      "name": "Bird",
+      "kind": "scooter",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "operator"
+    },
+    {
+      "token": "carado",
+      "name": "Carado",
+      "kind": "van",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable",
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein."
+      ],
+      "shared_type_reference": {
+        "labels": [
+          "Carado",
+          "Sunlight"
+        ],
+        "registered_vehicles": 2901,
+        "sources": [
+          "fz6"
+        ]
+      }
+    },
+    {
+      "token": "affinity",
+      "name": "Affinity",
+      "kind": "van",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable",
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein."
+      ]
+    },
+    {
+      "token": "weinsberg",
+      "name": "Weinsberg",
+      "kind": "van",
+      "registered_vehicles": 635,
+      "market_share": 1.0351926e-05,
+      "market_share_percent": 0.0010351926,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "wohnmobile",
+          "registered_vehicles": 635,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ],
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein."
+      ]
+    },
+    {
+      "token": "gunther-dethleffs",
+      "name": "Günther Dethleffs",
+      "kind": "van",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable",
+      "notes": [
+        "Für diesen eigenen weg.li-Eintrag ließ sich keine eigenständige KBA-Fabrikmarke sicher zuordnen."
+      ]
+    },
+    {
+      "token": "fendt",
+      "name": "Fendt",
+      "kind": "van",
+      "registered_vehicles": 351634,
+      "market_share": 0.005732423685,
+      "market_share_percent": 0.5732423685,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 351634,
+          "method": "manufacturer_proxy",
+          "sources": [
+            "fz2",
+            "fz2_2025"
+          ],
+          "kba_label": "AGCO (D), ehemals FENDT,XAVER",
+          "previous_group_count": 349125
+        }
+      ],
+      "notes": [
+        "Die Zahl erfasst die der deutschen AGCO-Herstellergruppe zugerechneten Zugmaschinen und übrigen Nutzfahrzeuge. Fendt-Wohnwagen sind Anhänger."
+      ],
+      "excluded_trailer_reference": {
+        "kba_label": "FENDT CARAVAN",
+        "registered_trailers": 94590,
+        "sources": [
+          "fz2"
+        ]
+      }
+    },
+    {
+      "token": "wilk",
+      "name": "Wilk",
+      "kind": "van",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable",
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein.",
+        "Wohnanhänger zählen weder zum Kfz-Zähler noch zum Nenner."
+      ]
+    },
+    {
+      "token": "skoda",
+      "name": "Skoda",
+      "kind": "car",
+      "registered_vehicles": 2881377,
+      "market_share": 0.046972914341,
+      "market_share_percent": 4.6972914341,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 2874753,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "SKODA"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 6624,
+          "method": "previous_share_projection",
+          "sources": [
+            "fz2_2025",
+            "fz6",
+            "bestand"
+          ],
+          "historical_count": 6598,
+          "historical_date": "2025-01-01",
+          "historical_national_total": 61097943,
+          "typed_current_minimum": 5196,
+          "kba_label": "SKODA (CZ)"
+        }
+      ]
+    },
+    {
+      "token": "rivian",
+      "name": "Rivian",
+      "kind": "car",
+      "registered_vehicles": 714,
+      "market_share": 1.1639803e-05,
+      "market_share_percent": 0.0011639803,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 714,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ],
+      "notes": [
+        "Der zuordenbare Bestand besteht aus dem typisierten Elektrolieferwagen EDV. Individuell zugelassene Importe können fehlen."
+      ]
+    },
+    {
+      "token": "ryde",
+      "name": "Ryde",
+      "kind": "scooter",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "operator"
+    },
+    {
+      "token": "possl",
+      "name": "Pössl",
+      "kind": "van",
+      "registered_vehicles": 16582,
+      "market_share": 0.00027032383,
+      "market_share_percent": 0.027032383,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "wohnmobile",
+          "registered_vehicles": 16582,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ],
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein."
+      ]
+    },
+    {
+      "token": "jac-motors",
+      "name": "JAC Motors",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "jac-motors-trucks",
+      "name": "JAC Motors Trucks",
+      "kind": "truck",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "kymco",
+      "name": "Kymco",
+      "kind": "moped",
+      "registered_vehicles": 93790,
+      "market_share": 0.001528987576,
+      "market_share_percent": 0.1528987576,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 75065,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "KYMCO (RC)"
+          ]
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 18725,
+          "method": "published",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "KWANG YANG (RC)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "simson",
+      "name": "Simson",
+      "kind": "bike",
+      "registered_vehicles": 25974,
+      "market_share": 0.000423434517,
+      "market_share_percent": 0.0423434517,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 25974,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "SIMSON"
+          ]
+        }
+      ],
+      "notes": [
+        "Die Zahl bezieht sich auf den amtlichen zugelassenen Kraftradbestand. Mopeds mit reinem Versicherungskennzeichen sind hier nicht als Bestand der Marke erfasst."
+      ]
+    },
+    {
+      "token": "nextbike",
+      "name": "Nextbike",
+      "kind": "other",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "operator"
+    },
+    {
+      "token": "call-a-bike",
+      "name": "Call-a-Bike",
+      "kind": "other",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "operator"
+    },
+    {
+      "token": "niu",
+      "name": "NIU",
+      "kind": "bike",
+      "registered_vehicles": 6318,
+      "market_share": 0.000102997585,
+      "market_share_percent": 0.0102997585,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 6318,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "NIU (RC)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "challenger",
+      "name": "Challenger",
+      "kind": "van",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable",
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein."
+      ],
+      "shared_type_reference": {
+        "labels": [
+          "Challenger",
+          "Chausson"
+        ],
+        "registered_vehicles": 586,
+        "sources": [
+          "fz6"
+        ]
+      }
+    },
+    {
+      "token": "movi",
+      "name": "Movi",
+      "kind": "scooter",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "operator"
+    },
+    {
+      "token": "humbauer",
+      "name": "HUMBAUER",
+      "kind": "trailer",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "out_of_scope",
+      "notes": [
+        "Der weg.li-Eintrag entspricht Humbaur. Der KBA-Treffer hier betrifft ausschließlich die separat ausgewiesenen Anhänger."
+      ],
+      "excluded_trailer_reference": {
+        "kba_label": "HUMBAUR",
+        "registered_trailers": 763329,
+        "sources": [
+          "fz2"
+        ]
+      }
+    },
+    {
+      "token": "ridemovi",
+      "name": "RideMovi",
+      "kind": "scooter",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "operator"
+    },
+    {
+      "token": "streetscooter",
+      "name": "Streetscooter",
+      "kind": "car",
+      "registered_vehicles": 19177,
+      "market_share": 0.000312628156,
+      "market_share_percent": 0.0312628156,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 19177,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz2",
+            "fz6",
+            "fz2_2025"
+          ],
+          "estimate_basis": {
+            "reference_group_count": 22650,
+            "matched_sample_count": 10730,
+            "sample_group_count": 12673,
+            "group": "B-ON/StreetScooter",
+            "historical_count": 19494
+          }
+        }
+      ]
+    },
+    {
+      "token": "venturi",
+      "name": "Venturi",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "bmw",
+      "name": "BMW",
+      "kind": "car",
+      "registered_vehicles": 4138514,
+      "market_share": 0.067467069954,
+      "market_share_percent": 6.7467069954,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 3485375,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "BMW"
+        },
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 653108,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "BMW"
+          ]
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 31,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "chevrolet",
+      "name": "Chevrolet",
+      "kind": "car",
+      "registered_vehicles": 93140,
+      "market_share": 0.001518391117,
+      "market_share_percent": 0.1518391117,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 93140,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "honda",
+      "name": "Honda",
+      "kind": "car",
+      "registered_vehicles": 1078575,
+      "market_share": 0.017583194107,
+      "market_share_percent": 1.7583194107,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 338520,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "HONDA"
+        },
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 740055,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "HONDA",
+            "MONTESA HONDA"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "kia",
+      "name": "Kia",
+      "kind": "car",
+      "registered_vehicles": 898513,
+      "market_share": 0.014647779233,
+      "market_share_percent": 1.4647779233,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 898467,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "KIA"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 46,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "mazda",
+      "name": "Mazda",
+      "kind": "car",
+      "registered_vehicles": 832384,
+      "market_share": 0.013569728061,
+      "market_share_percent": 1.3569728061,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 832166,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "MAZDA"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 218,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "mini",
+      "name": "Mini",
+      "kind": "car",
+      "registered_vehicles": 587315,
+      "market_share": 0.009574553134,
+      "market_share_percent": 0.9574553134,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 587315,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "MINI"
+        }
+      ]
+    },
+    {
+      "token": "mitsubishi",
+      "name": "Mitsubishi",
+      "kind": "car",
+      "registered_vehicles": 558917,
+      "market_share": 0.009111601975,
+      "market_share_percent": 0.9111601975,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 523352,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "MITSUBISHI"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 35565,
+          "method": "manufacturer_proxy",
+          "sources": [
+            "fz2",
+            "fz6"
+          ],
+          "kba_label": "MITSUBISHI (J/THA), abzüglich erkennbarer Fuso-Typen"
+        }
+      ]
+    },
+    {
+      "token": "nissan",
+      "name": "Nissan",
+      "kind": "car",
+      "registered_vehicles": 835093,
+      "market_share": 0.013613890843,
+      "market_share_percent": 1.3613890843,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 766536,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "NISSAN"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 68557,
+          "method": "manufacturer_proxy",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "NISSAN (CH)",
+            "NISSAN (E)",
+            "NISSAN AUTOMOTIVE (F)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "opel",
+      "name": "Opel",
+      "kind": "car",
+      "registered_vehicles": 3996539,
+      "market_share": 0.065152558693,
+      "market_share_percent": 6.5152558693,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 3809136,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "OPEL"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 187403,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz6",
+            "sv"
+          ],
+          "typed_single_brand": 123182,
+          "typed_shared_estimate": 64221
+        }
+      ],
+      "notes": [
+        "Bei Nutzfahrzeugen mit gemeinsamem Typenschlüssel wurden die in den Typdaten genannten Marken proportional zu den eindeutig zugeordneten Nutzfahrzeugen gewichtet. Nicht typisierte Nutzfahrzeuge bleiben dabei offen."
+      ]
+    },
+    {
+      "token": "smart",
+      "name": "Smart",
+      "kind": "car",
+      "registered_vehicles": 473334,
+      "market_share": 0.007716406925,
+      "market_share_percent": 0.7716406925,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 473334,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "SMART"
+        }
+      ]
+    },
+    {
+      "token": "subaru",
+      "name": "Subaru",
+      "kind": "car",
+      "registered_vehicles": 110018,
+      "market_share": 0.001793540411,
+      "market_share_percent": 0.1793540411,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 110018,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "SUBARU"
+        }
+      ]
+    },
+    {
+      "token": "suzuki",
+      "name": "Suzuki",
+      "kind": "car",
+      "registered_vehicles": 981310,
+      "market_share": 0.015997556228,
+      "market_share_percent": 1.5997556228,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 519877,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "SUZUKI"
+        },
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 445821,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "SUZUKI",
+            "SUZUKI (IND)",
+            "SUZUKI (J)",
+            "SUZUKI (J/RI/THA)"
+          ]
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 15612,
+          "method": "published",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "SUZUKI (J)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "toyota",
+      "name": "Toyota",
+      "kind": "car",
+      "registered_vehicles": 1361242,
+      "market_share": 0.022191300848,
+      "market_share_percent": 2.2191300848,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 1314239,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "TOYOTA"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 47003,
+          "method": "manufacturer_proxy",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "TOYOTA EUROPE (B)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "volvo",
+      "name": "Volvo",
+      "kind": "car",
+      "registered_vehicles": 570679,
+      "market_share": 0.009303348983,
+      "market_share_percent": 0.9303348983,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 570679,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "VOLVO"
+        }
+      ]
+    },
+    {
+      "token": "wiesmann",
+      "name": "Wiesmann",
+      "kind": "car",
+      "registered_vehicles": 864,
+      "market_share": 1.408514e-05,
+      "market_share_percent": 0.001408514,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 864,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "WIESMANN"
+        }
+      ]
+    },
+    {
+      "token": "lincoln",
+      "name": "Lincoln",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "cfmoto",
+      "name": "CFMOTO",
+      "kind": "car",
+      "registered_vehicles": 57225,
+      "market_share": 0.000932895981,
+      "market_share_percent": 0.0932895981,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 7381,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "ZHEJIANG CFMOTO (RC)"
+          ]
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 49844,
+          "method": "published",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "ZHEJIANG CFMOTO (RC)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "aixam",
+      "name": "Aixam",
+      "kind": "car",
+      "registered_vehicles": 83,
+      "market_share": 1.353086e-06,
+      "market_share_percent": 0.0001353086,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 83,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "mclaren",
+      "name": "McLaren",
+      "kind": "car",
+      "registered_vehicles": 89,
+      "market_share": 1.4509e-06,
+      "market_share_percent": 0.00014509,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 89,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "abarth",
+      "name": "Abarth",
+      "kind": "car",
+      "registered_vehicles": 27374,
+      "market_share": 0.00044625766,
+      "market_share_percent": 0.044625766,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 27374,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "buick",
+      "name": "Buick",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "brixton",
+      "name": "Brixton",
+      "kind": "car",
+      "registered_vehicles": 13827,
+      "market_share": 0.000225411144,
+      "market_share_percent": 0.0225411144,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 13827,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "spyker",
+      "name": "Spyker",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "saleen",
+      "name": "Saleen",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "qoros",
+      "name": "Qoros",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "pagani",
+      "name": "Pagani",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "maybach",
+      "name": "Maybach",
+      "kind": "car",
+      "registered_vehicles": 2082,
+      "market_share": 3.3941274e-05,
+      "market_share_percent": 0.0033941274,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 2082,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "cupra",
+      "name": "Cupra",
+      "kind": "car",
+      "registered_vehicles": 323577,
+      "market_share": 0.005275031592,
+      "market_share_percent": 0.5275031592,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 323577,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz17",
+            "fz6",
+            "sv"
+          ],
+          "estimate_basis": {
+            "reference_group_count": 1711609,
+            "matched_sample_count": 307831,
+            "sample_group_count": 1628317,
+            "group": "SEAT einschließlich CUPRA"
+          }
+        }
+      ]
+    },
+    {
+      "token": "brabus",
+      "name": "Brabus",
+      "kind": "car",
+      "registered_vehicles": 130,
+      "market_share": 2.119292e-06,
+      "market_share_percent": 0.0002119292,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 130,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "corvette",
+      "name": "Corvette",
+      "kind": "car",
+      "registered_vehicles": 5383,
+      "market_share": 8.7754986e-05,
+      "market_share_percent": 0.0087754986,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 5383,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "alpine",
+      "name": "Alpine",
+      "kind": "car",
+      "registered_vehicles": 3176,
+      "market_share": 5.1775931e-05,
+      "market_share_percent": 0.0051775931,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 3176,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "ALPINE"
+        }
+      ]
+    },
+    {
+      "token": "bentley",
+      "name": "Bentley",
+      "kind": "car",
+      "registered_vehicles": 6252,
+      "market_share": 0.000101921637,
+      "market_share_percent": 0.0101921637,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 6252,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "BENTLEY"
+        }
+      ]
+    },
+    {
+      "token": "cadillac",
+      "name": "Cadillac",
+      "kind": "car",
+      "registered_vehicles": 4292,
+      "market_share": 6.9969236e-05,
+      "market_share_percent": 0.0069969236,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 4292,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "CADILLAC"
+        }
+      ]
+    },
+    {
+      "token": "dacia",
+      "name": "Dacia",
+      "kind": "car",
+      "registered_vehicles": 873596,
+      "market_share": 0.01424157619,
+      "market_share_percent": 1.424157619,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 850846,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "DACIA"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 22750,
+          "method": "published",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "DACIA (RO)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "daihatsu",
+      "name": "Daihatsu",
+      "kind": "car",
+      "registered_vehicles": 43388,
+      "market_share": 0.000707321814,
+      "market_share_percent": 0.0707321814,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 43388,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "DAIHATSU"
+        }
+      ]
+    },
+    {
+      "token": "ferrari",
+      "name": "Ferrari",
+      "kind": "car",
+      "registered_vehicles": 15605,
+      "market_share": 0.000254396536,
+      "market_share_percent": 0.0254396536,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 15605,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "FERRARI"
+        }
+      ]
+    },
+    {
+      "token": "hummer",
+      "name": "Hummer",
+      "kind": "car",
+      "registered_vehicles": 2000,
+      "market_share": 3.260449e-05,
+      "market_share_percent": 0.003260449,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 2000,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "HUMMER"
+        }
+      ]
+    },
+    {
+      "token": "isuzu",
+      "name": "Isuzu",
+      "kind": "car",
+      "registered_vehicles": 14378,
+      "market_share": 0.000234393681,
+      "market_share_percent": 0.0234393681,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 146,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "ISUZU"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 14232,
+          "method": "published",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "ISUZU (J)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "jaguar",
+      "name": "Jaguar",
+      "kind": "car",
+      "registered_vehicles": 75862,
+      "market_share": 0.001236720925,
+      "market_share_percent": 0.1236720925,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 75862,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "JAGUAR"
+        }
+      ]
+    },
+    {
+      "token": "jeep",
+      "name": "Jeep",
+      "kind": "car",
+      "registered_vehicles": 165170,
+      "market_share": 0.002692641838,
+      "market_share_percent": 0.2692641838,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 164375,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "JEEP"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 795,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6",
+            "sv"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "lada",
+      "name": "Lada",
+      "kind": "car",
+      "registered_vehicles": 29113,
+      "market_share": 0.000474607264,
+      "market_share_percent": 0.0474607264,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 29113,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "LADA"
+        }
+      ]
+    },
+    {
+      "token": "lancia",
+      "name": "Lancia",
+      "kind": "car",
+      "registered_vehicles": 16430,
+      "market_share": 0.000267845888,
+      "market_share_percent": 0.0267845888,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 16430,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "LANCIA"
+        }
+      ]
+    },
+    {
+      "token": "land-rover",
+      "name": "Land Rover",
+      "kind": "car",
+      "registered_vehicles": 68247,
+      "market_share": 0.001112579328,
+      "market_share_percent": 0.1112579328,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 56363,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz17",
+            "fz6",
+            "sv"
+          ],
+          "reported_group_count": 128210,
+          "deduction": 71847,
+          "kba_label": "LAND ROVER"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 11884,
+          "method": "manufacturer_proxy",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "JAGUAR LAND ROVER (UK)"
+          ]
+        }
+      ],
+      "notes": [
+        "Evoque und Velar werden zusammen mit Range Rover unter dem eigenen weg.li-Token geführt.",
+        "Bei den Nutzfahrzeugen steht der Hersteller Jaguar Land Rover als Näherung für Land Rover. Die ausgewiesenen Modelle sind Defender-Varianten."
+      ]
+    },
+    {
+      "token": "lexus",
+      "name": "Lexus",
+      "kind": "car",
+      "registered_vehicles": 35932,
+      "market_share": 0.000585772274,
+      "market_share_percent": 0.0585772274,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 35932,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "LEXUS"
+        }
+      ]
+    },
+    {
+      "token": "lotus",
+      "name": "Lotus",
+      "kind": "car",
+      "registered_vehicles": 5154,
+      "market_share": 8.4021772e-05,
+      "market_share_percent": 0.0084021772,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 5154,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "LOTUS"
+        }
+      ]
+    },
+    {
+      "token": "lynk-co",
+      "name": "Lynk & Co",
+      "kind": "car",
+      "registered_vehicles": 3316,
+      "market_share": 5.4058245e-05,
+      "market_share_percent": 0.0054058245,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 3316,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "LYNK & CO"
+        }
+      ]
+    },
+    {
+      "token": "maserati",
+      "name": "Maserati",
+      "kind": "car",
+      "registered_vehicles": 10475,
+      "market_share": 0.000170766018,
+      "market_share_percent": 0.0170766018,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 10475,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "MASERATI"
+        }
+      ]
+    },
+    {
+      "token": "maxus",
+      "name": "Maxus",
+      "kind": "car",
+      "registered_vehicles": 7296,
+      "market_share": 0.000118941181,
+      "market_share_percent": 0.0118941181,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 204,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "MAXUS"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 7092,
+          "method": "published",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "SAIC MAXUS (RC)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "morgan",
+      "name": "Morgan",
+      "kind": "car",
+      "registered_vehicles": 3606,
+      "market_share": 5.8785896e-05,
+      "market_share_percent": 0.0058785896,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 3606,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "MORGAN"
+        }
+      ]
+    },
+    {
+      "token": "nio",
+      "name": "Nio",
+      "kind": "car",
+      "registered_vehicles": 1820,
+      "market_share": 2.9670086e-05,
+      "market_share_percent": 0.0029670086,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 1820,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "NIO"
+        }
+      ]
+    },
+    {
+      "token": "polestar",
+      "name": "Polestar",
+      "kind": "car",
+      "registered_vehicles": 14591,
+      "market_share": 0.00023786606,
+      "market_share_percent": 0.023786606,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 14591,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "POLESTAR"
+        }
+      ]
+    },
+    {
+      "token": "rolls-royce",
+      "name": "Rolls Royce",
+      "kind": "car",
+      "registered_vehicles": 3305,
+      "market_share": 5.387892e-05,
+      "market_share_percent": 0.005387892,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 3305,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "ROLLS ROYCE"
+        }
+      ]
+    },
+    {
+      "token": "saab",
+      "name": "Saab",
+      "kind": "car",
+      "registered_vehicles": 32248,
+      "market_share": 0.000525714803,
+      "market_share_percent": 0.0525714803,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 32248,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "SAAB"
+        }
+      ]
+    },
+    {
+      "token": "ssangyong",
+      "name": "SsangYong",
+      "kind": "car",
+      "registered_vehicles": 26075,
+      "market_share": 0.000425081043,
+      "market_share_percent": 0.0425081043,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 26075,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "KGM"
+        }
+      ],
+      "notes": [
+        "Das KBA führt die zum April 2025 umbenannte Marke unter KGM."
+      ]
+    },
+    {
+      "token": "mg",
+      "name": "MG",
+      "kind": "car",
+      "registered_vehicles": 73708,
+      "market_share": 0.001201605889,
+      "market_share_percent": 0.1201605889,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 73708,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "MG ROEWE"
+        }
+      ],
+      "notes": [
+        "Die amtliche Markenreihe MG ROEWE steht für die von SAIC geführte Marke. MG Rover ist eine andere Sammelposition und wurde hier ausgelassen."
+      ]
+    },
+    {
+      "token": "trabant",
+      "name": "Trabant",
+      "kind": "car",
+      "registered_vehicles": 41862,
+      "market_share": 0.000682444588,
+      "market_share_percent": 0.0682444588,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 41862,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "SACHSENRING"
+        }
+      ]
+    },
+    {
+      "token": "ds-automobiles",
+      "name": "DS Automobiles",
+      "kind": "car",
+      "registered_vehicles": 32873,
+      "market_share": 0.000535903706,
+      "market_share_percent": 0.0535903706,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 32873,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "DS"
+        }
+      ]
+    },
+    {
+      "token": "citroen",
+      "name": "Citroën",
+      "kind": "car",
+      "registered_vehicles": 803758,
+      "market_share": 0.01310305999,
+      "market_share_percent": 1.310305999,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 710138,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "CITROEN"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 93620,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz6",
+            "sv"
+          ],
+          "typed_single_brand": 79868,
+          "typed_shared_estimate": 13752
+        }
+      ],
+      "notes": [
+        "Bei Nutzfahrzeugen mit gemeinsamem Typenschlüssel wurden die in den Typdaten genannten Marken proportional zu den eindeutig zugeordneten Nutzfahrzeugen gewichtet. Nicht typisierte Nutzfahrzeuge bleiben dabei offen."
+      ]
+    },
+    {
+      "token": "peugeot",
+      "name": "Peugeot",
+      "kind": "car",
+      "registered_vehicles": 1052481,
+      "market_share": 0.017157803321,
+      "market_share_percent": 1.7157803321,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 949985,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "PEUGEOT"
+        },
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 34761,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "PEUGEOT (F)"
+          ]
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 67735,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz6",
+            "sv"
+          ],
+          "typed_single_brand": 39996,
+          "typed_shared_estimate": 27739
+        }
+      ],
+      "notes": [
+        "Bei Nutzfahrzeugen mit gemeinsamem Typenschlüssel wurden die in den Typdaten genannten Marken proportional zu den eindeutig zugeordneten Nutzfahrzeugen gewichtet. Nicht typisierte Nutzfahrzeuge bleiben dabei offen."
+      ]
+    },
+    {
+      "token": "renault",
+      "name": "Renault",
+      "kind": "car",
+      "registered_vehicles": 1895196,
+      "market_share": 0.030895949877,
+      "market_share_percent": 3.0895949877,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 1587622,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "RENAULT"
+        },
+        {
+          "vehicle_scope": "kraftraeder",
+          "registered_vehicles": 5270,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_labels": [
+            "RENAULT (F)"
+          ]
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 302304,
+          "method": "manufacturer_proxy",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "RENAULT (F)",
+            "RENAULT TRUCKS (F)"
+          ]
+        }
+      ],
+      "notes": [
+        "Der Renault-Eintrag enthält Renault Trucks. Beide sind über die öffentlich ausgewiesenen Herstellerzeilen zugeordnet."
+      ]
+    },
+    {
+      "token": "seat",
+      "name": "Seat",
+      "kind": "car",
+      "registered_vehicles": 1388032,
+      "market_share": 0.022628037997,
+      "market_share_percent": 2.2628037997,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 1388032,
+          "method": "proportional_estimate",
+          "sources": [
+            "fz17",
+            "fz6",
+            "sv"
+          ],
+          "reported_group_count": 1711609,
+          "deduction": 323577,
+          "kba_label": "SEAT"
+        }
+      ],
+      "notes": [
+        "Der KBA-Pkw-Wert für SEAT umfasst Cupra. Der geschätzte Cupra-Bestand wurde abgezogen."
+      ]
+    },
+    {
+      "token": "genesis",
+      "name": "Genesis",
+      "kind": "car",
+      "registered_vehicles": 3818,
+      "market_share": 6.2241972e-05,
+      "market_share_percent": 0.0062241972,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 3818,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "infiniti",
+      "name": "Infiniti",
+      "kind": "car",
+      "registered_vehicles": 4169,
+      "market_share": 6.796406e-05,
+      "market_share_percent": 0.006796406,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 4169,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "INFINITI"
+        }
+      ]
+    },
+    {
+      "token": "porsche",
+      "name": "Porsche",
+      "kind": "car",
+      "registered_vehicles": 410445,
+      "market_share": 0.006691175027,
+      "market_share_percent": 0.6691175027,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 410445,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "PORSCHE"
+        }
+      ]
+    },
+    {
+      "token": "aston-martin",
+      "name": "Aston Martin",
+      "kind": "car",
+      "registered_vehicles": 5882,
+      "market_share": 9.5889806e-05,
+      "market_share_percent": 0.0095889806,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 5882,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "ASTON MARTIN"
+        }
+      ]
+    },
+    {
+      "token": "dodge",
+      "name": "Dodge",
+      "kind": "car",
+      "registered_vehicles": 5539,
+      "market_share": 9.0298136e-05,
+      "market_share_percent": 0.0090298136,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 5539,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "DODGE"
+        }
+      ]
+    },
+    {
+      "token": "ford",
+      "name": "Ford",
+      "kind": "car",
+      "registered_vehicles": 3809837,
+      "market_share": 0.062108896911,
+      "market_share_percent": 6.2108896911,
+      "status": "estimate",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 3245223,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "FORD"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 564614,
+          "method": "manufacturer_proxy",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "FORD (AUS)",
+            "FORD (D)",
+            "FORD (USA)"
+          ]
+        }
+      ],
+      "notes": [
+        "Schließt Ford-Transporter, -Pick-ups und -Zugmaschinen ein, soweit sie in den ausgewiesenen Herstellergruppen stehen."
+      ]
+    },
+    {
+      "token": "hyundai",
+      "name": "Hyundai",
+      "kind": "car",
+      "registered_vehicles": 1582922,
+      "market_share": 0.025805182562,
+      "market_share_percent": 2.5805182562,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 1576506,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "HYUNDAI"
+        },
+        {
+          "vehicle_scope": "nutzfahrzeuge",
+          "registered_vehicles": 6416,
+          "method": "published",
+          "sources": [
+            "fz2"
+          ],
+          "kba_labels": [
+            "HYUNDAI MOTOR (ROK)"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "lamborghini",
+      "name": "Lamborghini",
+      "kind": "car",
+      "registered_vehicles": 5041,
+      "market_share": 8.2179618e-05,
+      "market_share_percent": 0.0082179618,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 5041,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "LAMBORGHINI"
+        }
+      ]
+    },
+    {
+      "token": "tesla",
+      "name": "Tesla",
+      "kind": "car",
+      "registered_vehicles": 200976,
+      "market_share": 0.003276360029,
+      "market_share_percent": 0.3276360029,
+      "status": "published_classes",
+      "components": [
+        {
+          "vehicle_scope": "pkw",
+          "registered_vehicles": 200976,
+          "method": "published",
+          "sources": [
+            "fz17"
+          ],
+          "kba_label": "TESLA"
+        }
+      ]
+    },
+    {
+      "token": "rover",
+      "name": "Rover",
+      "kind": "car",
+      "registered_vehicles": 3021,
+      "market_share": 4.9249083e-05,
+      "market_share_percent": 0.0049249083,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 3021,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    },
+    {
+      "token": "lmc",
+      "name": "LMC",
+      "kind": "truck",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable",
+      "notes": [
+        "Wohnmobile können beim Basisfahrzeug oder unter gemeinsamen Fabrikmarken erfasst sein. Der eindeutig zuordenbare Bestand kann deutlich kleiner als der tatsächliche Markenbestand sein.",
+        "Wohnanhänger zählen weder zum Kfz-Zähler noch zum Nenner."
+      ],
+      "excluded_trailer_reference": {
+        "kba_label": "LMC CARAVAN",
+        "registered_trailers": 34140,
+        "sources": [
+          "fz2"
+        ]
+      }
+    },
+    {
+      "token": "ram-trucks",
+      "name": "RAM Trucks",
+      "kind": "car",
+      "registered_vehicles": null,
+      "market_share": null,
+      "market_share_percent": null,
+      "status": "unavailable"
+    },
+    {
+      "token": "daewoo",
+      "name": "Daewoo",
+      "kind": "car",
+      "registered_vehicles": 1045,
+      "market_share": 1.7035846e-05,
+      "market_share_percent": 0.0017035846,
+      "status": "lower_bound",
+      "components": [
+        {
+          "vehicle_scope": "kraftfahrzeuge",
+          "registered_vehicles": 1045,
+          "method": "typed_minimum",
+          "sources": [
+            "fz6"
+          ]
+        }
+      ]
+    }
+  ]
+}
