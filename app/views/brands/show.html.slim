@@ -28,6 +28,10 @@ h3 #{@brand.translate_enum(:kind)}: #{@brand.name} #{@brand.aliases.join(', ')}
                 = link_to charge.description, charge_path(key)
           - else
             li.list-group-item In diesem Zeitraum keine Statistiken verfügbar
+        .panel-footer
+          = link_to edit_brand_path(@brand), class: 'btn btn-default btn-xs'
+            span.glyphicon.glyphicon-edit>
+            | Marke bearbeiten
 
     .col-lg-6
       .panel.panel-default

@@ -12,12 +12,19 @@
           = form.select :kind, Brand.kinds.keys.map{|key| [t(key, scope: 'activerecord.attributes.brand.kinds'), key] }, { include_blank: 'Typ Auswählen' }, { class: "form-control", required: true }
 
     .row
-      .col-lg-12
+      .col-lg-6
         .form-group
           = form.label :models, class: "control-label"
           = form.text_field :models, class: "form-control", placeholder: 'z.B. 3er'
           = hint do
             | Optional die Modelle (mit Komma getrennt)
+
+      .col-lg-6
+        .form-group
+          = form.label :share, class: "control-label"
+          = form.text_field :share, class: "form-control", placeholder: 'z.B. 2.4'
+          = hint do
+            | Optional der Marktanteil in Prozent
 
     .row
       .col-lg-12
